@@ -5,34 +5,39 @@ import Link from 'next/link';
 import { toast } from 'sonner';
 import { useSession } from '@/lib/auth-client';
 import { getAllPostsForAdmin, deletePost } from '@/lib/api';
+import AdminGate from '@/components/admin/AdminGate';
 import Container from '@/components/layout/Container';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
-import { Pencil, Trash2 } from 'lucide-react';
 import Skeleton from '@/components/shared/Skeleton';
+import { Pencil, Trash2, ExternalLink } from 'lucide-react';
 
 export default function ManagePostsPage() {
-  const { data: session, isPending } = useSession();
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  return (
+    <AdminGate>
+      <ManagePosts />
+    </AdminGate>
+  );
+}
+
+function ManagePosts() {
+  const { data: session } = useSession();
+  const [posts, setPosts] = useState(null);
   const [confirmTarget, setConfirmTarget] = useState(null);
 
   useEffect(() => {
-    if (session?.user?.role === 'admin') {
-      getAllPostsForAdmin()
-        .then(setPosts)
-        .finally(() => setLoading(false));
-    }
+    if (!session) return;
+    let cancelled = false;
+    getAllPostsForAdmin()
+      .then(data => {
+        if (!cancelled) setPosts(data);
+      })
+      .catch(() => {
+        if (!cancelled) setPosts([]);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [session]);
-
-  if (isPending) return null;
-
-  if (!session || session.user.role !== 'admin') {
-    return (
-      <Container className="py-20 text-center">
-        <p className="text-text-muted">You do not have access to this page.</p>
-      </Container>
-    );
-  }
 
   const handleDelete = async () => {
     if (!confirmTarget) return;
@@ -41,7 +46,7 @@ export default function ManagePostsPage() {
       setPosts(prev => prev.filter(p => p._id !== confirmTarget));
       toast.success('Post deleted.');
     } catch (err) {
-      toast.error('Failed to delete post.');
+      toast.error(err.message || 'Could not delete the post.');
     } finally {
       setConfirmTarget(null);
     }
@@ -50,27 +55,19 @@ export default function ManagePostsPage() {
   return (
     <Container className="max-w-3xl py-8 sm:py-12">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="font-serif text-xl font-semibold text-text sm:text-2xl">
-          Manage posts
-        </h1>
-        <Link
-          href="/admin/write"
-          className="inline-block rounded-full bg-text px-4 py-2 text-center text-sm font-medium text-bg hover:bg-accent"
-        >
+        <h1 className="font-display text-3xl text-text">Manage posts</h1>
+        <Link href="/admin/write" className="btn btn-primary">
           New post
         </Link>
       </div>
 
       <div className="mt-8">
-        {loading ? (
+        {posts === null ? (
           <div className="space-y-3">
             {[1, 2, 3].map(i => (
-              <div
-                key={i}
-                className="rounded-xl border border-border bg-white p-4"
-              >
+              <div key={i} className="rounded-2xl border border-border bg-surface p-4">
                 <Skeleton className="h-4 w-1/2" />
-                <Skeleton className="mt-2 h-3 w-1/4" />
+                <Skeleton className="mt-3 h-3 w-1/4" />
               </div>
             ))}
           </div>
@@ -81,36 +78,47 @@ export default function ManagePostsPage() {
             {posts.map(post => (
               <div
                 key={post._id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-border bg-white p-4"
+                className="depth-1 flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-4"
               >
                 <div className="min-w-0">
-                  <h3 className="truncate font-medium text-text">
+                  <h3 lang={post.language} className="truncate font-medium text-text">
                     {post.title}
                   </h3>
                   <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-text-muted">
                     <span
-                      className={`rounded-full px-2 py-0.5 ${
+                      className={`rounded-full px-2.5 py-0.5 ${
                         post.status === 'published'
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-gray-100 text-text-muted'
+                          ? 'bg-accent/15 text-accent'
+                          : 'bg-surface-2 text-text-muted'
                       }`}
                     >
                       {post.status}
                     </span>
-                    <span>{new Date(post.createdAt).toLocaleDateString()}</span>
+                    <span>{new Date(post.createdAt).toLocaleDateString('en-GB')}</span>
                   </div>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-3">
+                <div className="flex shrink-0 items-center">
+                  {post.status === 'published' && (
+                    <Link
+                      href={`/posts/${post.slug}`}
+                      aria-label="View post"
+                      className="flex h-11 w-11 items-center justify-center rounded-full text-text-muted hover:bg-surface-2 hover:text-text"
+                    >
+                      <ExternalLink size={16} />
+                    </Link>
+                  )}
                   <Link
                     href={`/admin/edit/${post._id}`}
-                    className="text-text-muted hover:text-text"
+                    aria-label="Edit post"
+                    className="flex h-11 w-11 items-center justify-center rounded-full text-text-muted hover:bg-surface-2 hover:text-text"
                   >
                     <Pencil size={16} />
                   </Link>
                   <button
                     onClick={() => setConfirmTarget(post._id)}
-                    className="text-text-muted hover:text-destructive"
+                    aria-label="Delete post"
+                    className="flex h-11 w-11 items-center justify-center rounded-full text-text-muted hover:bg-surface-2 hover:text-destructive"
                   >
                     <Trash2 size={16} />
                   </button>
@@ -125,7 +133,7 @@ export default function ManagePostsPage() {
         open={!!confirmTarget}
         onOpenChange={open => !open && setConfirmTarget(null)}
         title="Delete this post?"
-        description="This post will be permanently deleted and can't be recovered."
+        description="The post and all of its comments and likes will be permanently deleted."
         onConfirm={handleDelete}
       />
     </Container>

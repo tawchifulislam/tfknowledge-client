@@ -6,7 +6,7 @@ import { useSession } from '@/lib/auth-client';
 import Logo from './Logo';
 import Container from './Container';
 import ProfileMenu from './ProfileMenu';
-import MobileMenu from './MobileMenu';
+import ThemeToggle from './ThemeToggle';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -19,22 +19,27 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-bg">
-      <Container className="flex items-center justify-between py-3 sm:py-4">
+    <header className="glass sticky top-0 z-40 border-b border-border pt-[env(safe-area-inset-top)]">
+      <Container className="flex h-14 items-center justify-between sm:h-16">
         <Logo />
 
-        <nav className="hidden flex-1 justify-center gap-8 text-sm sm:flex">
+        <nav
+          aria-label="Main"
+          className="hidden flex-1 justify-center gap-1 text-sm sm:flex"
+        >
           {navLinks.map(link => {
-            const isActive = pathname === link.href;
+            const isActive =
+              link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={
+                aria-current={isActive ? 'page' : undefined}
+                className={`rounded-full px-4 py-2 transition-colors ${
                   isActive
-                    ? 'font-medium text-text'
+                    ? 'bg-surface-2 font-medium text-text'
                     : 'text-text-muted hover:text-text'
-                }
+                }`}
               >
                 {link.label}
               </Link>
@@ -42,23 +47,19 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
-          {!isPending && (
-            <div className="hidden sm:block">
-              {session ? (
-                <ProfileMenu />
-              ) : (
-                <Link
-                  href="/sign-in"
-                  className="rounded-full bg-text px-4 py-1.5 text-sm text-bg hover:bg-accent"
-                >
-                  Sign in
-                </Link>
-              )}
-            </div>
-          )}
-
-          <MobileMenu />
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <div className="hidden h-11 min-w-11 items-center sm:flex">
+            {isPending ? (
+              <div className="h-9 w-9 animate-pulse rounded-full bg-surface-2" />
+            ) : session ? (
+              <ProfileMenu />
+            ) : (
+              <Link href="/sign-in" className="btn btn-primary min-h-10 px-5">
+                Sign in
+              </Link>
+            )}
+          </div>
         </div>
       </Container>
     </header>

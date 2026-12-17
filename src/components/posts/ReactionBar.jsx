@@ -1,110 +1,109 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useRouter, usePathname } from 'next/navigation';
 import { Heart, MessageCircle, Share2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useSession } from '@/lib/auth-client';
-import { toggleReaction, getPostReactions, getPostComments } from '@/lib/api';
+import { toggleReaction } from '@/lib/api';
 
-export default function ReactionBar({ postId }) {
+export default function ReactionBar({
+  postId,
+  reactions,
+  onReactionsChange,
+  commentCount,
+}) {
+  const router = useRouter();
+  const pathname = usePathname();
   const { data: session } = useSession();
-  const [counts, setCounts] = useState({});
-  const [userReaction, setUserReaction] = useState(null);
-  const [commentCount, setCommentCount] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [popKey, setPopKey] = useState(0);
 
-  useEffect(() => {
-    getPostReactions(postId).then(data => {
-      setCounts(data.counts);
-      setUserReaction(data.userReaction);
-    });
-    getPostComments(postId).then(data => {
-      setCommentCount(data.filter(c => !c.isDeleted).length);
-    });
-  }, [postId]);
-
-  const totalLikes = Object.values(counts).reduce((sum, n) => sum + n, 0);
+  const ready = reactions !== null;
+  const liked = reactions?.userReaction === 'like';
+  const totalLikes = reactions?.total ?? 0;
 
   const handleShare = async () => {
-    if (typeof window === 'undefined' || typeof navigator === 'undefined')
-      return;
+    const shareData = { title: document.title, url: window.location.href };
 
-    const shareData = {
-      title: document.title,
-      url: window.location.href,
-    };
-
-    if (window.navigator && window.navigator.share) {
+    if (navigator.share) {
       try {
-        await window.navigator.share(shareData);
+        await navigator.share(shareData);
       } catch (err) {
-        if (err.name !== 'AbortError') {
-          toast.error('Failed to share.');
-        }
+        if (err.name !== 'AbortError') toast.error('Could not share this post.');
       }
-    } else if (window.navigator && window.navigator.clipboard) {
-      window.navigator.clipboard.writeText(window.location.href);
-      toast.success('Link copied to clipboard!');
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(window.location.href);
+      toast.success('Link copied.');
     }
   };
 
   const handleLike = async () => {
     if (!session) {
-      toast.error('Please sign in to like this post.');
+      toast('Sign in to like this post.', {
+        action: {
+          label: 'Sign in',
+          onClick: () => router.push(`/sign-in?next=${encodeURIComponent(pathname)}`),
+        },
+      });
       return;
     }
+    if (!ready || busy) return;
 
-    setLoading(true);
-    const prevReaction = userReaction;
-    const wasLiked = prevReaction === 'like';
+    setBusy(true);
+    const previous = reactions;
+    const delta = liked ? -1 : 1;
 
-    setUserReaction(wasLiked ? null : 'like');
-    setCounts(prev => ({
-      ...prev,
-      like: (prev.like || 0) + (wasLiked ? -1 : 1),
-    }));
+    // Show the change immediately, undo it if the server refuses
+    onReactionsChange({
+      ...previous,
+      total: previous.total + delta,
+      userReaction: liked ? null : 'like',
+    });
+    if (!liked) setPopKey(k => k + 1);
 
     try {
       await toggleReaction(postId, 'like');
     } catch (err) {
-      console.error('Reaction error:', err);
-      setUserReaction(prevReaction);
-      setCounts(prev => ({
-        ...prev,
-        like: (prev.like || 0) + (wasLiked ? 1 : -1),
-      }));
+      onReactionsChange(previous);
       toast.error(err.message || 'Something went wrong. Please try again.');
     } finally {
-      setLoading(false);
+      setBusy(false);
     }
   };
 
   return (
-    <div className="flex items-center gap-6 border-y border-border py-4">
+    <div className="flex items-center gap-2 border-y border-border py-2">
       <button
         onClick={handleLike}
-        disabled={loading}
-        className={`flex items-center gap-2 text-sm ${
-          userReaction === 'like'
-            ? 'text-accent'
-            : 'text-text-muted hover:text-text'
+        aria-pressed={liked}
+        aria-label={liked ? 'Remove like' : 'Like this post'}
+        className={`flex min-h-12 items-center gap-2 rounded-full px-4 text-sm transition-colors ${
+          liked ? 'bg-gold-soft text-gold' : 'text-text-muted hover:bg-surface-2 hover:text-text'
         }`}
       >
         <Heart
+          key={popKey}
           size={20}
-          fill={userReaction === 'like' ? 'currentColor' : 'none'}
+          fill={liked ? 'currentColor' : 'none'}
+          className={liked && popKey > 0 ? 'heart-pop' : ''}
         />
-        {totalLikes > 0 && totalLikes}
+        <span className="min-w-4 tabular-nums">{ready ? totalLikes || '' : ''}</span>
       </button>
 
-      <div className="flex items-center gap-2 text-sm text-text-muted">
+      <a
+        href="#comments"
+        aria-label="Go to comments"
+        className="flex min-h-12 items-center gap-2 rounded-full px-4 text-sm text-text-muted transition-colors hover:bg-surface-2 hover:text-text"
+      >
         <MessageCircle size={20} />
-        {commentCount > 0 && commentCount}
-      </div>
+        <span className="min-w-4 tabular-nums">{commentCount || ''}</span>
+      </a>
 
       <button
         onClick={handleShare}
-        className="flex items-center gap-2 text-sm text-text-muted hover:text-text"
+        aria-label="Share this post"
+        className="ml-auto flex min-h-12 items-center gap-2 rounded-full px-4 text-sm text-text-muted transition-colors hover:bg-surface-2 hover:text-text"
       >
         <Share2 size={20} />
       </button>

@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Requests | Thirsty for Knowledge',
+  title: 'Requests',
   description: 'Ask for what you want to read next, and vote on ideas.',
 };
 

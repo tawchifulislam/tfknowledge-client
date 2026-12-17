@@ -1,25 +1,42 @@
 'use client';
 
+import { useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { Loader2 } from 'lucide-react';
 import { signIn } from '@/lib/auth-client';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || '';
+
+// Only same-site paths are accepted, so the link cannot send people elsewhere.
+const safeNext = value =>
+  typeof value === 'string' && value.startsWith('/') && !value.startsWith('//')
+    ? value
+    : '/';
 
 export default function SignInButtons() {
-  const handleGoogleSignIn = () => {
-    signIn.social({
-      provider: 'google',
-      callbackURL: `${SITE_URL}/`,
-    });
+  const params = useSearchParams();
+  const [loading, setLoading] = useState(false);
+
+  const handleGoogleSignIn = async () => {
+    setLoading(true);
+    try {
+      await signIn.social({
+        provider: 'google',
+        callbackURL: `${SITE_URL}${safeNext(params.get('next'))}`,
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="flex flex-col gap-3">
-      <button
-        onClick={handleGoogleSignIn}
-        className="rounded-full border border-border px-4 py-2.5 text-sm font-medium text-text hover:bg-gray-50"
-      >
-        Continue with Google
-      </button>
-    </div>
+    <button
+      onClick={handleGoogleSignIn}
+      disabled={loading}
+      className="btn btn-ghost w-full"
+    >
+      {loading && <Loader2 size={16} className="animate-spin" />}
+      Continue with Google
+    </button>
   );
 }

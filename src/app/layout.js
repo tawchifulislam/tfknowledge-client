@@ -1,18 +1,23 @@
 import {
-  Fraunces,
+  Tiro_Bangla,
   Inter,
   Noto_Serif_Bengali,
   Noto_Sans_Bengali,
 } from 'next/font/google';
 import { Toaster } from 'sonner';
 import Navbar from '@/components/layout/Navbar';
+import BottomNav from '@/components/layout/BottomNav';
 import Footer from '@/components/layout/Footer';
 import WarmUp from '@/components/layout/WarmUp';
+import { SITE_NAME, SITE_URL } from '@/lib/site';
 import './globals.css';
 
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  variable: '--font-fraunces',
+// Display type: Tiro Bangla has a literary, book-like Bengali and a matching Latin.
+const tiro = Tiro_Bangla({
+  subsets: ['bengali', 'latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-tiro',
   display: 'swap',
 });
 
@@ -22,10 +27,8 @@ const inter = Inter({
   display: 'swap',
 });
 
-// Bengali glyphs: Fraunces and Inter have none, so these are self-hosted
-// by Next and used for Bengali text on every device.
 const notoSerifBengali = Noto_Serif_Bengali({
-  subsets: ['bengali'],
+  subsets: ['bengali', 'latin'],
   variable: '--font-noto-serif-bn',
   display: 'swap',
 });
@@ -37,27 +40,74 @@ const notoSansBengali = Noto_Sans_Bengali({
 });
 
 export const metadata = {
-  title: 'Thirsty for Knowledge',
-  description: 'A minimalist blog for curious minds',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description:
+    'Essays on history and literature, written with sources. Read, discuss, and ask for the topics you want examined next.',
+  applicationName: SITE_NAME,
+  openGraph: {
+    siteName: SITE_NAME,
+    type: 'website',
+    locale: 'bn_BD',
+  },
+  twitter: { card: 'summary_large_image' },
   verification: {
     google: 'XLpyYO33DiPxz57WSmbRNp1cSATk6hBbLztjG2zv-do',
   },
 };
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#eef2ee' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a1310' },
+  ],
+};
+
+// Runs before the first paint, so there is no light-to-dark flash.
+const initScript = `(function(){try{
+var d=document.documentElement,s=localStorage.getItem('tfk-theme');
+var dark=s==='dark'||((!s||s==='system')&&matchMedia('(prefers-color-scheme: dark)').matches);
+d.dataset.theme=dark?'dark':'light';d.style.colorScheme=dark?'dark':'light';
+var r=localStorage.getItem('tfk-reader');if(r)d.dataset.reader=r;
+}catch(e){}})();`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="bn" className={`${fraunces.variable} ${inter.variable} ${notoSerifBengali.variable} ${notoSansBengali.variable}`}>
-      <body className="flex min-h-screen flex-col font-sans">
+    <html
+      lang="bn"
+      suppressHydrationWarning
+      className={`${tiro.variable} ${inter.variable} ${notoSerifBengali.variable} ${notoSansBengali.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initScript }} />
+      </head>
+      <body className="flex min-h-dvh flex-col font-sans antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
+        >
+          Skip to content
+        </a>
         <WarmUp />
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main id="main" className="flex-1 pb-28 sm:pb-0">
+          {children}
+        </main>
         <Footer />
+        <BottomNav />
         <Toaster
-          position="bottom-center"
+          position="top-center"
+          offset={{ top: 'calc(env(safe-area-inset-top) + 12px)' }}
           toastOptions={{
             style: {
-              background: '#1C1917',
-              color: '#FAFAF9',
+              background: 'var(--color-text)',
+              color: 'var(--color-bg)',
               border: 'none',
               fontSize: '14px',
             },

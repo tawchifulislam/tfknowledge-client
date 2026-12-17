@@ -1,286 +1,165 @@
 const SERVER_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 
-export const createPost = async postData => {
-  const res = await fetch(`${SERVER_URL}/api/posts`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    credentials: 'include',
-    body: JSON.stringify(postData),
+export class ApiError extends Error {
+  constructor(message, status) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+  }
+}
+
+const FRIENDLY = {
+  429: 'Too many requests. Please wait a moment and try again.',
+  503: 'The server is waking up. Please try again in a few seconds.',
+};
+
+// One place that talks to the server, so every call handles errors the same way.
+async function request(path, options = {}) {
+  const { method = 'GET', body, auth = false, next, cache, timeout } = options;
+
+  let res;
+  try {
+    res = await fetch(`${SERVER_URL}${path}`, {
+      method,
+      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      credentials: auth ? 'include' : undefined,
+      body: body ? JSON.stringify(body) : undefined,
+      ...(next && { next }),
+      ...(cache && { cache }),
+      ...(timeout && { signal: AbortSignal.timeout(timeout) }),
+    });
+  } catch {
+    throw new ApiError(
+      'Could not reach the server. Check your connection and try again.',
+      0,
+    );
+  }
+
+  if (!res.ok) {
+    const data = await res.json().catch(() => null);
+    throw new ApiError(
+      data?.message || FRIENDLY[res.status] || 'Something went wrong.',
+      res.status,
+    );
+  }
+
+  return res.json();
+}
+
+const qs = params => {
+  const search = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== '') {
+      search.set(key, String(value));
+    }
+  });
+  const text = search.toString();
+  return text ? `?${text}` : '';
+};
+
+/* ---------- posts (public, cached on the Next.js server) ---------- */
+
+export const getAllPosts = ({ page = 1, limit = 9, tag, q } = {}) =>
+  request(`/api/posts${qs({ page, limit, tag, q })}`, {
+    next: { revalidate: 60 },
+    timeout: 12000,
   });
 
-  if (!res.ok) {
-    const error = await res.json();
-    throw new Error(error.message || 'Failed to create post');
-  }
-
-  return res.json();
-};
-
-export const getAllPostsForAdmin = async () => {
-  const res = await fetch(`${SERVER_URL}/api/posts/admin/all`, {
-    credentials: 'include',
-    cache: 'no-store',
-  });
-
-  if (!res.ok) {
-    throw new Error('Failed to fetch posts');
-  }
-
-  return res.json();
-};
-
-export const getPostById = async id => {
-  const res = await fetch(`${SERVER_URL}/api/posts/admin/${id}`, {
-    credentials: 'include',
-    cache: 'no-store',
-  });
-
-  if (!res.ok) {
-    throw new Error('Failed to fetch post');
-  }
-
-  return res.json();
-};
-
-export const updatePost = async (id, postData) => {
-  const res = await fetch(`${SERVER_URL}/api/posts/${id}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    credentials: 'include',
-    body: JSON.stringify(postData),
-  });
-
-  if (!res.ok) {
-    const error = await res.json();
-    throw new Error(error.message || 'Failed to update post');
-  }
-
-  return res.json();
-};
-
-export const deletePost = async id => {
-  const res = await fetch(`${SERVER_URL}/api/posts/${id}`, {
-    method: 'DELETE',
-    credentials: 'include',
-  });
-
-  if (!res.ok) {
-    throw new Error('Failed to delete post');
-  }
-
-  return res.json();
-};
-
-export const getAllPosts = async (page = 1, limit = 9) => {
-  const res = await fetch(
-    `${SERVER_URL}/api/posts?page=${page}&limit=${limit}`,
-    { next: { revalidate: 60 } },
-  );
-
-  if (!res.ok) {
-    throw new Error('Failed to fetch posts');
-  }
-
-  return res.json();
-};
+export const getTags = () =>
+  request('/api/posts/tags', { next: { revalidate: 300 }, timeout: 12000 });
 
 export const getPostBySlug = async slug => {
-  const res = await fetch(`${SERVER_URL}/api/posts/${slug}`, {
-    next: { revalidate: 300 },
-  });
-
-  if (!res.ok) {
-    if (res.status === 404) return null;
-    throw new Error('Failed to fetch post');
+  try {
+    return await request(`/api/posts/${encodeURIComponent(slug)}`, {
+      next: { revalidate: 300 },
+      timeout: 12000,
+    });
+  } catch (error) {
+    if (error.status === 404) return null;
+    throw error;
   }
-
-  return res.json();
 };
 
-export const toggleReaction = async (postId, type) => {
-  const res = await fetch(`${SERVER_URL}/api/reactions`, {
+/* ---------- posts (admin) ---------- */
+
+export const createPost = data =>
+  request('/api/posts', { method: 'POST', body: data, auth: true });
+
+export const updatePost = (id, data) =>
+  request(`/api/posts/${id}`, { method: 'PUT', body: data, auth: true });
+
+export const deletePost = id =>
+  request(`/api/posts/${id}`, { method: 'DELETE', auth: true });
+
+export const getAllPostsForAdmin = () =>
+  request('/api/posts/admin/all', { auth: true, cache: 'no-store' });
+
+export const getPostById = id =>
+  request(`/api/posts/admin/${id}`, { auth: true, cache: 'no-store' });
+
+/* ---------- likes and comments ---------- */
+
+export const toggleReaction = (postId, type = 'like') =>
+  request('/api/reactions', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    credentials: 'include',
-    body: JSON.stringify({ postId, type }),
+    body: { postId, type },
+    auth: true,
   });
 
-  if (!res.ok) {
-    throw new Error('Failed to react');
-  }
+export const getPostReactions = postId =>
+  request(`/api/reactions/${postId}`, { auth: true, cache: 'no-store' });
 
-  return res.json();
-};
+export const getPostComments = postId =>
+  request(`/api/comments/${postId}`, { cache: 'no-store' });
 
-export const getPostReactions = async postId => {
-  const res = await fetch(`${SERVER_URL}/api/reactions/${postId}`, {
-    credentials: 'include',
-    cache: 'no-store',
-  });
-
-  if (!res.ok) {
-    throw new Error('Failed to fetch reactions');
-  }
-
-  return res.json();
-};
-
-export const getPostComments = async postId => {
-  const res = await fetch(`${SERVER_URL}/api/comments/${postId}`, {
-    cache: 'no-store',
-  });
-
-  if (!res.ok) {
-    throw new Error('Failed to fetch comments');
-  }
-
-  return res.json();
-};
-
-export const createComment = async (postId, content, parentCommentId) => {
-  const res = await fetch(`${SERVER_URL}/api/comments`, {
+export const createComment = (postId, content, parentCommentId = null) =>
+  request('/api/comments', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    credentials: 'include',
-    body: JSON.stringify({ postId, content, parentCommentId }),
+    body: { postId, content, parentCommentId },
+    auth: true,
   });
 
-  if (!res.ok) {
-    const error = await res.json();
-    throw new Error(error.message || 'Failed to post comment');
-  }
-
-  return res.json();
-};
-
-export const deleteComment = async commentId => {
-  const res = await fetch(`${SERVER_URL}/api/comments/${commentId}`, {
-    method: 'DELETE',
-    credentials: 'include',
-  });
-
-  if (!res.ok) {
-    const error = await res.json().catch(() => ({}));
-    throw new Error(error.message || `Failed with status ${res.status}`);
-  }
-
-  return res.json();
-};
-
-export const getAllTopicRequests = async () => {
-  const res = await fetch(`${SERVER_URL}/api/topic-requests`, {
-    cache: 'no-store',
-  });
-
-  if (!res.ok) {
-    throw new Error('Failed to fetch topic requests');
-  }
-
-  return res.json();
-};
-
-export const createTopicRequest = async (title, reason) => {
-  const res = await fetch(`${SERVER_URL}/api/topic-requests`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    credentials: 'include',
-    body: JSON.stringify({ title, reason }),
-  });
-
-  if (!res.ok) {
-    const error = await res.json();
-    throw new Error(error.message || 'Failed to submit request');
-  }
-
-  return res.json();
-};
-
-export const deleteTopicRequest = async topicRequestId => {
-  const res = await fetch(
-    `${SERVER_URL}/api/topic-requests/${topicRequestId}`,
-    {
-      method: 'DELETE',
-      credentials: 'include',
-    },
-  );
-
-  if (!res.ok) {
-    const error = await res.json();
-    throw new Error(error.message || 'Failed to delete request');
-  }
-
-  return res.json();
-};
-
-export const castVote = async (topicRequestId, value) => {
-  const res = await fetch(`${SERVER_URL}/api/votes`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    credentials: 'include',
-    body: JSON.stringify({ topicRequestId, value }),
-  });
-
-  if (!res.ok) {
-    throw new Error('Failed to vote');
-  }
-
-  return res.json();
-};
-
-export const getUserVote = async topicRequestId => {
-  const res = await fetch(`${SERVER_URL}/api/votes/${topicRequestId}`, {
-    credentials: 'include',
-    cache: 'no-store',
-  });
-
-  if (!res.ok) {
-    return { value: 0 };
-  }
-
-  return res.json();
-};
-export const updateTopicStatus = async (topicRequestId, status) => {
-  const res = await fetch(
-    `${SERVER_URL}/api/topic-requests/${topicRequestId}/status`,
-    {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-      body: JSON.stringify({ status }),
-    },
-  );
-
-  if (!res.ok) {
-    throw new Error('Failed to update status');
-  }
-
-  return res.json();
-};
-export const getMyTopicRequests = async () => {
-  const res = await fetch(`${SERVER_URL}/api/topic-requests/mine`, {
-    credentials: 'include',
-    cache: 'no-store',
-  });
-
-  if (!res.ok) {
-    throw new Error('Failed to fetch your requests');
-  }
-
-  return res.json();
-};
-
-export const updateComment = async (commentId, content) => {
-  const res = await fetch(`${SERVER_URL}/api/comments/${commentId}`, {
+export const updateComment = (commentId, content) =>
+  request(`/api/comments/${commentId}`, {
     method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    credentials: 'include',
-    body: JSON.stringify({ content }),
+    body: { content },
+    auth: true,
   });
 
-  if (!res.ok) {
-    const error = await res.json();
-    throw new Error(error.message || 'Failed to update comment');
-  }
+export const deleteComment = commentId =>
+  request(`/api/comments/${commentId}`, { method: 'DELETE', auth: true });
 
-  return res.json();
-};
+/* ---------- topic requests and votes ---------- */
+
+export const getAllTopicRequests = (page = 1) =>
+  request(`/api/topic-requests${qs({ page, limit: 20 })}`, {
+    auth: true,
+    cache: 'no-store',
+  });
+
+export const getMyTopicRequests = () =>
+  request('/api/topic-requests/mine', { auth: true, cache: 'no-store' });
+
+export const createTopicRequest = (title, reason) =>
+  request('/api/topic-requests', {
+    method: 'POST',
+    body: { title, reason },
+    auth: true,
+  });
+
+export const deleteTopicRequest = id =>
+  request(`/api/topic-requests/${id}`, { method: 'DELETE', auth: true });
+
+export const updateTopicStatus = (id, status) =>
+  request(`/api/topic-requests/${id}/status`, {
+    method: 'PATCH',
+    body: { status },
+    auth: true,
+  });
+
+export const castVote = (topicRequestId, value) =>
+  request('/api/votes', {
+    method: 'POST',
+    body: { topicRequestId, value },
+    auth: true,
+  });

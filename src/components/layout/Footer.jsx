@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import Logo from './Logo';
 import Container from './Container';
 
@@ -33,28 +32,33 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  // links that are still "#" placeholders are not shown
+  const links = socialLinks.filter(link => link.href && link.href !== '#');
+
   return (
     <footer className="mt-20 border-t border-border">
-      <Container className="flex flex-col items-center gap-4 py-10 sm:flex-row sm:justify-between">
+      <Container className="flex flex-col items-center gap-5 py-10 sm:flex-row sm:justify-between">
         <Logo />
 
-        <div className="flex items-center gap-4">
-          {socialLinks.map(({ label, href, icon }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              className="text-text-muted hover:text-accent"
-            >
-              {icon}
-            </a>
-          ))}
-        </div>
+        {links.length > 0 && (
+          <div className="flex items-center gap-1">
+            {links.map(({ label, href, icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="flex h-11 w-11 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-surface-2 hover:text-accent"
+              >
+                {icon}
+              </a>
+            ))}
+          </div>
+        )}
 
         <p className="text-xs text-text-muted">
-          © {new Date().getFullYear()} Thirsty for Knowledge
+          &copy; {new Date().getFullYear()} Thirsty for Knowledge
         </p>
       </Container>
     </footer>

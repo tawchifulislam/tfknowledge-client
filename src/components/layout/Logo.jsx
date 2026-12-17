@@ -3,23 +3,19 @@ import Image from 'next/image';
 
 export default function Logo({ showText = true }) {
   return (
-    <Link href="/" className="flex items-center gap-2">
+    <Link href="/" className="flex items-center gap-2" aria-label="Thirsty for Knowledge, home">
       <Image
         src="/images/tfk_logo.svg"
-        alt="Thirsty for Knowledge logo"
+        alt=""
         width={28}
         height={28}
         priority
-        className="h-6 w-6 sm:h-7 sm:w-7"
+        className="h-7 w-7"
       />
       {showText && (
-        <span className="font-serif leading-none text-text">
-          <span className="hidden text-xs font-medium tracking-wide text-text/70 sm:block">
-            Thirsty For
-          </span>
-          <span className="block text-sm font-semibold tracking-tight">
-            Knowledge
-          </span>
+        <span className="font-display leading-none text-text">
+          <span className="hidden text-xs text-text-muted sm:block">Thirsty for</span>
+          <span className="block text-base tracking-tight">Knowledge</span>
         </span>
       )}
     </Link>

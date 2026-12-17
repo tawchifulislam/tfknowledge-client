@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import { toast } from 'sonner';
 import { useSession } from '@/lib/auth-client';
 import { getAllTopicRequests, createTopicRequest } from '@/lib/api';
@@ -9,30 +10,79 @@ import TopicRequestCard from '@/components/requests/TopicRequestCard';
 import Skeleton from '@/components/shared/Skeleton';
 import { Loader2, Lightbulb } from 'lucide-react';
 
+const TITLE_MAX = 150;
+const REASON_MAX = 500;
+
 export default function RequestsPage() {
-  const { data: session } = useSession();
+  const { data: session, isPending } = useSession();
+  const userId = session?.user?.id ?? null;
+
   const [topics, setTopics] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [error, setError] = useState(null);
+
   const [title, setTitle] = useState('');
   const [reason, setReason] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [loading, setLoading] = useState(true);
 
+  // Loads again when the visitor signs in or out, because each card also
+  // carries that visitor's own vote.
   useEffect(() => {
-    getAllTopicRequests()
-      .then(setTopics)
-      .finally(() => setLoading(false));
-  }, []);
+    if (isPending) return;
+    let cancelled = false;
+    getAllTopicRequests(1)
+      .then(data => {
+        if (cancelled) return;
+        setTopics(data.topics);
+        setTotal(data.total);
+        setPage(1);
+        setTotalPages(data.totalPages);
+        setError(null);
+      })
+      .catch(err => {
+        if (!cancelled) setError(err.message);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isPending, userId]);
+
+  const loadMore = useCallback(async () => {
+    setLoadingMore(true);
+    try {
+      const data = await getAllTopicRequests(page + 1);
+      setTopics(prev => {
+        const seen = new Set(prev.map(t => t._id));
+        return [...prev, ...data.topics.filter(t => !seen.has(t._id))];
+      });
+      setPage(page + 1);
+      setTotalPages(data.totalPages);
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [page]);
+
+  const canSubmit = title.trim() && reason.trim() && !submitting;
 
   const handleSubmit = async () => {
-    if (!title.trim() || !reason.trim()) return;
-
+    if (!canSubmit) return;
     setSubmitting(true);
     try {
       const created = await createTopicRequest(title, reason);
       setTopics(prev => [created, ...prev]);
+      setTotal(t => t + 1);
       setTitle('');
       setReason('');
-      toast.success('Topic request submitted.');
+      toast.success('Request submitted.');
     } catch (err) {
       toast.error(err.message);
     } finally {
@@ -42,101 +92,110 @@ export default function RequestsPage() {
 
   const handleDeleted = id => {
     setTopics(prev => prev.filter(t => t._id !== id));
+    setTotal(t => Math.max(0, t - 1));
   };
 
   return (
     <Container className="max-w-2xl py-8 sm:py-12">
       <div className="text-center">
-        <h1 className="font-serif text-2xl font-semibold text-text sm:text-3xl md:text-4xl">
+        <h1 className="font-display text-4xl text-text sm:text-5xl">
           Request a topic
         </h1>
         <p className="mx-auto mt-3 max-w-md text-sm text-text-muted sm:text-base">
-          Ask for what you want to read next, and vote on ideas from other
-          readers.
+          Ask for the history or literature you want examined next, and vote on
+          ideas from other readers.
         </p>
       </div>
 
       {session ? (
-        <div className="mt-8 space-y-3 rounded-xl border border-border bg-white p-4 shadow-sm sm:mt-10 sm:p-5">
+        <div className="depth-2 mt-8 space-y-3 rounded-3xl border border-border bg-surface p-4 sm:mt-10 sm:p-5">
           <input
             type="text"
+            lang="bn"
             placeholder="What should we write about?"
+            aria-label="Topic title"
             value={title}
+            maxLength={TITLE_MAX}
             onChange={e => setTitle(e.target.value)}
-            className="w-full rounded-md border border-border p-2.5 text-sm focus:border-accent focus:outline-none"
+            className="field"
           />
           <textarea
-            placeholder="Why do you want this topic covered?"
+            lang="bn"
+            placeholder="Why does this topic deserve a closer look?"
+            aria-label="Why this topic"
             value={reason}
+            maxLength={REASON_MAX}
             onChange={e => setReason(e.target.value)}
             rows={3}
-            className="w-full resize-none rounded-md border border-border p-2.5 text-sm focus:border-accent focus:outline-none"
+            className="field resize-none"
           />
-          <div className="flex justify-end">
-            <button
-              onClick={handleSubmit}
-              disabled={submitting}
-              className="flex items-center gap-2 rounded-full bg-text px-5 py-2 text-sm font-medium text-bg transition-transform hover:bg-accent active:scale-95 disabled:opacity-50"
-            >
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs text-text-muted">
+              {reason.length > REASON_MAX * 0.8 ? `${reason.length}/${REASON_MAX}` : ''}
+            </span>
+            <button onClick={handleSubmit} disabled={!canSubmit} className="btn btn-primary">
               {submitting && <Loader2 size={14} className="animate-spin" />}
-              {submitting ? 'Submitting...' : 'Submit request'}
+              Submit request
             </button>
           </div>
         </div>
       ) : (
-        <div className="mt-8 rounded-xl border border-dashed border-border p-6 text-center text-sm text-text-muted sm:mt-10">
-          Sign in to request a topic.
+        <div className="mt-8 flex flex-col items-center gap-3 rounded-3xl border border-dashed border-border p-6 text-center sm:mt-10">
+          <p className="text-sm text-text-muted">Sign in to request a topic and vote.</p>
+          <Link href="/sign-in?next=/requests" className="btn btn-primary">
+            Sign in
+          </Link>
         </div>
       )}
 
       <div className="mt-10 sm:mt-12">
-        <div className="flex items-center justify-between">
-          <h2 className="font-serif text-base font-semibold text-text sm:text-lg">
-            {!loading && (
-              <h2 className="font-serif text-base font-semibold text-text sm:text-lg">
-                {topics.length} {topics.length === 1 ? 'request' : 'requests'}
-              </h2>
-            )}
+        {!loading && !error && (
+          <h2 className="font-display text-2xl text-text">
+            {total} {total === 1 ? 'request' : 'requests'}
           </h2>
-        </div>
+        )}
 
         <div className="mt-4">
           {loading ? (
             <div className="space-y-3">
               {[1, 2, 3].map(i => (
-                <div
-                  key={i}
-                  className="flex gap-4 rounded-xl border border-border bg-white p-5"
-                >
-                  <Skeleton className="h-16 w-8" />
+                <div key={i} className="flex gap-4 rounded-2xl border border-border bg-surface p-4">
+                  <Skeleton className="h-28 w-11" />
                   <div className="flex-1">
                     <Skeleton className="h-5 w-1/2" />
-                    <Skeleton className="mt-2 h-4 w-full" />
+                    <Skeleton className="mt-3 h-4 w-full" />
                   </div>
                 </div>
               ))}
             </div>
+          ) : error ? (
+            <p className="rounded-2xl border border-dashed border-border p-8 text-center text-sm text-text-muted">
+              {error}
+            </p>
           ) : topics.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-border py-12 text-center">
-              <Lightbulb
-                size={28}
-                className="mx-auto mb-3 text-text-muted/40"
-              />
-              <p className="text-text-muted">No topic requests yet.</p>
-              <p className="mt-1 text-sm text-text-muted/70">
-                Be the first to suggest what we should write about.
+            <div className="rounded-2xl border border-dashed border-border py-12 text-center">
+              <Lightbulb size={28} className="mx-auto mb-3 text-text-muted/50" />
+              <p className="text-text-muted">No requests yet.</p>
+              <p className="mt-1 text-sm text-text-muted/80">
+                Be the first to suggest a topic.
               </p>
             </div>
           ) : (
-            <div className="space-y-3">
-              {topics.map(topic => (
-                <TopicRequestCard
-                  key={topic._id}
-                  topic={topic}
-                  onDeleted={handleDeleted}
-                />
-              ))}
-            </div>
+            <>
+              <div className="space-y-3">
+                {topics.map(topic => (
+                  <TopicRequestCard key={topic._id} topic={topic} onDeleted={handleDeleted} />
+                ))}
+              </div>
+              {page < totalPages && (
+                <div className="mt-6 flex justify-center">
+                  <button onClick={loadMore} disabled={loadingMore} className="btn btn-ghost">
+                    {loadingMore && <Loader2 size={14} className="animate-spin" />}
+                    Show more
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>

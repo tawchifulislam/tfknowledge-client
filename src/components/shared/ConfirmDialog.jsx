@@ -30,7 +30,7 @@ export default function ConfirmDialog({
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction
             onClick={onConfirm}
-            className="bg-destructive hover:bg-destructive/90"
+            className="bg-destructive text-white hover:bg-destructive/90"
           >
             {confirmLabel}
           </AlertDialogAction>

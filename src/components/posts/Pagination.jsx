@@ -1,40 +1,47 @@
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-export default function Pagination({ currentPage, totalPages }) {
+export default function Pagination({ currentPage, totalPages, params = {} }) {
   if (totalPages <= 1) return null;
 
+  const href = page => {
+    const search = new URLSearchParams();
+    Object.entries(params).forEach(([key, value]) => {
+      if (value) search.set(key, value);
+    });
+    if (page > 1) search.set('page', String(page));
+    const text = search.toString();
+    return text ? `/posts?${text}` : '/posts';
+  };
+
+  const base =
+    'btn btn-ghost min-h-11 px-4 text-sm';
+
   return (
-    <div className="mt-10 flex items-center justify-center gap-4">
+    <nav aria-label="Pages" className="mt-12 flex items-center justify-center gap-3">
       <Link
-        href={`/posts?page=${currentPage - 1}`}
+        href={href(currentPage - 1)}
         aria-disabled={currentPage <= 1}
-        className={`flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-sm ${
-          currentPage <= 1
-            ? 'pointer-events-none opacity-40'
-            : 'text-text hover:bg-gray-50'
-        }`}
+        tabIndex={currentPage <= 1 ? -1 : undefined}
+        className={`${base} ${currentPage <= 1 ? 'pointer-events-none opacity-40' : ''}`}
       >
-        <ChevronLeft size={14} />
+        <ChevronLeft size={16} />
         Prev
       </Link>
 
-      <span className="text-sm text-text-muted">
-        Page {currentPage} of {totalPages}
+      <span className="min-w-24 text-center text-sm text-text-muted">
+        {currentPage} / {totalPages}
       </span>
 
       <Link
-        href={`/posts?page=${currentPage + 1}`}
+        href={href(currentPage + 1)}
         aria-disabled={currentPage >= totalPages}
-        className={`flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-sm ${
-          currentPage >= totalPages
-            ? 'pointer-events-none opacity-40'
-            : 'text-text hover:bg-gray-50'
-        }`}
+        tabIndex={currentPage >= totalPages ? -1 : undefined}
+        className={`${base} ${currentPage >= totalPages ? 'pointer-events-none opacity-40' : ''}`}
       >
         Next
-        <ChevronRight size={14} />
+        <ChevronRight size={16} />
       </Link>
-    </div>
+    </nav>
   );
 }

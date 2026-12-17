@@ -1,12 +1,14 @@
+import { SITE_URL } from '@/lib/site';
+
 export default function robots() {
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin/', '/sign-in', '/api/'],
+        disallow: ['/admin/', '/sign-in', '/profile', '/api/'],
       },
     ],
-    sitemap: 'https://tfknowledge.vercel.app/sitemap.xml',
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

@@ -4,20 +4,14 @@ import Container from '@/components/layout/Container';
 export default function NotFound() {
   return (
     <Container className="flex min-h-[60vh] flex-col items-center justify-center text-center">
-      <span className="font-serif text-6xl font-semibold text-text-muted/40">
-        404
-      </span>
-      <h1 className="mt-4 font-serif text-2xl font-semibold text-text">
+      <span className="font-display text-7xl text-gold">404</span>
+      <h1 className="mt-4 font-display text-3xl text-text">
         This page went missing
       </h1>
-      <p className="mt-2 max-w-sm text-text-muted">
-        The page you&apos;re looking for doesn&apos;t exist or may have been
-        moved.
+      <p className="mt-3 max-w-sm text-text-muted">
+        The page you are looking for does not exist or has moved.
       </p>
-      <Link
-        href="/"
-        className="mt-6 rounded-full bg-text px-5 py-2 text-sm font-medium text-bg hover:bg-accent"
-      >
+      <Link href="/" className="btn btn-primary mt-6">
         Back to home
       </Link>
     </Container>

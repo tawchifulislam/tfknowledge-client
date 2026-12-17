@@ -1,24 +1,39 @@
 import { getAllPosts } from '@/lib/api';
+import { SITE_URL } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
-export default async function sitemap() {
-  const baseUrl = 'https://tfknowledge.vercel.app';
+async function loadAllPosts() {
+  const all = [];
+  try {
+    let page = 1;
+    let totalPages = 1;
+    do {
+      const data = await getAllPosts({ page, limit: 50 });
+      all.push(...data.posts);
+      totalPages = data.totalPages;
+      page += 1;
+    } while (page <= totalPages && page <= 20);
+  } catch {
+    // If the API is asleep the sitemap still lists the main pages.
+  }
+  return all;
+}
 
-  const { posts } = await getAllPosts(1, 100);
+export default async function sitemap() {
+  const posts = await loadAllPosts();
 
   const postUrls = posts.map(post => ({
-    url: `${baseUrl}/posts/${post.slug}`,
+    url: `${SITE_URL}/posts/${post.slug}`,
     lastModified: post.publishedAt,
     changeFrequency: 'monthly',
     priority: 0.8,
   }));
 
-  const staticUrls = [
-    { url: baseUrl, changeFrequency: 'weekly', priority: 1 },
-    { url: `${baseUrl}/posts`, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${baseUrl}/requests`, changeFrequency: 'daily', priority: 0.6 },
+  return [
+    { url: SITE_URL, changeFrequency: 'weekly', priority: 1 },
+    { url: `${SITE_URL}/posts`, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${SITE_URL}/requests`, changeFrequency: 'daily', priority: 0.6 },
+    ...postUrls,
   ];
-
-  return [...staticUrls, ...postUrls];
 }

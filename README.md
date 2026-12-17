@@ -1,27 +1,30 @@
 # Thirsty for Knowledge
 
-A minimalist blog platform for publishing research-driven, thoughtful writing.
+A quiet, ad-free place for essays on history and literature, written with sources.
 
-## Purpose
+## What readers can do
 
-A quiet, ad-free space for curious minds - where readers can explore in-depth articles and directly influence what gets written next by requesting and voting on topics.
+- Read posts (Bengali or English), with text size and dark mode controls
+- Like posts and join the discussion, with replies (sign-in required)
+- Ask for the topics they want examined next, and vote on other requests
 
-## Core Features
+## What the owner can do
 
-- **Posts** - Admin-authored, research-based articles written with a rich text editor
-- **Engagement** - Like, comment (with replies), and share on posts
-- **Topic Requests** - Readers suggest topics and upvote/downvote existing requests
-- **Auth** - Google social login with role-based access (admin/user)
-- **Admin tools** - Full post management (create, edit, delete, draft/publish)
+- Write, edit, draft and publish posts with a rich text editor (images included)
+- Manage topic requests and moderate comments
 
-## Tech Stack
+## Design
 
-**Frontend** - Next.js (App Router), Tailwind CSS, Framer Motion, Tiptap, Lottie
+- Layered 3D look made with plain CSS: a tilting hero book and mouse-tilt cards. No WebGL and no 3D library, so it stays light on cheap phones. Everything respects "reduce motion".
+- Phone-first: bottom navigation, thumb-sized buttons, 16px inputs (no iOS zoom).
+- Light and dark themes, set before first paint.
 
-**Backend** - Express 5, MongoDB (Mongoose), Better Auth
+## Tech
 
-**Other** - imgBB (image hosting), Vercel + Render (deployment)
+Frontend: Next.js (App Router), Tailwind CSS 4, Tiptap
+Backend: Express 5, MongoDB (Mongoose), Better Auth, zod
+Hosting: Vercel (client) and Render (server), Cloudinary (images)
 
 ## Live
 
-[https://tfknowledge.vercel.app](https://tfknowledge.vercel.app)
+https://tfknowledge.vercel.app

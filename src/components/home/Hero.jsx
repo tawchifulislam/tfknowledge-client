@@ -1,42 +1,28 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import bookIllustration from '@/assets/animations/tfk_book.svg';
+import BookScene from '@/components/3d/BookScene';
 
 export default function Hero() {
   return (
-    <section className="grid items-center gap-10 py-10 sm:py-12 lg:grid-cols-2 lg:py-14">
+    <section className="grid items-center gap-6 py-8 sm:py-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:py-16">
       <div className="text-center lg:text-left">
-        <h1 className="mx-auto max-w-xl font-serif text-4xl font-semibold leading-tight tracking-tight text-text sm:text-5xl lg:mx-0">
+        <h1 className="font-display mx-auto max-w-xl text-[2.6rem] leading-[1.1] text-text sm:text-6xl lg:mx-0">
           A quiet corner for curious minds
         </h1>
         <p className="mx-auto mt-5 max-w-lg text-base text-text-muted sm:text-lg lg:mx-0">
-          Original writing on ideas worth exploring. Ask for what you want to
-          read, and vote on what comes next.
+          Essays on history and literature, written with sources. Read, join the
+          discussion, and tell us which topic to examine next.
         </p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
-          <Link
-            href="/posts"
-            className="rounded-full bg-text px-6 py-2.5 text-sm font-medium text-bg transition-transform hover:bg-accent active:scale-95"
-          >
+        <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start">
+          <Link href="/posts" className="btn btn-primary">
             Explore posts
           </Link>
-          <Link
-            href="/requests"
-            className="rounded-full border border-border px-6 py-2.5 text-sm font-medium text-text transition-transform hover:bg-gray-50 active:scale-95"
-          >
+          <Link href="/requests" className="btn btn-ghost">
             Request a topic
           </Link>
         </div>
       </div>
 
-      <div className="mx-auto flex h-72 w-full max-w-md items-center justify-center sm:h-80 lg:h-96 lg:max-w-lg">
-        <Image
-          src={bookIllustration}
-          alt="An open book"
-          priority
-          className="h-full w-full object-contain"
-        />
-      </div>
+      <BookScene />
     </section>
   );
 }

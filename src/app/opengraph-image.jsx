@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 
+export const alt = 'Thirsty for Knowledge';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -13,27 +14,21 @@ export default async function Image() {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: '#FAFAF9',
+        backgroundColor: '#0A3B2C',
       }}
     >
       <div
         style={{
-          fontSize: 64,
+          fontSize: 72,
           fontWeight: 600,
-          color: '#1C1917',
+          color: '#F2F5F1',
           textAlign: 'center',
         }}
       >
         Thirsty for Knowledge
       </div>
-      <div
-        style={{
-          fontSize: 28,
-          color: '#B45309',
-          marginTop: 20,
-        }}
-      >
-        A quiet corner for curious minds
+      <div style={{ fontSize: 30, color: '#E2B35C', marginTop: 22 }}>
+        Essays on history and literature
       </div>
     </div>,
     { ...size },
