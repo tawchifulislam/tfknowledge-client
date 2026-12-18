@@ -3,7 +3,7 @@ import Tilt from '@/components/3d/Tilt';
 import { cdnImage, cdnSrcSet } from '@/lib/images';
 import { formatDate, readingLabel, firstLetter } from '@/lib/format';
 
-export default function PostCard({ post, featured = false, priority = false }) {
+export default function PostCard({ post, featured = false, priority = false, index = 0 }) {
   const lang = post.language || 'bn';
   const sizes = featured
     ? '(min-width: 1024px) 66vw, 100vw'
@@ -13,7 +13,10 @@ export default function PostCard({ post, featured = false, priority = false }) {
     .join(' · ');
 
   return (
-    <Tilt className={featured ? 'lg:col-span-2 lg:row-span-2' : ''}>
+    <Tilt
+      index={index}
+      className={featured ? 'lg:col-span-2 lg:row-span-2' : ''}
+    >
       <Link
         href={`/posts/${post.slug}`}
         lang={lang}

@@ -9,7 +9,7 @@ import AdminGate from '@/components/admin/AdminGate';
 import Container from '@/components/layout/Container';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
 import Skeleton from '@/components/shared/Skeleton';
-import { Pencil, Trash2, ExternalLink } from 'lucide-react';
+import { IconEdit, IconTrash, IconOpen } from '@/components/shared/icons';
 
 export default function ManagePostsPage() {
   return (
@@ -103,24 +103,24 @@ function ManagePosts() {
                     <Link
                       href={`/posts/${post.slug}`}
                       aria-label="View post"
-                      className="flex h-11 w-11 items-center justify-center rounded-full text-text-muted hover:bg-surface-2 hover:text-text"
+                      className="icon-btn"
                     >
-                      <ExternalLink size={16} />
+                      <IconOpen size={20} />
                     </Link>
                   )}
                   <Link
                     href={`/admin/edit/${post._id}`}
                     aria-label="Edit post"
-                    className="flex h-11 w-11 items-center justify-center rounded-full text-text-muted hover:bg-surface-2 hover:text-text"
+                    className="icon-btn"
                   >
-                    <Pencil size={16} />
+                    <IconEdit size={20} />
                   </Link>
                   <button
                     onClick={() => setConfirmTarget(post._id)}
                     aria-label="Delete post"
-                    className="flex h-11 w-11 items-center justify-center rounded-full text-text-muted hover:bg-surface-2 hover:text-destructive"
+                    className="icon-btn hover:text-destructive"
                   >
-                    <Trash2 size={16} />
+                    <IconTrash size={20} />
                   </button>
                 </div>
               </div>

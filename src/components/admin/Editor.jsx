@@ -8,20 +8,7 @@ import Link from '@tiptap/extension-link';
 import Image from '@tiptap/extension-image';
 import { toast } from 'sonner';
 import { uploadImage } from '@/lib/uploadImage';
-import {
-  Bold,
-  Italic,
-  Heading2,
-  Heading3,
-  List,
-  ListOrdered,
-  Quote,
-  LinkIcon,
-  ImagePlus,
-  Undo2,
-  Redo2,
-  Loader2,
-} from 'lucide-react';
+import { IconBold, IconItalic, IconH2, IconH3, IconBullets, IconNumbers, IconQuote, IconLink, IconImage, IconUndo, IconRedo, IconSpinner } from '@/components/shared/icons';
 
 const normalizeUrl = value => {
   const url = value.trim();
@@ -82,38 +69,38 @@ export default function Editor({ content, onChange, language = 'bn' }) {
     <div className="rounded-2xl border border-border bg-surface">
       <div className="sticky top-14 z-10 flex flex-wrap gap-1 rounded-t-2xl border-b border-border bg-surface/95 p-2 backdrop-blur sm:top-16">
         <Tool label="Bold" active={editor.isActive('bold')} onClick={() => editor.chain().focus().toggleBold().run()}>
-          <Bold size={16} />
+          <IconBold size={20} />
         </Tool>
         <Tool label="Italic" active={editor.isActive('italic')} onClick={() => editor.chain().focus().toggleItalic().run()}>
-          <Italic size={16} />
+          <IconItalic size={20} />
         </Tool>
         <Tool label="Heading" active={editor.isActive('heading', { level: 2 })} onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}>
-          <Heading2 size={16} />
+          <IconH2 size={20} />
         </Tool>
         <Tool label="Subheading" active={editor.isActive('heading', { level: 3 })} onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}>
-          <Heading3 size={16} />
+          <IconH3 size={20} />
         </Tool>
         <Tool label="Bulleted list" active={editor.isActive('bulletList')} onClick={() => editor.chain().focus().toggleBulletList().run()}>
-          <List size={16} />
+          <IconBullets size={20} />
         </Tool>
         <Tool label="Numbered list" active={editor.isActive('orderedList')} onClick={() => editor.chain().focus().toggleOrderedList().run()}>
-          <ListOrdered size={16} />
+          <IconNumbers size={20} />
         </Tool>
         <Tool label="Quote" active={editor.isActive('blockquote')} onClick={() => editor.chain().focus().toggleBlockquote().run()}>
-          <Quote size={16} />
+          <IconQuote size={20} />
         </Tool>
         <Tool label="Link" active={editor.isActive('link')} onClick={setLink}>
-          <LinkIcon size={16} />
+          <IconLink size={20} />
         </Tool>
         <Tool label="Insert image" onClick={() => fileRef.current?.click()} disabled={uploading}>
-          {uploading ? <Loader2 size={16} className="animate-spin" /> : <ImagePlus size={16} />}
+          {uploading ? <IconSpinner size={20} className="animate-spin" /> : <IconImage size={20} />}
         </Tool>
         <span className="mx-1 hidden w-px bg-border sm:block" />
         <Tool label="Undo" onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()}>
-          <Undo2 size={16} />
+          <IconUndo size={20} />
         </Tool>
         <Tool label="Redo" onClick={() => editor.chain().focus().redo().run()} disabled={!editor.can().redo()}>
-          <Redo2 size={16} />
+          <IconRedo size={20} />
         </Tool>
         <input ref={fileRef} type="file" accept="image/*" onChange={handleImage} className="hidden" />
       </div>
@@ -137,8 +124,8 @@ function Tool({ children, active, onClick, label, disabled }) {
       disabled={disabled}
       aria-label={label}
       aria-pressed={active}
-      className={`flex h-10 w-10 items-center justify-center rounded-lg transition-colors disabled:opacity-35 ${
-        active ? 'bg-accent text-accent-ink' : 'text-text-muted hover:bg-surface-2 hover:text-text'
+      className={`icon-btn h-10 w-10 rounded-xl ${
+        active ? 'bg-accent text-accent-ink hover:bg-accent hover:text-accent-ink' : ''
       }`}
     >
       {children}

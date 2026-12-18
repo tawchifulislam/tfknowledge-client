@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Loader2 } from 'lucide-react';
+import { IconSpinner } from '@/components/shared/icons';
 import { signIn } from '@/lib/auth-client';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || '';
@@ -35,7 +35,7 @@ export default function SignInButtons() {
       disabled={loading}
       className="btn btn-ghost w-full"
     >
-      {loading && <Loader2 size={16} className="animate-spin" />}
+      {loading && <IconSpinner size={16} className="animate-spin" />}
       Continue with Google
     </button>
   );

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { ImagePlus, X, Loader2 } from 'lucide-react';
+import { IconImage, IconClose, IconSpinner } from '@/components/shared/icons';
 import { uploadImage } from '@/lib/uploadImage';
 import { cdnImage } from '@/lib/images';
 import Editor from '@/components/admin/Editor';
@@ -184,14 +184,14 @@ export default function PostForm({
               type="button"
               onClick={() => set('coverImage', null)}
               aria-label="Remove cover image"
-              className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80"
+              className="icon-btn absolute right-3 top-3 bg-black/55 text-white hover:bg-black/75 hover:text-white"
             >
-              <X size={16} />
+              <IconClose size={18} />
             </button>
           </div>
         ) : (
-          <label className="flex h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border text-text-muted hover:bg-surface-2">
-            {uploading ? <Loader2 size={20} className="animate-spin" /> : <ImagePlus size={20} />}
+          <label className="flex h-36 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border text-text-muted transition-colors hover:border-accent hover:bg-surface-2 hover:text-text">
+            {uploading ? <IconSpinner size={26} className="animate-spin" /> : <IconImage size={30} />}
             <span className="text-sm">{uploading ? 'Uploading...' : 'Add a cover image'}</span>
             <input
               type="file"
@@ -226,7 +226,7 @@ export default function PostForm({
           disabled={submitting}
           className="btn btn-primary"
         >
-          {submitting && <Loader2 size={14} className="animate-spin" />}
+          {submitting && <IconSpinner size={16} className="animate-spin" />}
           {publishLabel}
         </button>
       </div>

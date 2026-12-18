@@ -48,6 +48,7 @@ export default async function LatestPosts() {
             post={post}
             featured={index === 0 && posts.length === 3}
             priority={index === 0}
+            index={index}
           />
         ))}
       </div>

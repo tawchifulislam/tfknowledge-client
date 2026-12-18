@@ -7,7 +7,7 @@ import { getMyTopicRequests } from '@/lib/api';
 import Container from '@/components/layout/Container';
 import Skeleton from '@/components/shared/Skeleton';
 import { STATUS_OPTIONS, STATUS_STYLES } from '@/components/requests/TopicRequestCard';
-import { User, PenLine, FileText, LogOut } from 'lucide-react';
+import { IconUser, IconWrite, IconManage, IconSignOut } from '@/components/shared/icons';
 
 export default function ProfilePage() {
   const { data: session, isPending } = useSession();
@@ -64,7 +64,7 @@ export default function ProfilePage() {
           />
         ) : (
           <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-surface-2 text-xl font-medium text-text-muted">
-            {session.user.name?.charAt(0).toUpperCase() || <User size={24} />}
+            {session.user.name?.charAt(0).toUpperCase() || <IconUser size={28} />}
           </div>
         )}
         <div className="min-w-0">
@@ -75,12 +75,12 @@ export default function ProfilePage() {
 
       {isAdmin && (
         <div className="mt-8 grid gap-3 sm:grid-cols-2">
-          <Link href="/admin/write" className="depth-1 flex items-center gap-3 rounded-2xl border border-border bg-surface p-4 text-text">
-            <PenLine size={18} className="text-accent" />
+          <Link href="/admin/write" className="depth-1 flex items-center gap-3 rounded-2xl border border-border bg-surface p-4 text-text transition-transform duration-200 active:scale-[0.98] hover:-translate-y-0.5">
+            <IconWrite size={24} className="text-accent" />
             Write a post
           </Link>
-          <Link href="/admin/posts" className="depth-1 flex items-center gap-3 rounded-2xl border border-border bg-surface p-4 text-text">
-            <FileText size={18} className="text-accent" />
+          <Link href="/admin/posts" className="depth-1 flex items-center gap-3 rounded-2xl border border-border bg-surface p-4 text-text transition-transform duration-200 active:scale-[0.98] hover:-translate-y-0.5">
+            <IconManage size={24} className="text-accent" />
             Manage posts
           </Link>
         </div>
@@ -132,7 +132,7 @@ export default function ProfilePage() {
       )}
 
       <button onClick={() => signOut()} className="btn btn-ghost mt-10 w-full text-destructive sm:w-auto">
-        <LogOut size={16} />
+        <IconSignOut size={20} />
         Sign out
       </button>
     </Container>

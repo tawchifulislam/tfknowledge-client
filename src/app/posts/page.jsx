@@ -1,5 +1,6 @@
-import { BookOpen } from 'lucide-react';
+import Link from 'next/link';
 import Container from '@/components/layout/Container';
+import { IconPosts, IconClose } from '@/components/shared/icons';
 import PostCard from '@/components/posts/PostCard';
 import PostsExplorer from '@/components/posts/PostsExplorer';
 import Pagination from '@/components/posts/Pagination';
@@ -22,7 +23,7 @@ export default async function PostsPage({ searchParams }) {
   ]);
 
   const failed = postsResult.status === 'rejected';
-  const { posts = [], totalPages = 1, currentPage = 1 } = failed ? {} : postsResult.value;
+  const { posts = [], total = 0, totalPages = 1, currentPage = 1 } = failed ? {} : postsResult.value;
   const tags = tagsResult.status === 'fulfilled' ? tagsResult.value : [];
 
   return (
@@ -31,6 +32,20 @@ export default async function PostsPage({ searchParams }) {
 
       <PostsExplorer initialQuery={q} activeTag={tag || null} tags={tags} />
 
+      {!failed && (q || tag) && (
+        <p className="mt-6 flex flex-wrap items-center gap-2 text-sm text-text-muted">
+          <span>
+            {total} {total === 1 ? 'result' : 'results'}
+            {q && <> for &ldquo;{q}&rdquo;</>}
+            {tag && <> in {tag}</>}
+          </span>
+          <Link href="/posts" className="inline-flex min-h-9 items-center gap-1 rounded-full border border-border bg-surface px-3 text-text hover:bg-surface-2">
+            <IconClose size={12} />
+            Clear
+          </Link>
+        </p>
+      )}
+
       {failed ? (
         <p className="mt-10 rounded-2xl border border-dashed border-border p-8 text-center text-sm text-text-muted">
           Posts could not be loaded right now. The server may be waking up, so
@@ -38,7 +53,7 @@ export default async function PostsPage({ searchParams }) {
         </p>
       ) : posts.length === 0 ? (
         <div className="mt-12 flex flex-col items-center gap-3 py-12 text-center">
-          <BookOpen size={32} className="text-text-muted/50" />
+          <IconPosts size={44} className="text-text-muted/60" />
           <p className="text-text-muted">
             {q || tag ? 'No posts match your search.' : 'No posts yet.'}
           </p>
@@ -46,7 +61,7 @@ export default async function PostsPage({ searchParams }) {
       ) : (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post, index) => (
-            <PostCard key={post.slug} post={post} priority={index < 3} />
+            <PostCard key={post.slug} post={post} priority={index < 3} index={index} />
           ))}
         </div>
       )}

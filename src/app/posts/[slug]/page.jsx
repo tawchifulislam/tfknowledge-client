@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { Lightbulb } from 'lucide-react';
+import { IconIdea } from '@/components/shared/icons';
 import Container from '@/components/layout/Container';
 import { getPostBySlug } from '@/lib/api';
 import { cdnImage, cdnSrcSet, optimizeContentImages } from '@/lib/images';
@@ -143,7 +143,7 @@ export default async function SinglePostPage({ params }) {
         <aside className="depth-1 mt-14 flex flex-col gap-4 rounded-3xl border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold-soft text-gold">
-              <Lightbulb size={18} />
+              <IconIdea size={22} />
             </span>
             <div>
               <p className="font-display text-xl text-text">

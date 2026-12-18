@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { Heart, MessageCircle, Share2 } from 'lucide-react';
+import { IconHeart, IconComment, IconShare } from '@/components/shared/icons';
 import { toast } from 'sonner';
+import { tap } from '@/lib/haptics';
 import { useSession } from '@/lib/auth-client';
 import { toggleReaction } from '@/lib/api';
 
@@ -60,7 +61,10 @@ export default function ReactionBar({
       total: previous.total + delta,
       userReaction: liked ? null : 'like',
     });
-    if (!liked) setPopKey(k => k + 1);
+    if (!liked) {
+      setPopKey(k => k + 1);
+      tap();
+    }
 
     try {
       await toggleReaction(postId, 'like');
@@ -78,34 +82,32 @@ export default function ReactionBar({
         onClick={handleLike}
         aria-pressed={liked}
         aria-label={liked ? 'Remove like' : 'Like this post'}
-        className={`flex min-h-12 items-center gap-2 rounded-full px-4 text-sm transition-colors ${
-          liked ? 'bg-gold-soft text-gold' : 'text-text-muted hover:bg-surface-2 hover:text-text'
-        }`}
+        className="pill"
       >
-        <Heart
+        <IconHeart
           key={popKey}
-          size={20}
-          fill={liked ? 'currentColor' : 'none'}
+          size={24}
+          weight={liked ? 'fill' : 'duotone'}
           className={liked && popKey > 0 ? 'heart-pop' : ''}
         />
-        <span className="min-w-4 tabular-nums">{ready ? totalLikes || '' : ''}</span>
+        <span className="min-w-4 text-[0.95rem] tabular-nums">{ready ? totalLikes || '' : ''}</span>
       </button>
 
       <a
         href="#comments"
         aria-label="Go to comments"
-        className="flex min-h-12 items-center gap-2 rounded-full px-4 text-sm text-text-muted transition-colors hover:bg-surface-2 hover:text-text"
+        className="pill"
       >
-        <MessageCircle size={20} />
+        <IconComment size={24} />
         <span className="min-w-4 tabular-nums">{commentCount || ''}</span>
       </a>
 
       <button
         onClick={handleShare}
         aria-label="Share this post"
-        className="ml-auto flex min-h-12 items-center gap-2 rounded-full px-4 text-sm text-text-muted transition-colors hover:bg-surface-2 hover:text-text"
+        className="pill ml-auto"
       >
-        <Share2 size={20} />
+        <IconShare size={24} />
       </button>
     </div>
   );

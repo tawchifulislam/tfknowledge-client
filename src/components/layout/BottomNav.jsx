@@ -2,10 +2,17 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, BookOpen, Lightbulb, User, LogIn } from 'lucide-react';
+import {
+  IconHome,
+  IconPosts,
+  IconIdea,
+  IconUser,
+  IconSignIn,
+} from '@/components/shared/icons';
 import { useSession } from '@/lib/auth-client';
 
 // On a phone the thumb reaches the bottom of the screen, not the top.
+// One highlight slides between the tabs instead of jumping.
 export default function BottomNav() {
   const pathname = usePathname();
   const { data: session, isPending } = useSession();
@@ -16,34 +23,45 @@ export default function BottomNav() {
   }
 
   const items = [
-    { href: '/', label: 'Home', icon: Home },
-    { href: '/posts', label: 'Posts', icon: BookOpen },
-    { href: '/requests', label: 'Requests', icon: Lightbulb },
+    { href: '/', label: 'Home', icon: IconHome },
+    { href: '/posts', label: 'Posts', icon: IconPosts },
+    { href: '/requests', label: 'Requests', icon: IconIdea },
     session || isPending
-      ? { href: '/profile', label: 'Profile', icon: User }
-      : { href: '/sign-in', label: 'Sign in', icon: LogIn },
+      ? { href: '/profile', label: 'Profile', icon: IconUser }
+      : { href: '/sign-in', label: 'Sign in', icon: IconSignIn },
   ];
+
+  const activeIndex = items.findIndex(({ href }) =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href),
+  );
 
   return (
     <nav
       aria-label="Main"
       className="fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden"
     >
-      <ul className="glass depth-2 mx-auto flex max-w-md items-stretch justify-between rounded-full border border-border p-1.5">
-        {items.map(({ href, label, icon: Icon }) => {
-          const active = href === '/' ? pathname === '/' : pathname.startsWith(href);
+      <ul className="glass depth-2 relative mx-auto flex max-w-md items-stretch rounded-full border border-border p-1.5">
+        <span
+          aria-hidden="true"
+          className="btn-primary pointer-events-none absolute inset-y-1.5 left-1.5 rounded-full transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{
+            width: 'calc((100% - 0.75rem) / 4)',
+            transform: `translateX(${Math.max(activeIndex, 0) * 100}%)`,
+            opacity: activeIndex < 0 ? 0 : 1,
+          }}
+        />
+        {items.map(({ href, label, icon: Icon }, index) => {
+          const active = index === activeIndex;
           return (
-            <li key={href} className="flex-1">
+            <li key={href} className="relative flex-1">
               <Link
                 href={href}
                 aria-current={active ? 'page' : undefined}
-                className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[0.68rem] transition-colors ${
-                  active
-                    ? 'bg-accent font-medium text-accent-ink'
-                    : 'text-text-muted active:bg-surface-2'
+                className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[0.68rem] transition-colors duration-300 ${
+                  active ? 'font-medium text-accent-ink' : 'text-text-muted active:text-text'
                 }`}
               >
-                <Icon size={19} strokeWidth={active ? 2.3 : 1.8} />
+                <Icon size={22} weight={active ? 'fill' : 'duotone'} />
                 {label}
               </Link>
             </li>

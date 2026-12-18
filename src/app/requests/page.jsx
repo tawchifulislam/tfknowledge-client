@@ -8,7 +8,7 @@ import { getAllTopicRequests, createTopicRequest } from '@/lib/api';
 import Container from '@/components/layout/Container';
 import TopicRequestCard from '@/components/requests/TopicRequestCard';
 import Skeleton from '@/components/shared/Skeleton';
-import { Loader2, Lightbulb } from 'lucide-react';
+import { IconSpinner, IconIdea } from '@/components/shared/icons';
 
 const TITLE_MAX = 150;
 const REASON_MAX = 500;
@@ -134,7 +134,7 @@ export default function RequestsPage() {
               {reason.length > REASON_MAX * 0.8 ? `${reason.length}/${REASON_MAX}` : ''}
             </span>
             <button onClick={handleSubmit} disabled={!canSubmit} className="btn btn-primary">
-              {submitting && <Loader2 size={14} className="animate-spin" />}
+              {submitting && <IconSpinner size={16} className="animate-spin" />}
               Submit request
             </button>
           </div>
@@ -174,7 +174,7 @@ export default function RequestsPage() {
             </p>
           ) : topics.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-border py-12 text-center">
-              <Lightbulb size={28} className="mx-auto mb-3 text-text-muted/50" />
+              <IconIdea size={44} className="mx-auto mb-3 text-text-muted/60" />
               <p className="text-text-muted">No requests yet.</p>
               <p className="mt-1 text-sm text-text-muted/80">
                 Be the first to suggest a topic.
@@ -190,7 +190,7 @@ export default function RequestsPage() {
               {page < totalPages && (
                 <div className="mt-6 flex justify-center">
                   <button onClick={loadMore} disabled={loadingMore} className="btn btn-ghost">
-                    {loadingMore && <Loader2 size={14} className="animate-spin" />}
+                    {loadingMore && <IconSpinner size={16} className="animate-spin" />}
                     Show more
                   </button>
                 </div>

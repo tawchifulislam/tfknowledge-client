@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { Minus, Plus } from 'lucide-react';
+import { IconMinus, IconPlus } from '@/components/shared/icons';
 
 const SIZES = ['sm', 'md', 'lg', 'xl'];
 
@@ -35,26 +35,26 @@ export default function ReaderControls() {
     <div
       role="group"
       aria-label="Text size"
-      className="inline-flex items-center rounded-full border border-border bg-surface"
+      className="depth-1 inline-flex items-center rounded-full border border-border bg-surface p-0.5"
     >
       <button
         onClick={() => change(-1)}
         disabled={index <= 0}
         aria-label="Smaller text"
-        className="flex h-11 w-11 items-center justify-center rounded-full text-text-muted hover:text-text disabled:opacity-30"
+        className="icon-btn h-10 w-10"
       >
-        <Minus size={16} />
+        <IconMinus size={16} />
       </button>
-      <span aria-hidden="true" className="px-1 font-display text-lg text-text">
+      <span aria-hidden="true" className="min-w-8 text-center font-display text-lg text-text">
         Aa
       </span>
       <button
         onClick={() => change(1)}
         disabled={index >= SIZES.length - 1}
         aria-label="Larger text"
-        className="flex h-11 w-11 items-center justify-center rounded-full text-text-muted hover:text-text disabled:opacity-30"
+        className="icon-btn h-10 w-10"
       >
-        <Plus size={16} />
+        <IconPlus size={16} />
       </button>
     </div>
   );

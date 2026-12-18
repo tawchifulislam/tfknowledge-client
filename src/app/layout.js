@@ -106,9 +106,11 @@ export default function RootLayout({ children }) {
           offset={{ top: 'calc(env(safe-area-inset-top) + 12px)' }}
           toastOptions={{
             style: {
-              background: 'var(--color-text)',
-              color: 'var(--color-bg)',
-              border: 'none',
+              background: 'var(--color-surface)',
+              color: 'var(--color-text)',
+              border: '1px solid var(--color-border)',
+              borderRadius: '16px',
+              boxShadow: '0 18px 40px -14px rgb(0 0 0 / 0.35)',
               fontSize: '14px',
             },
           }}

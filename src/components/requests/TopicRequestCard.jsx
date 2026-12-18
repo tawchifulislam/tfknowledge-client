@@ -1,18 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronUp, ChevronDown, Trash2 } from 'lucide-react';
+import { IconUp, IconDown, IconTrash } from '@/components/shared/icons';
 import { toast } from 'sonner';
+import { tap } from '@/lib/haptics';
 import { useSession } from '@/lib/auth-client';
 import { castVote, deleteTopicRequest, updateTopicStatus } from '@/lib/api';
 import { timeAgo } from '@/lib/format';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { Menu, MenuTrigger, MenuContent, MenuItem } from '@/components/shared/Menu';
 
 export const STATUS_OPTIONS = [
   { value: 'pending', label: 'Pending' },
@@ -46,6 +42,7 @@ export default function TopicRequestCard({ topic, onDeleted }) {
     if (voting) return;
 
     setVoting(true);
+    tap();
     const previousVote = userVote;
     const previousScore = score;
     const nextVote = previousVote === value ? 0 : value;
@@ -102,11 +99,9 @@ export default function TopicRequestCard({ topic, onDeleted }) {
           disabled={voting}
           aria-label="Upvote"
           aria-pressed={userVote === 1}
-          className={`flex h-11 w-11 items-center justify-center rounded-lg ${
-            userVote === 1 ? 'text-accent' : 'text-text-muted active:text-text'
-          }`}
+          className={`icon-btn h-11 w-11 ${userVote === 1 ? 'text-accent' : ''}`}
         >
-          <ChevronUp size={22} strokeWidth={userVote === 1 ? 3 : 2} />
+          <IconUp size={22} weight={userVote === 1 ? 'fill' : 'bold'} />
         </button>
         <span className="text-sm font-medium tabular-nums text-text">{score}</span>
         <button
@@ -114,11 +109,9 @@ export default function TopicRequestCard({ topic, onDeleted }) {
           disabled={voting}
           aria-label="Downvote"
           aria-pressed={userVote === -1}
-          className={`flex h-11 w-11 items-center justify-center rounded-lg ${
-            userVote === -1 ? 'text-destructive' : 'text-text-muted active:text-text'
-          }`}
+          className={`icon-btn h-11 w-11 ${userVote === -1 ? 'text-destructive' : ''}`}
         >
-          <ChevronDown size={22} strokeWidth={userVote === -1 ? 3 : 2} />
+          <IconDown size={22} weight={userVote === -1 ? 'fill' : 'bold'} />
         </button>
       </div>
 
@@ -130,24 +123,24 @@ export default function TopicRequestCard({ topic, onDeleted }) {
 
           <div className="flex shrink-0 items-center gap-1">
             {isAdmin ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger
-                  className={`rounded-full px-3 py-1.5 text-xs font-medium ${STATUS_STYLES[status]}`}
+              <Menu>
+                <MenuTrigger
+                  className={`inline-flex min-h-9 items-center gap-1 rounded-full px-3.5 text-xs font-medium transition-transform active:scale-95 ${STATUS_STYLES[status]}`}
                 >
                   {statusLabel}
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-40 p-1">
+                  <IconDown size={12} />
+                </MenuTrigger>
+                <MenuContent align="end" className="w-44">
                   {STATUS_OPTIONS.map(option => (
-                    <DropdownMenuItem
+                    <MenuItem
                       key={option.value}
                       onClick={() => handleStatusChange(option.value)}
-                      className="py-2 text-sm"
                     >
                       {option.label}
-                    </DropdownMenuItem>
+                    </MenuItem>
                   ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
+                </MenuContent>
+              </Menu>
             ) : (
               status !== 'pending' && (
                 <span
@@ -162,9 +155,9 @@ export default function TopicRequestCard({ topic, onDeleted }) {
               <button
                 onClick={() => setConfirmOpen(true)}
                 aria-label="Delete request"
-                className="flex h-10 w-10 items-center justify-center rounded-full text-text-muted hover:bg-surface-2 hover:text-destructive"
+                className="icon-btn h-10 w-10 hover:text-destructive"
               >
-                <Trash2 size={16} />
+                <IconTrash size={20} />
               </button>
             )}
           </div>

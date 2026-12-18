@@ -1,31 +1,20 @@
 'use client';
 
 import { useState } from 'react';
-import { Trash2, Pencil, X, Check, Loader2 } from 'lucide-react';
+import {
+  IconTrash,
+  IconEdit,
+  IconClose,
+  IconCheck,
+  IconSpinner,
+  IconReply,
+} from '@/components/shared/icons';
 import { toast } from 'sonner';
 import { useSession } from '@/lib/auth-client';
 import { deleteComment, updateComment } from '@/lib/api';
 import { timeAgo } from '@/lib/format';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
-
-function Avatar({ name, image }) {
-  if (image) {
-    return (
-      <img
-        src={image}
-        alt=""
-        referrerPolicy="no-referrer"
-        loading="lazy"
-        className="h-9 w-9 shrink-0 rounded-full object-cover"
-      />
-    );
-  }
-  return (
-    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-2 text-sm font-medium text-text-muted">
-      {(name || '?').trim().charAt(0).toUpperCase()}
-    </span>
-  );
-}
+import Avatar from '@/components/shared/Avatar';
 
 // One comment or one reply. Both behave the same: reply, edit, delete.
 function CommentBody({ comment, onReply, onDeleted, onEdited, replying, onToggleReply }) {
@@ -89,8 +78,8 @@ function CommentBody({ comment, onReply, onDeleted, onEdited, replying, onToggle
               className="field resize-none"
             />
             <div className="mt-2 flex gap-2">
-              <button onClick={handleSave} disabled={saving} className="btn btn-primary min-h-10 px-4">
-                {saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />}
+              <button onClick={handleSave} disabled={saving} className="btn btn-primary btn-sm">
+                {saving ? <IconSpinner size={14} className="animate-spin" /> : <IconCheck size={14} />}
                 Save
               </button>
               <button
@@ -98,9 +87,9 @@ function CommentBody({ comment, onReply, onDeleted, onEdited, replying, onToggle
                   setEditing(false);
                   setEditText(comment.content);
                 }}
-                className="btn btn-ghost min-h-10 px-4"
+                className="btn btn-ghost btn-sm"
               >
-                <X size={14} />
+                <IconClose size={14} />
                 Cancel
               </button>
             </div>
@@ -121,27 +110,28 @@ function CommentBody({ comment, onReply, onDeleted, onEdited, replying, onToggle
             {session && (
               <button
                 onClick={onToggleReply}
-                className="min-h-9 rounded-full px-2.5 hover:bg-surface-2 hover:text-text"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 transition-colors hover:bg-surface-2 hover:text-text active:scale-95"
               >
-                {replying ? 'Cancel reply' : 'Reply'}
+                <IconReply size={16} />
+                {replying ? 'Cancel' : 'Reply'}
               </button>
             )}
             {isOwner && (
               <button
                 onClick={() => setEditing(true)}
                 aria-label="Edit comment"
-                className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-surface-2 hover:text-text"
+                className="icon-btn h-10 w-10"
               >
-                <Pencil size={14} />
+                <IconEdit size={18} />
               </button>
             )}
             {(isOwner || isAdmin) && (
               <button
                 onClick={() => setConfirmOpen(true)}
                 aria-label="Delete comment"
-                className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-surface-2 hover:text-destructive"
+                className="icon-btn h-10 w-10 hover:text-destructive"
               >
-                <Trash2 size={14} />
+                <IconTrash size={18} />
               </button>
             )}
           </div>
@@ -225,9 +215,9 @@ export default function CommentItem({ comment, replies, onReply, onDeleted, onEd
             <button
               onClick={handleSend}
               disabled={sending || !replyText.trim()}
-              className="btn btn-primary min-h-10 px-5"
+              className="btn btn-primary btn-sm"
             >
-              {sending && <Loader2 size={14} className="animate-spin" />}
+              {sending && <IconSpinner size={14} className="animate-spin" />}
               Post reply
             </button>
           </div>

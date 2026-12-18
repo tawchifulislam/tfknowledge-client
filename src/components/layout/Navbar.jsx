@@ -51,7 +51,7 @@ export default function Navbar() {
           <ThemeToggle />
           <div className="hidden h-11 min-w-11 items-center sm:flex">
             {isPending ? (
-              <div className="h-9 w-9 animate-pulse rounded-full bg-surface-2" />
+              <div className="h-9 w-9 shimmer rounded-full" />
             ) : session ? (
               <ProfileMenu />
             ) : (

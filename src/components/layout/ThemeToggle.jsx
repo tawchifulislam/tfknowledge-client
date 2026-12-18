@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { Moon, Sun } from 'lucide-react';
+import { IconMoon, IconSun } from '@/components/shared/icons';
 
 const subscribe = callback => {
   const observer = new MutationObserver(callback);
@@ -34,9 +34,15 @@ export default function ThemeToggle() {
     <button
       onClick={toggle}
       aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="flex h-11 w-11 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-surface-2 hover:text-text"
+      className="icon-btn"
     >
-      {theme === 'dark' ? <Sun size={18} /> : theme === 'light' ? <Moon size={18} /> : <span className="h-[18px] w-[18px]" />}
+      {theme === 'dark' ? (
+        <IconSun size={22} />
+      ) : theme === 'light' ? (
+        <IconMoon size={22} />
+      ) : (
+        <span className="h-[22px] w-[22px]" />
+      )}
     </button>
   );
 }

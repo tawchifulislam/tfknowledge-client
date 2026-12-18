@@ -4,7 +4,7 @@ import { useRef } from 'react';
 
 // Tilts a card toward the mouse. Phones and tablets skip it entirely
 // (touch has no hover) and get the CSS press effect instead.
-export default function Tilt({ children, className = '', max = 5 }) {
+export default function Tilt({ children, className = '', max = 5, index = 0 }) {
   const cardRef = useRef(null);
   const frame = useRef(0);
 
@@ -35,7 +35,8 @@ export default function Tilt({ children, className = '', max = 5 }) {
 
   return (
     <div
-      className={`tilt-wrap ${className}`}
+      className={`tilt-wrap reveal ${className}`}
+      style={{ '--i': index }}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
     >

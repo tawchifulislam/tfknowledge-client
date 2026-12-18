@@ -3,11 +3,12 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Loader2 } from 'lucide-react';
+import { IconSpinner } from '@/components/shared/icons';
 import { toast } from 'sonner';
 import { useSession } from '@/lib/auth-client';
 import { createComment } from '@/lib/api';
 import CommentItem from './CommentItem';
+import Avatar from '@/components/shared/Avatar';
 import Skeleton from '@/components/shared/Skeleton';
 
 const MAX = 1000;
@@ -75,7 +76,11 @@ export default function CommentSection({ postId, comments, onCommentsChange, fai
       </h2>
 
       {session ? (
-        <div className="mt-5">
+        <div className="mt-5 flex gap-3">
+          <div className="hidden pt-1 sm:block">
+            <Avatar name={session.user.name} image={session.user.image} />
+          </div>
+          <div className="min-w-0 flex-1">
           <textarea
             value={text}
             onChange={e => setText(e.target.value)}
@@ -97,9 +102,10 @@ export default function CommentSection({ postId, comments, onCommentsChange, fai
               disabled={posting || !text.trim()}
               className="btn btn-primary"
             >
-              {posting && <Loader2 size={14} className="animate-spin" />}
+              {posting && <IconSpinner size={14} className="animate-spin" />}
               Post comment
             </button>
+          </div>
           </div>
         </div>
       ) : (
@@ -107,7 +113,7 @@ export default function CommentSection({ postId, comments, onCommentsChange, fai
           <p className="text-sm text-text-muted">Sign in to join the discussion.</p>
           <Link
             href={`/sign-in?next=${encodeURIComponent(pathname)}`}
-            className="btn btn-ghost"
+            className="btn btn-ghost btn-sm"
           >
             Sign in
           </Link>
