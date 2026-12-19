@@ -103,7 +103,7 @@ export default function PostsExplorer({
 
       {tags.length > 0 && (
         <>
-          <div className="no-scrollbar -mx-4 mt-4 flex scroll-pl-4 snap-x gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+          <div className="no-scrollbar -mx-4 mt-2.5 flex scroll-pl-4 snap-x gap-2 overflow-x-auto px-4 pb-3 pt-1.5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
             <Link
               href={tagHref(null)}
               scroll={false}

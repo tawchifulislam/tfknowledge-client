@@ -36,7 +36,7 @@ export default function Footer() {
   const links = socialLinks.filter(link => link.href && link.href !== '#');
 
   return (
-    <footer className="mt-20 border-t border-border">
+    <footer className="cv-auto mt-20 border-t border-border">
       <Container className="flex flex-col items-center gap-5 py-10 sm:flex-row sm:justify-between">
         <Logo />
 

@@ -1,16 +1,24 @@
 import Link from 'next/link';
-import Image from 'next/image';
 
+// Two copies of the same mark: the light page uses the dark head, the dark
+// page uses the light head. CSS shows the right one, so there is no flash.
 export default function Logo({ showText = true }) {
   return (
     <Link href="/" className="flex items-center gap-2" aria-label="Thirsty for Knowledge, home">
-      <Image
-        src="/images/tfk_logo.svg"
+      <img
+        src="/images/tfk-mark-light.svg"
         alt=""
-        width={28}
-        height={28}
-        priority
-        className="h-7 w-7"
+        width={32}
+        height={32}
+        fetchPriority="high"
+        className="mark-light h-8 w-8"
+      />
+      <img
+        src="/images/tfk-mark-dark.svg"
+        alt=""
+        width={32}
+        height={32}
+        className="mark-dark h-8 w-8"
       />
       {showText && (
         <span className="font-display leading-none text-text">

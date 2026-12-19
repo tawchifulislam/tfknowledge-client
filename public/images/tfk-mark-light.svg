@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-81.5 8.5 1050 1050" width="512" height="512" role="img" aria-label="Thirsty: head silhouette with a glowing paperclip-shaped idea bulb">
+  <defs>
+    <clipPath id="bulbClip"><circle cx="507" cy="335" r="298.5"/></clipPath>
+    <clipPath id="ringClip"><circle cx="507" cy="335" r="342"/></clipPath>
+  </defs>
+
+  <!-- idea bulb -->
+  <circle cx="507" cy="335" r="298.5" fill="#FFFF00"/>
+
+  <!-- filament: stems of T, F and K run down into the head -->
+  <g clip-path="url(#ringClip)">
+    <g transform="translate(500 350) rotate(32)" fill="none" stroke="#2F2F2F" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+      <!-- T -->
+      <path d="M-185 900V-105M-240 -105H-130"/>
+      <!-- F -->
+      <path d="M-50 900V-105H28M-50 -5H12"/>
+      <!-- K -->
+      <path d="M100 900V-105M190 -105L108 -5L196 105"/>
+    </g>
+  </g>
+
+  <!-- head profile -->
+  <path fill="#2F2F2F" d="
+    M176.7 423.5
+    C150 455 134 490 138 525
+    C160 600 300 700 428 737
+    C330 722 210 684 130 612
+    C110 630 85 645 82 660
+    C80 675 100 690 115 697
+    C116 712 108 728 112 744
+    C118 748 128 745 126 756
+    C122 772 136 782 142 795
+    C134 810 126 828 136 848
+    C150 872 190 875 262 858
+    C300 868 322 920 338 955
+    C380 935 430 935 470 962
+    C520 1005 570 1030 612 1017
+    C575 985 548 880 548 790
+    C548 745 558 700 566.4 671.8
+    A342 342 0 0 1 176.7 423.5Z"/>
+</svg>

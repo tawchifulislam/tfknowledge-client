@@ -3,10 +3,10 @@ import Link from 'next/link';
 const TABS = [
   { value: '', label: 'All' },
   { value: 'article', label: 'Essays' },
-  { value: 'research', label: 'Reader research' },
+  { value: 'research', label: 'Research' },
 ];
 
-// Server-rendered links: no JavaScript is needed to switch.
+// Server-rendered links, with one highlight that slides to the chosen tab.
 export default function KindTabs({ active = '', q = '', tag = '' }) {
   const href = value => {
     const params = new URLSearchParams();
@@ -17,12 +17,25 @@ export default function KindTabs({ active = '', q = '', tag = '' }) {
     return text ? `/posts?${text}` : '/posts';
   };
 
+  const activeIndex = Math.max(
+    0,
+    TABS.findIndex(tab => tab.value === active),
+  );
+
   return (
     <div
       role="tablist"
       aria-label="Kind of post"
-      className="depth-1 mt-6 inline-flex rounded-full border border-border bg-surface p-1"
+      className="relative mt-6 grid w-full max-w-sm grid-cols-3 rounded-full bg-surface-2 p-1"
     >
+      <span
+        aria-hidden="true"
+        className="btn-primary pointer-events-none absolute inset-y-1 left-1 rounded-full transition-transform duration-500 ease-[cubic-bezier(0.34,1.3,0.64,1)]"
+        style={{
+          width: 'calc((100% - 0.5rem) / 3)',
+          transform: `translateX(${activeIndex * 100}%)`,
+        }}
+      />
       {TABS.map(tab => {
         const selected = tab.value === active;
         return (
@@ -32,10 +45,8 @@ export default function KindTabs({ active = '', q = '', tag = '' }) {
             scroll={false}
             role="tab"
             aria-selected={selected}
-            className={`inline-flex min-h-10 items-center rounded-full px-4 text-sm transition-colors duration-300 ${
-              selected
-                ? 'bg-accent text-accent-ink shadow-sm'
-                : 'text-text-muted hover:text-text'
+            className={`relative z-10 flex min-h-11 items-center justify-center rounded-full text-sm transition-colors duration-300 ${
+              selected ? 'font-medium text-accent-ink' : 'text-text-muted'
             }`}
           >
             {tab.label}

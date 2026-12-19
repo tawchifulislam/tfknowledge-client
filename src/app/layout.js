@@ -9,6 +9,8 @@ import Navbar from '@/components/layout/Navbar';
 import BottomNav from '@/components/layout/BottomNav';
 import Footer from '@/components/layout/Footer';
 import WarmUp from '@/components/layout/WarmUp';
+import Curtain from '@/components/layout/Curtain';
+import NavProgress from '@/components/layout/NavProgress';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import './globals.css';
 
@@ -48,6 +50,9 @@ export const metadata = {
   description:
     'Essays on history and literature, written with sources. Read, discuss, and ask for the topics you want examined next.',
   applicationName: SITE_NAME,
+  icons: {
+    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
+  },
   openGraph: {
     siteName: SITE_NAME,
     type: 'website',
@@ -75,7 +80,8 @@ var d=document.documentElement,s=localStorage.getItem('tfk-theme');
 var dark=s==='dark'||((!s||s==='system')&&matchMedia('(prefers-color-scheme: dark)').matches);
 d.dataset.theme=dark?'dark':'light';d.style.colorScheme=dark?'dark':'light';
 var r=localStorage.getItem('tfk-reader');if(r)d.dataset.reader=r;
-}catch(e){}})();`;
+}catch(e){}
+try{if(location.pathname==='/'&&!sessionStorage.getItem('tfk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.curtain='play';sessionStorage.setItem('tfk-curtain','1');}}catch(e){}})();`;
 
 export default function RootLayout({ children }) {
   return (
@@ -94,6 +100,8 @@ export default function RootLayout({ children }) {
         >
           Skip to content
         </a>
+        <Curtain />
+        <NavProgress />
         <WarmUp />
         <Navbar />
         <main id="main" className="flex-1 pb-28 sm:pb-0">

@@ -20,8 +20,6 @@ export default function Tilt({ children, className = '', max = 5, index = 0 }) {
       const py = (clientY - rect.top) / rect.height;
       el.style.setProperty('--ty', `${((px - 0.5) * max * 2).toFixed(2)}deg`);
       el.style.setProperty('--tx', `${((0.5 - py) * max * 2).toFixed(2)}deg`);
-      el.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
-      el.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
     });
   };
 
@@ -42,7 +40,6 @@ export default function Tilt({ children, className = '', max = 5, index = 0 }) {
     >
       <div ref={cardRef} className="tilt-card rounded-2xl">
         {children}
-        <span className="tilt-glare" aria-hidden="true" />
       </div>
     </div>
   );
