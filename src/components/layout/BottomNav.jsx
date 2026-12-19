@@ -18,9 +18,13 @@ export default function BottomNav() {
   const { data: session, isPending } = useSession();
 
   // The editor needs the whole screen
-  if (pathname.startsWith('/admin/write') || pathname.startsWith('/admin/edit')) {
-    return null;
-  }
+  const fullScreen =
+    pathname.startsWith('/admin/write') ||
+    pathname.startsWith('/admin/edit') ||
+    pathname.startsWith('/admin/review/') ||
+    pathname === '/profile/research/new' ||
+    /^\/profile\/research\/[^/]+$/.test(pathname);
+  if (fullScreen) return null;
 
   const items = [
     { href: '/', label: 'Home', icon: IconHome },

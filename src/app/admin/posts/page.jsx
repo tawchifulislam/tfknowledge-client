@@ -8,8 +8,9 @@ import { getAllPostsForAdmin, deletePost } from '@/lib/api';
 import AdminGate from '@/components/admin/AdminGate';
 import Container from '@/components/layout/Container';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
+import StatusChip from '@/components/research/StatusChip';
 import Skeleton from '@/components/shared/Skeleton';
-import { IconEdit, IconTrash, IconOpen } from '@/components/shared/icons';
+import { IconEdit, IconTrash, IconOpen, IconSeal } from '@/components/shared/icons';
 
 export default function ManagePostsPage() {
   return (
@@ -85,20 +86,26 @@ function ManagePosts() {
                     {post.title}
                   </h3>
                   <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-text-muted">
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 ${
-                        post.status === 'published'
-                          ? 'bg-accent/15 text-accent'
-                          : 'bg-surface-2 text-text-muted'
-                      }`}
-                    >
-                      {post.status}
-                    </span>
+                    <StatusChip status={post.status} />
+                    {post.kind === 'research' && (
+                      <span lang="bn" className="rounded-full bg-gold-soft px-2.5 py-0.5 text-gold">
+                        Reader: {post.authorName || 'unknown'}
+                      </span>
+                    )}
                     <span>{new Date(post.createdAt).toLocaleDateString('en-GB')}</span>
                   </div>
                 </div>
 
                 <div className="flex shrink-0 items-center">
+                  {post.status === 'pending' && (
+                    <Link
+                      href={`/admin/review/${post._id}`}
+                      aria-label="Review submission"
+                      className="icon-btn text-gold"
+                    >
+                      <IconSeal size={20} />
+                    </Link>
+                  )}
                   {post.status === 'published' && (
                     <Link
                       href={`/posts/${post.slug}`}

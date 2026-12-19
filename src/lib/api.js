@@ -59,8 +59,8 @@ const qs = params => {
 
 /* ---------- posts (public, cached on the Next.js server) ---------- */
 
-export const getAllPosts = ({ page = 1, limit = 9, tag, q } = {}) =>
-  request(`/api/posts${qs({ page, limit, tag, q })}`, {
+export const getAllPosts = ({ page = 1, limit = 9, tag, q, kind } = {}) =>
+  request(`/api/posts${qs({ page, limit, tag, q, kind })}`, {
     next: { revalidate: 60 },
     timeout: 12000,
   });
@@ -161,5 +161,79 @@ export const castVote = (topicRequestId, value) =>
   request('/api/votes', {
     method: 'POST',
     body: { topicRequestId, value },
+    auth: true,
+  });
+
+/* ---------- reader profile, badges and reading ---------- */
+
+export const getMyProfile = () =>
+  request('/api/profiles/me', { auth: true, cache: 'no-store' });
+
+export const saveMyProfile = data =>
+  request('/api/profiles/me', { method: 'PUT', body: data, auth: true });
+
+export const getReaderProfile = async userId => {
+  try {
+    return await request(`/api/profiles/${userId}`, {
+      next: { revalidate: 60 },
+      timeout: 12000,
+    });
+  } catch (error) {
+    if (error.status === 404) return null;
+    throw error;
+  }
+};
+
+export const startRead = postId =>
+  request('/api/reads/start', { method: 'POST', body: { postId }, auth: true });
+
+export const completeRead = (postId, scroll) =>
+  request('/api/reads/complete', {
+    method: 'POST',
+    body: { postId, scroll },
+    auth: true,
+  });
+
+/* ---------- reader research ---------- */
+
+export const getResearchCriteria = () =>
+  request('/api/research/criteria', { cache: 'no-store' });
+
+export const getMyResearchList = () =>
+  request('/api/research/mine', { auth: true, cache: 'no-store' });
+
+export const getMyResearch = id =>
+  request(`/api/research/mine/${id}`, { auth: true, cache: 'no-store' });
+
+export const createResearch = data =>
+  request('/api/research', { method: 'POST', body: data, auth: true });
+
+export const updateResearch = (id, data) =>
+  request(`/api/research/${id}`, { method: 'PUT', body: data, auth: true });
+
+export const submitResearch = id =>
+  request(`/api/research/${id}/submit`, { method: 'POST', auth: true });
+
+export const withdrawResearch = id =>
+  request(`/api/research/${id}/withdraw`, { method: 'POST', auth: true });
+
+export const deleteResearch = id =>
+  request(`/api/research/${id}`, { method: 'DELETE', auth: true });
+
+/* ---------- research review (admin) ---------- */
+
+export const getPendingResearch = () =>
+  request('/api/research/admin/pending', { auth: true, cache: 'no-store' });
+
+export const getResearchForReview = id =>
+  request(`/api/research/admin/${id}`, { auth: true, cache: 'no-store' });
+
+export const approveResearch = id =>
+  request(`/api/research/admin/${id}/approve`, { method: 'POST', auth: true });
+
+export const requestResearchChanges = (id, note) =>
+  request(`/api/research/admin/${id}/request-changes`, {
+    method: 'POST',
+    body: { note },
     auth: true,
   });

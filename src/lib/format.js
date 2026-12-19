@@ -49,3 +49,11 @@ export function timeAgo(dateString) {
   }
   return 'just now';
 }
+
+// Words in a piece of editor HTML (used for the "at least N words" check)
+export function countWords(html) {
+  const text = String(html || '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ');
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}

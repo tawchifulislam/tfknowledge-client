@@ -7,6 +7,8 @@ import {
   IconWrite,
   IconManage,
   IconSignOut,
+  IconCollection,
+  IconSeal,
 } from '@/components/shared/icons';
 import Avatar from '@/components/shared/Avatar';
 import {
@@ -35,6 +37,10 @@ export default function ProfileMenu() {
           <IconUser size={20} />
           Profile
         </MenuItem>
+        <MenuItem onClick={() => router.push('/profile/research')}>
+          <IconCollection size={20} />
+          My research
+        </MenuItem>
 
         {isAdmin && (
           <>
@@ -45,6 +51,10 @@ export default function ProfileMenu() {
             <MenuItem onClick={() => router.push('/admin/posts')}>
               <IconManage size={20} />
               Manage posts
+            </MenuItem>
+            <MenuItem onClick={() => router.push('/admin/review')}>
+              <IconSeal size={20} />
+              Review research
             </MenuItem>
           </>
         )}

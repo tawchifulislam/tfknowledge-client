@@ -13,6 +13,9 @@ import { SITE_URL, SITE_NAME } from '@/lib/site';
 import PostEngagement from '@/components/posts/PostEngagement';
 import ReadingProgress from '@/components/posts/ReadingProgress';
 import ReaderControls from '@/components/posts/ReaderControls';
+import AuthorByline from '@/components/posts/AuthorByline';
+import ResearchInfo from '@/components/posts/ResearchInfo';
+import ReadTracker from '@/components/posts/ReadTracker';
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -72,12 +75,16 @@ export default async function SinglePostPage({ params }) {
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     inLanguage: language,
-    author: { '@type': 'Organization', name: SITE_NAME },
+    author:
+      post.kind === 'research' && post.author?.fullName
+        ? { '@type': 'Person', name: post.author.fullName }
+        : { '@type': 'Organization', name: SITE_NAME },
   };
 
   return (
     <>
       <ReadingProgress targetId="article-body" />
+      <ReadTracker postId={post._id} targetId="article-body" />
 
       <Container className="max-w-3xl py-8 sm:py-12">
         <article lang={language}>
@@ -116,6 +123,8 @@ export default async function SinglePostPage({ params }) {
             <ReaderControls />
           </div>
 
+          {post.kind === 'research' && <AuthorByline author={post.author} />}
+
           {tags.length > 0 && (
             <div className="mt-4 flex flex-wrap gap-2">
               {tags.slice(0, 5).map(tag => (
@@ -139,6 +148,10 @@ export default async function SinglePostPage({ params }) {
             dangerouslySetInnerHTML={{ __html: optimizeContentImages(content) }}
           />
         </article>
+
+        {post.kind === 'research' && (
+          <ResearchInfo research={post.research} language={language} />
+        )}
 
         <aside className="depth-1 mt-14 flex flex-col gap-4 rounded-3xl border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">

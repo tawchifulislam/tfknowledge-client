@@ -1,0 +1,229 @@
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { toast } from 'sonner';
+import { saveMyProfile } from '@/lib/api';
+import { uploadImage } from '@/lib/uploadImage';
+import { cdnImage } from '@/lib/images';
+import Avatar from '@/components/shared/Avatar';
+import {
+  IconCamera,
+  IconClose,
+  IconSpinner,
+  IconAffiliation,
+  IconResearching,
+} from '@/components/shared/icons';
+
+const LIMITS = { fullName: 80, bio: 300, affiliation: 120, currentlyResearching: 200 };
+
+export default function ProfileForm({ initial, defaults }) {
+  const router = useRouter();
+  const [values, setValues] = useState({
+    fullName: initial?.fullName || defaults.fullName || '',
+    photo: initial?.photo ?? null,
+    bio: initial?.bio || '',
+    affiliation: initial?.affiliation || '',
+    interests: (initial?.interests || []).join(', '),
+    currentlyResearching: initial?.currentlyResearching || '',
+  });
+  const [uploading, setUploading] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const set = (field, value) => setValues(prev => ({ ...prev, [field]: value }));
+
+  const interestList = values.interests
+    .split(',')
+    .map(t => t.trim())
+    .filter(Boolean);
+
+  const handlePhoto = async event => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    setUploading(true);
+    try {
+      set('photo', await uploadImage(file));
+    } catch (err) {
+      toast.error(err.message || 'Upload failed.');
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleSave = async () => {
+    if (!values.fullName.trim()) {
+      toast.error('Please add your full name.');
+      return;
+    }
+    setSaving(true);
+    try {
+      await saveMyProfile({
+        fullName: values.fullName,
+        photo: values.photo,
+        bio: values.bio,
+        affiliation: values.affiliation,
+        interests: interestList,
+        currentlyResearching: values.currentlyResearching,
+      });
+      toast.success('Profile saved.');
+      router.push('/profile');
+      router.refresh();
+    } catch (err) {
+      toast.error(err.message || 'Could not save your profile.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const shownPhoto = values.photo || defaults.photo;
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center gap-4">
+        <div className="relative">
+          {shownPhoto ? (
+            <img
+              src={cdnImage(shownPhoto, { w: 240 })}
+              alt="Profile photo"
+              referrerPolicy="no-referrer"
+              className="depth-1 h-24 w-24 rounded-full object-cover ring-1 ring-border"
+            />
+          ) : (
+            <Avatar name={values.fullName} size={96} />
+          )}
+          <label className="icon-btn absolute -bottom-1 -right-1 h-10 w-10 cursor-pointer border border-border bg-surface text-text shadow-md">
+            {uploading ? <IconSpinner size={18} className="animate-spin" /> : <IconCamera size={20} />}
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handlePhoto}
+              disabled={uploading}
+              className="hidden"
+              aria-label="Upload profile photo"
+            />
+          </label>
+        </div>
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-text">Profile photo</p>
+          <p className="text-xs text-text-muted">
+            Your Google photo is used until you upload your own.
+          </p>
+          {values.photo && (
+            <button
+              type="button"
+              onClick={() => set('photo', null)}
+              className="mt-1 inline-flex min-h-9 items-center gap-1 text-xs text-text-muted hover:text-destructive"
+            >
+              <IconClose size={12} />
+              Remove my photo
+            </button>
+          )}
+        </div>
+      </div>
+
+      <Field label="Full name" counter={`${values.fullName.length}/${LIMITS.fullName}`}>
+        <input
+          type="text"
+          lang="bn"
+          value={values.fullName}
+          maxLength={LIMITS.fullName}
+          onChange={e => set('fullName', e.target.value)}
+          className="field"
+          autoComplete="name"
+        />
+      </Field>
+
+      <Field label="Short bio" counter={`${values.bio.length}/${LIMITS.bio}`}>
+        <textarea
+          lang="bn"
+          value={values.bio}
+          maxLength={LIMITS.bio}
+          onChange={e => set('bio', e.target.value)}
+          rows={3}
+          placeholder="Who are you, and what draws you to history and literature?"
+          className="field resize-none"
+        />
+      </Field>
+
+      <Field label="Current affiliation or institution" icon={IconAffiliation}>
+        <input
+          type="text"
+          lang="bn"
+          value={values.affiliation}
+          maxLength={LIMITS.affiliation}
+          onChange={e => set('affiliation', e.target.value)}
+          placeholder="University, school, organisation, or Independent researcher"
+          className="field"
+        />
+      </Field>
+
+      <Field label="Areas of interest" hint="Separate with commas. Up to 8.">
+        <input
+          type="text"
+          lang="bn"
+          value={values.interests}
+          onChange={e => set('interests', e.target.value)}
+          placeholder="Medieval Bengal, Partition, Modern poetry"
+          className="field"
+        />
+        {interestList.length > 0 && (
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {interestList.slice(0, 8).map(tag => (
+              <span key={tag} className="rounded-full bg-gold-soft px-2.5 py-1 text-xs text-gold">
+                {tag}
+              </span>
+            ))}
+            {interestList.length > 8 && (
+              <span className="px-1 py-1 text-xs text-destructive">
+                Only the first 8 will be saved
+              </span>
+            )}
+          </div>
+        )}
+      </Field>
+
+      <Field
+        label="Currently researching"
+        icon={IconResearching}
+        counter={`${values.currentlyResearching.length}/${LIMITS.currentlyResearching}`}
+      >
+        <textarea
+          lang="bn"
+          value={values.currentlyResearching}
+          maxLength={LIMITS.currentlyResearching}
+          onChange={e => set('currentlyResearching', e.target.value)}
+          rows={2}
+          placeholder="What are you working on right now?"
+          className="field resize-none"
+        />
+      </Field>
+
+      <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-end">
+        <button type="button" onClick={() => router.push('/profile')} className="btn btn-ghost">
+          Cancel
+        </button>
+        <button type="button" onClick={handleSave} disabled={saving} className="btn btn-primary">
+          {saving && <IconSpinner size={16} className="animate-spin" />}
+          Save profile
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function Field({ label, hint, counter, icon: Icon, children }) {
+  return (
+    <label className="block">
+      <span className="mb-1.5 flex items-center justify-between gap-2 text-sm font-medium text-text">
+        <span className="flex items-center gap-2">
+          {Icon && <Icon size={18} className="text-accent" />}
+          {label}
+        </span>
+        {counter && <span className="text-xs font-normal tabular-nums text-text-muted">{counter}</span>}
+      </span>
+      {children}
+      {hint && <span className="mt-1 block text-xs text-text-muted">{hint}</span>}
+    </label>
+  );
+}

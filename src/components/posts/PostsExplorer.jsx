@@ -18,7 +18,12 @@ const SEARCHABLE_AFTER = 14;
 // The server does the searching and filtering across ALL posts, so results
 // are complete and the URL can be shared. This component only holds the
 // search box and the tag chips.
-export default function PostsExplorer({ initialQuery = '', activeTag = null, tags = [] }) {
+export default function PostsExplorer({
+  initialQuery = '',
+  activeTag = null,
+  activeKind = '',
+  tags = [],
+}) {
   const router = useRouter();
   const [query, setQuery] = useState(initialQuery);
   const [panelOpen, setPanelOpen] = useState(false);
@@ -31,13 +36,14 @@ export default function PostsExplorer({ initialQuery = '', activeTag = null, tag
       const params = new URLSearchParams();
       if (query.trim()) params.set('q', query.trim());
       if (activeTag) params.set('tag', activeTag);
+      if (activeKind) params.set('kind', activeKind);
       const text = params.toString();
       startTransition(() => {
         router.replace(text ? `/posts?${text}` : '/posts', { scroll: false });
       });
     }, 350);
     return () => clearTimeout(timer);
-  }, [query, initialQuery, activeTag, router]);
+  }, [query, initialQuery, activeTag, activeKind, router]);
 
   // The most used tags, but the tag you picked is always visible too
   const visibleTags = useMemo(() => {
@@ -56,6 +62,7 @@ export default function PostsExplorer({ initialQuery = '', activeTag = null, tag
     const params = new URLSearchParams();
     if (tag) params.set('tag', tag);
     if (query.trim()) params.set('q', query.trim());
+    if (activeKind) params.set('kind', activeKind);
     const text = params.toString();
     return text ? `/posts?${text}` : '/posts';
   };

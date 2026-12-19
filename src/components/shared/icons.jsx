@@ -43,6 +43,25 @@ import {
   ArrowUUpRight,
   SlidersHorizontal,
   ArrowBendDownRight,
+  Compass,
+  Books,
+  Crown,
+  Waves,
+  Scroll,
+  Feather,
+  Lock,
+  SealCheck,
+  Hourglass,
+  PaperPlaneTilt,
+  ArrowCounterClockwise,
+  GraduationCap,
+  Flask,
+  Medal,
+  WarningCircle,
+  CheckCircle,
+  Circle,
+  Camera,
+  BookBookmark,
 } from '@phosphor-icons/react';
 
 const make = (Icon, name, defaultWeight = 'duotone') => {
@@ -92,3 +111,22 @@ export const IconUndo = make(ArrowUUpLeft, 'IconUndo', 'bold');
 export const IconRedo = make(ArrowUUpRight, 'IconRedo', 'bold');
 export const IconFilter = make(SlidersHorizontal, 'IconFilter');
 export const IconReply = make(ArrowBendDownRight, 'IconReply');
+export const IconCompass = make(Compass, 'IconCompass');
+export const IconBooks = make(Books, 'IconBooks');
+export const IconCrown = make(Crown, 'IconCrown');
+export const IconWaves = make(Waves, 'IconWaves');
+export const IconScroll = make(Scroll, 'IconScroll');
+export const IconFeather = make(Feather, 'IconFeather');
+export const IconLock = make(Lock, 'IconLock', 'fill');
+export const IconSeal = make(SealCheck, 'IconSeal');
+export const IconHourglass = make(Hourglass, 'IconHourglass');
+export const IconSend = make(PaperPlaneTilt, 'IconSend');
+export const IconUndoArrow = make(ArrowCounterClockwise, 'IconUndoArrow', 'bold');
+export const IconAffiliation = make(GraduationCap, 'IconAffiliation');
+export const IconResearching = make(Flask, 'IconResearching');
+export const IconMedal = make(Medal, 'IconMedal');
+export const IconWarning = make(WarningCircle, 'IconWarning');
+export const IconDone = make(CheckCircle, 'IconDone', 'fill');
+export const IconTodo = make(Circle, 'IconTodo', 'regular');
+export const IconCamera = make(Camera, 'IconCamera');
+export const IconCollection = make(BookBookmark, 'IconCollection');
