@@ -4,24 +4,22 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import {
-  createResearch,
-  updateResearch,
-  submitResearch,
-} from '@/lib/api';
+import { createResearch, updateResearch, submitResearch } from '@/lib/api';
 import { uploadImage } from '@/lib/uploadImage';
 import { cdnImage } from '@/lib/images';
 import { countWords } from '@/lib/format';
 import Editor from '@/components/admin/Editor';
 import SourcesEditor from './SourcesEditor';
+import WritingTips from './WritingTips';
 import {
   IconImage,
   IconClose,
   IconSpinner,
   IconSend,
-  IconDone,
-  IconTodo,
   IconWarning,
+  IconDone,
+  IconIdea,
+  IconDown,
 } from '@/components/shared/icons';
 
 const NEW_KEY = 'tfk-research-new';
@@ -36,14 +34,7 @@ const emptyValues = {
   timeframe: '',
   methodology: '',
   sources: [],
-  checklist: { original: false, sourced: false, respectful: false },
 };
-
-const CONFIRMATIONS = [
-  ['original', 'This is my own work. Nothing is copied without permission.'],
-  ['sourced', 'Claims are backed by the sources above, and facts are kept apart from opinion.'],
-  ['respectful', 'I wrote respectfully about people and views I disagree with.'],
-];
 
 const fromPost = post => ({
   title: post.title || '',
@@ -59,12 +50,11 @@ const fromPost = post => ({
     url: s.url || '',
     kind: s.kind,
   })),
-  checklist: { ...emptyValues.checklist, ...(post.research?.checklist || {}) },
 });
 
 export default function ResearchForm({ post, criteria, profileReady }) {
   const router = useRouter();
-  const rules = criteria.rules;
+  const minWords = criteria.rules.minWords;
 
   const [values, setValues] = useState(() => (post ? fromPost(post) : emptyValues));
   const [id, setId] = useState(post?._id || null);
@@ -72,6 +62,18 @@ export default function ResearchForm({ post, criteria, profileReady }) {
   const [uploading, setUploading] = useState(false);
   const [editorKey, setEditorKey] = useState(0);
   const restored = useRef(false);
+
+  // the optional section starts open only if it already holds something
+  const [hasExtras] = useState(() =>
+    Boolean(
+      post &&
+        (post.excerpt ||
+          post.coverImage ||
+          post.tags?.length ||
+          post.research?.timeframe ||
+          post.research?.methodology),
+    ),
+  );
 
   const set = (field, value) => setValues(prev => ({ ...prev, [field]: value }));
 
@@ -122,47 +124,37 @@ export default function ResearchForm({ post, criteria, profileReady }) {
   const namedSources = values.sources.filter(s => s.title.trim());
   const words = useMemo(() => countWords(values.content), [values.content]);
 
-  const checks = [
-    {
-      ok: profileReady,
-      label: 'Full name and short bio on your profile',
-      action: !profileReady && (
-        <Link href="/profile/edit" className="text-accent underline underline-offset-4">
-          Edit profile
-        </Link>
-      ),
-    },
-    { ok: values.title.trim().length >= 5, label: 'A clear title' },
-    {
-      ok: values.excerpt.trim().length >= rules.minSummaryChars,
-      label: `A summary of at least ${rules.minSummaryChars} characters`,
-    },
-    {
-      ok: words >= rules.minWords,
-      label: `At least ${rules.minWords} words`,
-      detail: `${words} so far`,
-    },
-    { ok: tagList.length >= rules.minTags, label: 'At least one tag' },
-    {
-      ok: values.timeframe.trim().length >= rules.minTimeframeChars,
-      label: 'The time period or context it covers',
-    },
-    {
-      ok: values.methodology.trim().length >= rules.minMethodologyChars,
-      label: 'A short note on how you researched it',
-    },
-    {
-      ok: namedSources.length >= rules.minSources,
-      label: `At least ${rules.minSources} sources`,
-      detail: `${namedSources.length} listed`,
-    },
-    {
-      ok: CONFIRMATIONS.every(([key]) => values.checklist[key]),
-      label: 'The three confirmations',
-    },
-  ];
-  const doneCount = checks.filter(c => c.ok).length;
-  const ready = doneCount === checks.length;
+  // What blocks sending. Only three things can, and the message says which.
+  const blocker = !profileReady
+    ? 'profile'
+    : values.title.trim().length < 5
+      ? 'Add a title to send it.'
+      : words < minWords
+        ? `${minWords - words} more ${minWords - words === 1 ? 'word' : 'words'} to go before you can send it.`
+        : null;
+
+  // Gentle ideas. None of them stops anyone from sending.
+  const suggestions = [];
+  if (words > 0) {
+    if (namedSources.length === 0) {
+      suggestions.push('Add a source or two. Even one helps readers see where your ideas come from.');
+    } else if (namedSources.length < 3) {
+      suggestions.push('A few more sources would make the article stronger.');
+    }
+    if (namedSources.length > 0 && !namedSources.some(s => s.kind === 'primary')) {
+      suggestions.push('If you used an original record, letter or text, mark it as a primary source.');
+    }
+    if (words >= minWords && words < 300) {
+      suggestions.push('Most strong articles run 300 words or more, which leaves room to show the evidence.');
+    }
+    if (!values.timeframe.trim() && !values.methodology.trim()) {
+      suggestions.push('Under "More details", say which period this covers and how you researched it.');
+    }
+    if (tagList.length === 0) {
+      suggestions.push('Add a tag or two so readers can find your article.');
+    }
+  }
+  const shownIdeas = suggestions.slice(0, 3);
 
   const buildPayload = () => ({
     title: values.title,
@@ -178,7 +170,6 @@ export default function ResearchForm({ post, criteria, profileReady }) {
       url: s.url?.trim() || null,
       kind: s.kind,
     })),
-    checklist: values.checklist,
   });
 
   // returns the id of the saved article, or null if saving failed
@@ -224,7 +215,7 @@ export default function ResearchForm({ post, criteria, profileReady }) {
   };
 
   const handleSubmit = async () => {
-    if (!ready) return;
+    if (blocker) return;
     setBusy('submit');
     const savedId = await persist();
     if (!savedId) {
@@ -237,7 +228,7 @@ export default function ResearchForm({ post, criteria, profileReady }) {
       router.push('/profile/research');
       router.refresh();
     } catch (err) {
-      toast.error(err.message || 'Could not submit.');
+      toast.error(err.message || 'Could not send it.');
       setBusy(null);
     }
   };
@@ -257,233 +248,242 @@ export default function ResearchForm({ post, criteria, profileReady }) {
   };
 
   return (
-    <div className="space-y-8">
-      {post?.status === 'changes_requested' && post.reviewNote && (
-        <div className="flex gap-3 rounded-2xl border border-destructive/30 bg-destructive/8 p-4">
-          <IconWarning size={24} className="mt-0.5 shrink-0 text-destructive" />
-          <div>
-            <p className="text-sm font-medium text-text">The reviewer asked for changes</p>
-            <p lang="bn" className="mt-1 whitespace-pre-wrap text-sm text-text-muted">
-              {post.reviewNote}
-            </p>
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:items-start lg:gap-10">
+      <div className="space-y-6">
+        <div className="lg:hidden">
+          <WritingTips collapsible />
+        </div>
+
+        {post?.status === 'changes_requested' && post.reviewNote && (
+          <div className="flex gap-3 rounded-2xl border border-destructive/30 bg-destructive/8 p-4">
+            <IconWarning size={24} className="mt-0.5 shrink-0 text-destructive" />
+            <div>
+              <p className="text-sm font-medium text-text">The editor asked for a few changes</p>
+              <p lang="bn" className="mt-1 whitespace-pre-wrap text-sm text-text-muted">
+                {post.reviewNote}
+              </p>
+            </div>
           </div>
-        </div>
-      )}
-
-      <p className="rounded-2xl bg-surface-2 p-4 text-sm text-text-muted">
-        These checks are about how the work is made, not about what it argues.
-        Contested and uncomfortable topics are welcome when the article shows
-        its sources and its method.
-      </p>
-
-      <Section number="1" title="The article">
-        <div className="flex gap-2" role="group" aria-label="Article language">
-          {[
-            ['bn', 'বাংলা'],
-            ['en', 'English'],
-          ].map(([code, label]) => (
-            <button
-              key={code}
-              type="button"
-              onClick={() => set('language', code)}
-              aria-pressed={values.language === code}
-              className="chip-tag"
-              data-active={values.language === code}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-
-        <input
-          type="text"
-          lang={values.language}
-          placeholder="Title"
-          aria-label="Title"
-          value={values.title}
-          maxLength={200}
-          onChange={e => set('title', e.target.value)}
-          className="w-full border-b border-border bg-transparent pb-3 font-display text-3xl text-text placeholder:text-text-muted/50 focus:border-accent focus:outline-none sm:text-4xl"
-        />
-
-        <div>
-          <textarea
-            lang={values.language}
-            placeholder="Summary shown in previews"
-            aria-label="Summary"
-            value={values.excerpt}
-            maxLength={200}
-            onChange={e => set('excerpt', e.target.value)}
-            rows={2}
-            className="field resize-none"
-          />
-          <p className="mt-1 text-right text-xs tabular-nums text-text-muted">
-            {values.excerpt.length}/200
-          </p>
-        </div>
-
-        <input
-          type="text"
-          placeholder="Tags, separated by commas"
-          aria-label="Tags"
-          value={values.tags}
-          onChange={e => set('tags', e.target.value)}
-          className="field"
-        />
-
-        {values.coverImage ? (
-          <div className="relative overflow-hidden rounded-2xl">
-            <img
-              src={cdnImage(values.coverImage, { w: 900 })}
-              alt="Cover preview"
-              className="aspect-[16/9] w-full object-cover"
-            />
-            <button
-              type="button"
-              onClick={() => set('coverImage', null)}
-              aria-label="Remove cover image"
-              className="icon-btn absolute right-3 top-3 bg-black/55 text-white hover:bg-black/75 hover:text-white"
-            >
-              <IconClose size={18} />
-            </button>
-          </div>
-        ) : (
-          <label className="flex h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border text-text-muted transition-colors hover:border-accent hover:bg-surface-2 hover:text-text">
-            {uploading ? <IconSpinner size={26} className="animate-spin" /> : <IconImage size={30} />}
-            <span className="text-sm">{uploading ? 'Uploading...' : 'Add a cover image (optional)'}</span>
-            <input type="file" accept="image/*" onChange={handleCover} disabled={uploading} className="hidden" />
-          </label>
         )}
 
-        <Editor
-          key={editorKey}
-          content={values.content}
-          language={values.language}
-          onChange={html => set('content', html)}
-        />
-      </Section>
-
-      <Section number="2" title="Time and method">
-        <input
-          type="text"
-          lang="bn"
-          placeholder="Time period or context, for example 1947 to 1971"
-          aria-label="Time period"
-          value={values.timeframe}
-          maxLength={80}
-          onChange={e => set('timeframe', e.target.value)}
-          className="field"
-        />
-        <div>
-          <textarea
-            lang="bn"
-            placeholder="How did you research this? Which records, books or interviews, and how did you read them?"
-            aria-label="How you researched this"
-            value={values.methodology}
-            maxLength={1500}
-            onChange={e => set('methodology', e.target.value)}
-            rows={4}
-            className="field resize-none"
-          />
-          <p className="mt-1 text-right text-xs tabular-nums text-text-muted">
-            {values.methodology.length}/1500
+        {!profileReady && (
+          <p className="rounded-2xl bg-surface-2 p-4 text-sm text-text-muted">
+            Add your name and a short bio so readers know who wrote this. You can keep
+            writing meanwhile.{' '}
+            <Link href="/profile/edit" className="font-medium text-accent underline underline-offset-4">
+              Edit profile
+            </Link>
           </p>
-        </div>
-      </Section>
+        )}
 
-      <Section number="3" title="Sources">
-        <p className="-mt-1 text-sm text-text-muted">
-          Mark each source as primary (an original record, text or testimony) or
-          secondary (a later study of it).
-        </p>
-        <SourcesEditor
-          sources={values.sources}
-          onChange={list => set('sources', list)}
-          minSources={rules.minSources}
-        />
-      </Section>
-
-      <Section number="4" title="Before you send it">
-        <ul className="space-y-2">
-          {CONFIRMATIONS.map(([key, text]) => (
-            <li key={key}>
-              <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-border bg-surface p-3.5 transition-colors hover:bg-surface-2">
-                <input
-                  type="checkbox"
-                  checked={values.checklist[key]}
-                  onChange={e =>
-                    set('checklist', { ...values.checklist, [key]: e.target.checked })
-                  }
-                  className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--color-accent)]"
-                />
-                <span className="text-sm text-text">{text}</span>
-              </label>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <div className="depth-2 sticky bottom-3 z-20 rounded-3xl border border-border bg-surface/95 p-4 backdrop-blur">
-        <details className="group">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
-            <span className="text-sm text-text">
-              <span className="font-medium tabular-nums">{doneCount}</span> of {checks.length} checks ready
-            </span>
-            <span className="text-xs text-text-muted group-open:hidden">Show checklist</span>
-            <span className="hidden text-xs text-text-muted group-open:inline">Hide</span>
-          </summary>
-          <ul className="mt-3 max-h-56 space-y-1.5 overflow-y-auto">
-            {checks.map(check => (
-              <li key={check.label} className="flex items-start gap-2 text-sm">
-                {check.ok ? (
-                  <IconDone size={18} className="mt-0.5 shrink-0 text-accent" />
-                ) : (
-                  <IconTodo size={18} className="mt-0.5 shrink-0 text-text-muted" />
-                )}
-                <span className={check.ok ? 'text-text-muted' : 'text-text'}>
-                  {check.label}
-                  {check.detail && <span className="text-text-muted"> ({check.detail})</span>}
-                  {check.action && <> &middot; {check.action}</>}
-                </span>
-              </li>
+        <div className="space-y-4">
+          <div className="flex gap-2" role="group" aria-label="Article language">
+            {[
+              ['bn', 'বাংলা'],
+              ['en', 'English'],
+            ].map(([code, label]) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => set('language', code)}
+                aria-pressed={values.language === code}
+                className="chip-tag"
+                data-active={values.language === code}
+              >
+                {label}
+              </button>
             ))}
-          </ul>
+          </div>
+
+          <input
+            type="text"
+            lang={values.language}
+            placeholder="Title"
+            aria-label="Title"
+            value={values.title}
+            maxLength={200}
+            onChange={e => set('title', e.target.value)}
+            className="w-full border-b border-border bg-transparent pb-3 font-display text-3xl text-text placeholder:text-text-muted/50 focus:border-accent focus:outline-none sm:text-4xl"
+          />
+
+          <Editor
+            key={editorKey}
+            content={values.content}
+            language={values.language}
+            onChange={html => set('content', html)}
+          />
+        </div>
+
+        <section className="space-y-3">
+          <div>
+            <h2 className="font-display text-2xl text-text">Sources</h2>
+            <p className="text-sm text-text-muted">
+              Optional, but they help readers trust your work. Mark each as primary
+              (an original record or text) or secondary (a later study of it).
+            </p>
+          </div>
+          <SourcesEditor
+            sources={values.sources}
+            onChange={list => set('sources', list)}
+          />
+        </section>
+
+        <details open={hasExtras} className="group rounded-3xl border border-border bg-surface">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5">
+            <span className="text-sm font-medium text-text">
+              More details <span className="font-normal text-text-muted">(optional)</span>
+            </span>
+            <IconDown size={16} className="text-text-muted transition-transform duration-300 group-open:rotate-180" />
+          </summary>
+          <div className="space-y-4 px-5 pb-5">
+            <div>
+              <textarea
+                lang={values.language}
+                placeholder="Short summary shown in previews (we use the first lines if you skip this)"
+                aria-label="Summary"
+                value={values.excerpt}
+                maxLength={200}
+                onChange={e => set('excerpt', e.target.value)}
+                rows={2}
+                className="field resize-none"
+              />
+              <p className="mt-1 text-right text-xs tabular-nums text-text-muted">
+                {values.excerpt.length}/200
+              </p>
+            </div>
+
+            <input
+              type="text"
+              placeholder="Tags, separated by commas"
+              aria-label="Tags"
+              value={values.tags}
+              onChange={e => set('tags', e.target.value)}
+              className="field"
+            />
+
+            <input
+              type="text"
+              lang="bn"
+              placeholder="Time period or context, for example 1947 to 1971"
+              aria-label="Time period"
+              value={values.timeframe}
+              maxLength={80}
+              onChange={e => set('timeframe', e.target.value)}
+              className="field"
+            />
+
+            <textarea
+              lang="bn"
+              placeholder="How did you research this? Which records, books or people?"
+              aria-label="How you researched this"
+              value={values.methodology}
+              maxLength={1500}
+              onChange={e => set('methodology', e.target.value)}
+              rows={3}
+              className="field resize-none"
+            />
+
+            {values.coverImage ? (
+              <div className="relative overflow-hidden rounded-2xl">
+                <img
+                  src={cdnImage(values.coverImage, { w: 900 })}
+                  alt="Cover preview"
+                  className="aspect-[16/9] w-full object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() => set('coverImage', null)}
+                  aria-label="Remove cover image"
+                  className="icon-btn absolute right-3 top-3 bg-black/55 text-white hover:bg-black/75 hover:text-white"
+                >
+                  <IconClose size={18} />
+                </button>
+              </div>
+            ) : (
+              <label className="flex h-28 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-border text-text-muted transition-colors hover:border-accent hover:bg-surface-2 hover:text-text">
+                {uploading ? <IconSpinner size={24} className="animate-spin" /> : <IconImage size={28} />}
+                <span className="text-sm">{uploading ? 'Uploading...' : 'Add a cover image'}</span>
+                <input type="file" accept="image/*" onChange={handleCover} disabled={uploading} className="hidden" />
+              </label>
+            )}
+          </div>
         </details>
 
-        <div className="mt-3 flex gap-2 sm:justify-end">
-          <button type="button" onClick={handleSave} disabled={busy !== null} className="btn btn-ghost btn-sm flex-1 sm:flex-none">
-            {busy === 'save' && <IconSpinner size={16} className="animate-spin" />}
-            Save draft
-          </button>
-          <button
-            type="button"
-            onClick={handleSubmit}
-            disabled={busy !== null || !ready}
-            className="btn btn-primary btn-sm flex-1 sm:flex-none"
-          >
-            {busy === 'submit' ? (
-              <IconSpinner size={16} className="animate-spin" />
-            ) : (
-              <IconSend size={18} />
-            )}
-            Submit for review
-          </button>
+        <div className="rounded-3xl bg-surface-2/70 p-4">
+          {shownIdeas.length > 0 ? (
+            <>
+              <p className="flex items-center gap-2 text-sm font-medium text-text">
+                <IconIdea size={20} className="text-gold" />
+                Ideas to make it stronger
+              </p>
+              <ul className="mt-2 space-y-1.5 pl-7 text-sm text-text-muted">
+                {shownIdeas.map(idea => (
+                  <li key={idea} className="list-disc marker:text-gold">
+                    {idea}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="flex items-center gap-2 text-sm text-text-muted">
+              <IconDone size={20} className="text-accent" />
+              {words === 0
+                ? 'Start writing whenever you are ready. Your work is kept on this device as you type.'
+                : 'Looking good. Send it whenever you are ready.'}
+            </p>
+          )}
         </div>
-      </div>
-    </div>
-  );
-}
 
-function Section({ number, title, children }) {
-  return (
-    <section className="space-y-4">
-      <h2 className="flex items-center gap-3 font-display text-2xl text-text">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gold-soft font-sans text-sm text-gold">
-          {number}
-        </span>
-        {title}
-      </h2>
-      {children}
-    </section>
+        <div className="depth-2 sticky bottom-3 z-20 rounded-3xl border border-border bg-surface/95 p-3 backdrop-blur sm:p-4">
+          <div className="mb-2 flex items-center justify-between gap-3 px-1 text-xs text-text-muted">
+            <span className="tabular-nums">
+              {words} {words === 1 ? 'word' : 'words'}
+            </span>
+            <span className="text-right">
+              {blocker === 'profile' ? (
+                <Link href="/profile/edit" className="text-accent underline underline-offset-4">
+                  Add your name and bio to send
+                </Link>
+              ) : (
+                blocker || 'Ready to send'
+              )}
+            </span>
+          </div>
+          <div className="flex gap-2 sm:justify-end">
+            <button
+              type="button"
+              onClick={handleSave}
+              disabled={busy !== null}
+              className="btn btn-ghost btn-sm flex-1 sm:flex-none"
+            >
+              {busy === 'save' && <IconSpinner size={16} className="animate-spin" />}
+              Save draft
+            </button>
+            <button
+              type="button"
+              onClick={handleSubmit}
+              disabled={busy !== null || Boolean(blocker)}
+              className="btn btn-primary btn-sm flex-1 sm:flex-none"
+            >
+              {busy === 'submit' ? (
+                <IconSpinner size={16} className="animate-spin" />
+              ) : (
+                <IconSend size={18} />
+              )}
+              Send for review
+            </button>
+          </div>
+        </div>
+
+        <p className="text-center text-xs text-text-muted">
+          By sending, you confirm this is your own work. The editor reads every
+          article before it goes live.
+        </p>
+      </div>
+
+      <aside className="hidden lg:sticky lg:top-24 lg:block">
+        <WritingTips />
+      </aside>
+    </div>
   );
 }

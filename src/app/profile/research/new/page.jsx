@@ -41,8 +41,8 @@ export default function NewResearchPage() {
   }
 
   return (
-    <Container className="max-w-3xl py-8 sm:py-10">
-      <h1 className="font-display text-3xl text-text sm:text-4xl">New research article</h1>
+    <Container className="max-w-5xl py-8 sm:py-10">
+      <h1 className="font-display text-3xl text-text sm:text-4xl">New article</h1>
       <div className="mt-6">
         {error ? (
           <p className="text-text-muted">This page could not load. Try again in a moment.</p>

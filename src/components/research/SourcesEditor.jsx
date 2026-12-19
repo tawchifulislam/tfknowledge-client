@@ -7,7 +7,7 @@ const MAX = 40;
 // A list of sources. Each one is marked primary (the original record or text)
 // or secondary (someone else's study of it), because that difference is what
 // lets a reader judge the work.
-export default function SourcesEditor({ sources, onChange, minSources }) {
+export default function SourcesEditor({ sources, onChange }) {
   const update = (index, patch) =>
     onChange(sources.map((s, i) => (i === index ? { ...s, ...patch } : s)));
   const remove = index => onChange(sources.filter((_, i) => i !== index));
@@ -92,7 +92,7 @@ export default function SourcesEditor({ sources, onChange, minSources }) {
           Add a source
         </button>
         <span className="text-xs text-text-muted">
-          {sources.filter(s => s.title.trim()).length} of {minSources} needed
+          {sources.filter(s => s.title.trim()).length} added
         </span>
       </div>
     </div>

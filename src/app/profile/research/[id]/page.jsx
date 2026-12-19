@@ -88,7 +88,7 @@ export default function ResearchDetailPage() {
   const editable = post && ['draft', 'changes_requested'].includes(post.status);
 
   return (
-    <Container className="max-w-3xl py-8 sm:py-10">
+    <Container className="max-w-5xl py-8 sm:py-10">
       {error ? (
         <p className="text-text-muted">This article could not be loaded.</p>
       ) : !state ? (
@@ -105,7 +105,7 @@ export default function ResearchDetailPage() {
           </div>
 
           {post.status === 'pending' && (
-            <div className="depth-1 rounded-3xl border border-border bg-surface p-6">
+            <div className="depth-1 max-w-2xl rounded-3xl border border-border bg-surface p-6">
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold-soft text-gold">
                 <IconHourglass size={26} />
               </span>
@@ -122,7 +122,7 @@ export default function ResearchDetailPage() {
           )}
 
           {post.status === 'published' && (
-            <div className="depth-1 rounded-3xl border border-border bg-surface p-6">
+            <div className="depth-1 max-w-2xl rounded-3xl border border-border bg-surface p-6">
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/15 text-accent">
                 <IconSeal size={26} />
               </span>
