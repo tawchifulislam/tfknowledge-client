@@ -2,16 +2,9 @@
 
 import { useEffect, useRef } from 'react';
 
-// A real 3D book built from six CSS faces, with three floating word chips at
-// different depths. No WebGL and no library: it costs almost nothing on a
+// A real 3D book built from six CSS faces. No WebGL and no library: it costs almost nothing on a
 // cheap phone. The book sways by itself, follows a finger or mouse, and
 // pauses when it scrolls out of view.
-const chips = [
-  { text: 'ইতিহাস', x: '-150px', y: '-120px', z: '90px', delay: '0s' },
-  { text: 'সাহিত্য', x: '70px', y: '-150px', z: '120px', delay: '-1.6s' },
-  { text: 'গবেষণা', x: '88px', y: '96px', z: '80px', delay: '-3s' },
-];
-
 export default function BookScene() {
   const rootRef = useRef(null);
   const tiltRef = useRef(null);
@@ -90,8 +83,8 @@ export default function BookScene() {
             <div className="book">
               <div className="face face-front">
                 <span className="font-display text-[3.4rem] leading-none">জ্ঞান</span>
-                <span className="h-px w-12 bg-[#e2b35c]/60" />
-                <span className="text-[0.5rem] tracking-[0.18em] text-[#e2b35c]/80">
+                <span className="h-px w-12 bg-[#bfeadb]/50" />
+                <span className="text-[0.5rem] tracking-[0.18em] text-[#bfeadb]/80">
                   THIRSTY FOR KNOWLEDGE
                 </span>
               </div>
@@ -102,17 +95,6 @@ export default function BookScene() {
               <div className="face face-bottom" />
             </div>
 
-            {chips.map(chip => (
-              <div
-                key={chip.text}
-                className="scene-chip"
-                style={{ '--x': chip.x, '--y': chip.y, '--z': chip.z }}
-              >
-                <span className="scene-bob" style={{ '--delay': chip.delay }}>
-                  {chip.text}
-                </span>
-              </div>
-            ))}
           </div>
         </div>
       </div>

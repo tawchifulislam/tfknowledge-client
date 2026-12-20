@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Container from '@/components/layout/Container';
 import PostCard from '@/components/posts/PostCard';
-import BadgeGrid from '@/components/profile/BadgeGrid';
+import { BadgePills } from '@/components/profile/BadgeMedal';
 import Avatar from '@/components/shared/Avatar';
 import { getReaderProfile } from '@/lib/api';
 import { cdnImage } from '@/lib/images';
@@ -35,23 +35,26 @@ export default async function ReaderPage({ params }) {
 
   return (
     <Container className="max-w-4xl py-8 sm:py-12">
-      <header className="depth-2 rounded-3xl border border-border bg-surface p-6 sm:p-8">
+      <header className="rounded-3xl border border-border bg-surface p-6 sm:p-8">
         <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-start sm:text-left">
           {profile.photo ? (
             <img
               src={cdnImage(profile.photo, { w: 320 })}
               alt=""
               referrerPolicy="no-referrer"
-              className="depth-1 h-28 w-28 shrink-0 rounded-full object-cover ring-1 ring-border"
+              className="h-28 w-28 shrink-0 rounded-full object-cover ring-1 ring-border"
             />
           ) : (
             <Avatar name={profile.fullName} size={112} />
           )}
 
           <div className="min-w-0 flex-1">
-            <h1 lang="bn" className="font-display text-4xl leading-tight text-text">
-              {profile.fullName}
-            </h1>
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:justify-start">
+              <h1 lang="bn" className="font-display text-4xl leading-tight text-text">
+                {profile.fullName}
+              </h1>
+              <BadgePills badges={badges} />
+            </div>
 
             {profile.affiliation && (
               <p lang="bn" className="mt-2 flex items-center justify-center gap-2 text-sm text-text-muted sm:justify-start">
@@ -67,7 +70,7 @@ export default async function ReaderPage({ params }) {
             {profile.interests?.length > 0 && (
               <div className="mt-4 flex flex-wrap justify-center gap-1.5 sm:justify-start">
                 {profile.interests.map(tag => (
-                  <span key={tag} lang="bn" className="rounded-full bg-gold-soft px-3 py-1 text-xs text-gold">
+                  <span key={tag} lang="bn" className="rounded-full bg-accent-soft px-3 py-1 text-xs text-accent">
                     {tag}
                   </span>
                 ))}
@@ -88,13 +91,6 @@ export default async function ReaderPage({ params }) {
           </div>
         )}
       </header>
-
-      {badges.length > 0 && (
-        <section className="mt-10">
-          <h2 className="mb-4 font-display text-2xl text-text">Badges</h2>
-          <BadgeGrid badges={badges} onlyEarned />
-        </section>
-      )}
 
       <section className="mt-12">
         <h2 className="mb-5 font-display text-2xl text-text">

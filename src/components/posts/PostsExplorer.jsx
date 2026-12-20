@@ -11,7 +11,7 @@ import {
 } from '@/components/shared/icons';
 
 // How many tags show in the row. The rest wait behind "All tags".
-const VISIBLE_TAGS = 8;
+const VISIBLE_TAGS = 5;
 // Past this many tags the panel also gets a small search box.
 const SEARCHABLE_AFTER = 14;
 
@@ -23,6 +23,7 @@ export default function PostsExplorer({
   activeTag = null,
   activeKind = '',
   tags = [],
+  tabs = null,
 }) {
   const router = useRouter();
   const [query, setQuery] = useState(initialQuery);
@@ -71,7 +72,9 @@ export default function PostsExplorer({
 
   return (
     <div className="mt-6">
-      <div className="relative">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        {tabs}
+        <div className="relative sm:w-72">
         <IconSearch
           size={20}
           className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-text-muted"
@@ -98,6 +101,7 @@ export default function PostsExplorer({
               <IconClose size={16} />
             </button>
           ) : null}
+        </div>
         </div>
       </div>
 

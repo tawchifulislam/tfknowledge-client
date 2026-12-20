@@ -13,7 +13,7 @@ export const RESEARCH_STATUS = {
   },
   pending: {
     label: 'In review',
-    className: 'bg-gold-soft text-gold',
+    className: 'bg-accent-soft text-accent',
     icon: IconHourglass,
   },
   changes_requested: {

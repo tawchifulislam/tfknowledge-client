@@ -27,7 +27,7 @@ export default async function Image() {
       >
         Thirsty for Knowledge
       </div>
-      <div style={{ fontSize: 30, color: '#E2B35C', marginTop: 22 }}>
+      <div style={{ fontSize: 30, color: '#BFEADB', marginTop: 22 }}>
         Essays on history and literature
       </div>
     </div>,

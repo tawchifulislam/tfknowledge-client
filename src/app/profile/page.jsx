@@ -8,7 +8,8 @@ import Container from '@/components/layout/Container';
 import Skeleton from '@/components/shared/Skeleton';
 import Avatar from '@/components/shared/Avatar';
 import CompletionCard from '@/components/profile/CompletionCard';
-import BadgeGrid from '@/components/profile/BadgeGrid';
+import BadgeStrip from '@/components/profile/BadgeStrip';
+import { BadgePills } from '@/components/profile/BadgeMedal';
 import StatusChip from '@/components/research/StatusChip';
 import { STATUS_OPTIONS, STATUS_STYLES } from '@/components/requests/TopicRequestCard';
 import { cdnImage } from '@/lib/images';
@@ -74,23 +75,25 @@ export default function ProfilePage() {
   const name = profile?.fullName || session.user.name;
   const photo = profile?.photo || session.user.image;
   const label = status => STATUS_OPTIONS.find(o => o.value === status)?.label;
+  const complete = data && data.completion.percent === 100;
 
   return (
     <Container className="max-w-2xl py-8 sm:py-12">
-      <div className="flex items-center gap-4">
+      <div className="flex items-start gap-4">
         {photo ? (
           <img
             src={cdnImage(photo, { w: 240 })}
             alt=""
             referrerPolicy="no-referrer"
-            className="depth-1 h-20 w-20 shrink-0 rounded-full object-cover ring-1 ring-border"
+            className="h-20 w-20 shrink-0 rounded-full object-cover ring-1 ring-border"
           />
         ) : (
           <Avatar name={name} size={80} />
         )}
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <h1 lang="bn" className="font-display text-3xl leading-tight text-text">{name}</h1>
-          <p className="truncate text-sm text-text-muted">{session.user.email}</p>
+          {data && <BadgePills badges={data.badges.earned} className="mt-2" />}
+          <p className="mt-1 truncate text-sm text-text-muted">{session.user.email}</p>
         </div>
       </div>
 
@@ -107,7 +110,7 @@ export default function ProfilePage() {
             <p lang="bn" className="flex items-start gap-2 text-text-muted">
               <IconResearching size={18} className="mt-0.5 shrink-0 text-accent" />
               <span>
-                <span className="text-text">Currently researching: </span>
+                <span className="text-text">Researching: </span>
                 {profile.currentlyResearching}
               </span>
             </p>
@@ -115,7 +118,7 @@ export default function ProfilePage() {
           {profile.interests?.length > 0 && (
             <div className="flex flex-wrap gap-1.5 pt-1">
               {profile.interests.map(tag => (
-                <span key={tag} lang="bn" className="rounded-full bg-gold-soft px-2.5 py-1 text-xs text-gold">
+                <span key={tag} lang="bn" className="rounded-full bg-accent-soft px-2.5 py-1 text-xs text-accent">
                   {tag}
                 </span>
               ))}
@@ -124,39 +127,44 @@ export default function ProfilePage() {
         </div>
       )}
 
-      <div className="mt-8">
-        {data === null ? (
-          <Skeleton className="h-28 w-full rounded-3xl" />
-        ) : data ? (
-          <CompletionCard completion={data.completion} canSubmitResearch={data.canSubmitResearch} />
-        ) : null}
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <Link href="/profile/edit" className="btn btn-ghost btn-sm">
+          Edit profile
+        </Link>
+        {profile?.fullName && (
+          <Link
+            href={`/readers/${session.user.id}`}
+            className="inline-flex min-h-10 items-center gap-1 px-2 text-sm text-accent hover:underline"
+          >
+            My public page
+            <IconNext size={14} />
+          </Link>
+        )}
       </div>
 
-      {profile?.fullName && (
-        <Link
-          href={`/readers/${session.user.id}`}
-          className="mt-3 inline-flex min-h-10 items-center gap-1 text-sm text-accent hover:underline"
-        >
-          View my public page
-          <IconNext size={14} />
-        </Link>
-      )}
+      {data === null ? (
+        <Skeleton className="mt-8 h-28 w-full rounded-3xl" />
+      ) : data && !complete ? (
+        <div className="mt-8">
+          <CompletionCard completion={data.completion} canSubmitResearch={data.canSubmitResearch} />
+        </div>
+      ) : null}
 
       {isAdmin && (
         <div className="mt-8 grid gap-3 sm:grid-cols-3">
-          <Link href="/admin/write" className="depth-1 flex items-center gap-3 rounded-2xl border border-border bg-surface p-4 text-text transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98]">
-            <IconWrite size={24} className="text-accent" />
+          <Link href="/admin/write" className="flex items-center gap-3 rounded-2xl bg-surface-2 p-4 text-text transition-colors hover:bg-accent-soft">
+            <IconWrite size={22} className="text-accent" />
             Write a post
           </Link>
-          <Link href="/admin/posts" className="depth-1 flex items-center gap-3 rounded-2xl border border-border bg-surface p-4 text-text transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98]">
-            <IconManage size={24} className="text-accent" />
+          <Link href="/admin/posts" className="flex items-center gap-3 rounded-2xl bg-surface-2 p-4 text-text transition-colors hover:bg-accent-soft">
+            <IconManage size={22} className="text-accent" />
             Manage posts
           </Link>
-          <Link href="/admin/review" className="depth-1 relative flex items-center gap-3 rounded-2xl border border-border bg-surface p-4 text-text transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98]">
-            <IconSeal size={24} className="text-accent" />
+          <Link href="/admin/review" className="relative flex items-center gap-3 rounded-2xl bg-surface-2 p-4 text-text transition-colors hover:bg-accent-soft">
+            <IconSeal size={22} className="text-accent" />
             Review research
             {pendingReviews?.length > 0 && (
-              <span className="absolute right-3 top-3 flex h-6 min-w-6 items-center justify-center rounded-full bg-gold px-1.5 text-xs font-medium text-white">
+              <span className="absolute right-3 top-1/2 flex h-6 min-w-6 -translate-y-1/2 items-center justify-center rounded-full bg-accent px-1.5 text-xs font-medium text-accent-ink">
                 {pendingReviews.length}
               </span>
             )}
@@ -165,16 +173,17 @@ export default function ProfilePage() {
       )}
 
       <section className="mt-12">
-        <h2 className="font-display text-2xl text-text">Your badges</h2>
+        <h2 className="font-display text-2xl text-text">Badges</h2>
         <p className="mt-1 text-sm text-text-muted">
-          A read counts when you spend real time in an article and reach its end.
+          Earned automatically. A read counts when you spend real time in an article
+          and reach its end.
           {data?.stats && <> You have completed {data.stats.reads} so far.</>}
         </p>
-        <div className="mt-5">
+        <div className="mt-6">
           {data === null ? (
-            <Skeleton className="h-40 w-full rounded-3xl" />
+            <Skeleton className="h-32 w-full rounded-3xl" />
           ) : data ? (
-            <BadgeGrid badges={data.badges.all} />
+            <BadgeStrip badges={data.badges.all} nextReader={data.badges.nextReader} />
           ) : null}
         </div>
       </section>
@@ -192,24 +201,24 @@ export default function ProfilePage() {
           {research === null ? (
             <Skeleton className="h-20 w-full rounded-2xl" />
           ) : research.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-border p-6 text-center">
-              <IconCollection size={40} className="mx-auto text-text-muted/60" />
+            <div className="rounded-3xl bg-surface-2 p-6 text-center">
+              <IconCollection size={36} className="mx-auto text-accent" />
               <p className="mt-2 text-sm text-text-muted">
-                Write an article with sources and send it for review. If it is approved
-                it is published under your name.
+                Write an article and send it for review. If it is approved it is
+                published under your name.
               </p>
               <Link href="/profile/research/new" className="btn btn-primary mt-4">
-                Write research
+                Write an article
               </Link>
             </div>
           ) : (
             <>
-              <ul className="space-y-3">
+              <ul className="space-y-2">
                 {research.slice(0, 3).map(item => (
                   <li key={item._id}>
                     <Link
                       href={`/profile/research/${item._id}`}
-                      className="depth-1 flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition-transform duration-200 active:scale-[0.99]"
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition-transform duration-200 active:scale-[0.99]"
                     >
                       <span lang={item.language} className="min-w-0 truncate font-medium text-text">
                         {item.title}
@@ -219,8 +228,8 @@ export default function ProfilePage() {
                   </li>
                 ))}
               </ul>
-              <Link href="/profile/research/new" className="btn btn-ghost mt-4">
-                Write research
+              <Link href="/profile/research/new" className="btn btn-ghost btn-sm mt-4">
+                Write an article
               </Link>
             </>
           )}
@@ -234,16 +243,16 @@ export default function ProfilePage() {
             {topics === null ? (
               <Skeleton className="h-20 w-full rounded-2xl" />
             ) : topics.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-border py-8 text-center">
-                <p className="text-sm text-text-muted">You have not requested a topic yet.</p>
-                <Link href="/requests" className="mt-2 inline-block text-sm text-accent hover:underline">
+              <p className="text-sm text-text-muted">
+                Nothing yet.{' '}
+                <Link href="/requests" className="text-accent hover:underline">
                   Request a topic
                 </Link>
-              </div>
+              </p>
             ) : (
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {topics.map(topic => (
-                  <div key={topic._id} className="depth-1 rounded-2xl border border-border bg-surface p-4">
+                  <div key={topic._id} className="rounded-2xl border border-border bg-surface p-4">
                     <div className="flex items-start justify-between gap-3">
                       <h3 lang="bn" className="break-words font-display text-lg text-text">{topic.title}</h3>
                       <span className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium ${STATUS_STYLES[topic.status]}`}>
@@ -262,7 +271,7 @@ export default function ProfilePage() {
         </section>
       )}
 
-      <button onClick={() => signOut()} className="btn btn-ghost mt-12 w-full text-destructive sm:w-auto">
+      <button onClick={() => signOut()} className="mt-12 inline-flex min-h-11 items-center gap-2 text-sm text-text-muted transition-colors hover:text-destructive">
         <IconSignOut size={20} />
         Sign out
       </button>

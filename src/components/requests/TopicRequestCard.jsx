@@ -18,7 +18,7 @@ export const STATUS_OPTIONS = [
 
 export const STATUS_STYLES = {
   pending: 'bg-surface-2 text-text-muted',
-  'in-progress': 'bg-gold-soft text-gold',
+  'in-progress': 'bg-accent-soft text-accent',
   written: 'bg-accent/15 text-accent',
 };
 

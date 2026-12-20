@@ -33,8 +33,8 @@ export default function CompletionCard({ completion, canSubmitResearch }) {
           <>
             <p className="text-sm text-text-muted">
               {canSubmitResearch
-                ? 'Still to add: '
-                : 'Add your full name and a short bio to start submitting research. Still to add: '}
+                ? 'Optional, but nice to have: '
+                : 'Save your profile with your full name to start sending research. Also nice to have: '}
               {missing.map(key => LABELS[key]).join(', ')}.
             </p>
           </>
@@ -42,7 +42,7 @@ export default function CompletionCard({ completion, canSubmitResearch }) {
       </div>
 
       <Link href="/profile/edit" className="btn btn-primary btn-sm shrink-0">
-        {missing.length === 0 ? 'Edit profile' : 'Complete profile'}
+        {missing.length === 0 ? 'Edit profile' : canSubmitResearch ? 'Add more' : 'Complete profile'}
       </Link>
     </div>
   );

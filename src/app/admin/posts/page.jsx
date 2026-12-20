@@ -88,7 +88,7 @@ function ManagePosts() {
                   <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-text-muted">
                     <StatusChip status={post.status} />
                     {post.kind === 'research' && (
-                      <span lang="bn" className="rounded-full bg-gold-soft px-2.5 py-0.5 text-gold">
+                      <span lang="bn" className="rounded-full bg-accent-soft px-2.5 py-0.5 text-accent">
                         Reader: {post.authorName || 'unknown'}
                       </span>
                     )}
@@ -101,7 +101,7 @@ function ManagePosts() {
                     <Link
                       href={`/admin/review/${post._id}`}
                       aria-label="Review submission"
-                      className="icon-btn text-gold"
+                      className="icon-btn text-accent"
                     >
                       <IconSeal size={20} />
                     </Link>

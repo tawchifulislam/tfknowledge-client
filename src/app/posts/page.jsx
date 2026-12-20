@@ -32,9 +32,13 @@ export default async function PostsPage({ searchParams }) {
     <Container className="py-8 sm:py-12">
       <h1 className="font-display text-4xl text-text sm:text-5xl">Posts</h1>
 
-      <KindTabs active={kind} q={q} tag={tag} />
-
-      <PostsExplorer initialQuery={q} activeTag={tag || null} activeKind={kind} tags={tags} />
+      <PostsExplorer
+        initialQuery={q}
+        activeTag={tag || null}
+        activeKind={kind}
+        tags={tags}
+        tabs={<KindTabs active={kind} q={q} tag={tag} />}
+      />
 
       {!failed && (q || tag || kind) && (
         <p className="mt-6 flex flex-wrap items-center gap-2 text-sm text-text-muted">

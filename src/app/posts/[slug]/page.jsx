@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { IconIdea } from '@/components/shared/icons';
 import Container from '@/components/layout/Container';
 import { getPostBySlug } from '@/lib/api';
 import { cdnImage, cdnSrcSet, optimizeContentImages } from '@/lib/images';
@@ -155,24 +154,12 @@ export default async function SinglePostPage({ params }) {
           <ResearchInfo research={post.research} language={language} />
         )}
 
-        <aside className="depth-1 mt-14 flex flex-col gap-4 rounded-3xl border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold-soft text-gold">
-              <IconIdea size={22} />
-            </span>
-            <div>
-              <p className="font-display text-xl text-text">
-                Want a deeper look at something?
-              </p>
-              <p className="mt-1 text-sm text-text-muted">
-                Tell us a topic and readers can vote it up.
-              </p>
-            </div>
-          </div>
-          <Link href="/requests" className="btn btn-primary shrink-0">
+        <p className="mt-14 text-center text-sm text-text-muted">
+          Want a deeper look at something?{' '}
+          <Link href="/requests" className="font-medium text-accent underline underline-offset-4">
             Request a topic
           </Link>
-        </aside>
+        </p>
 
         <PostEngagement postId={post._id} />
       </Container>

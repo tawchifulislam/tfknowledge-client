@@ -15,7 +15,7 @@ export default function ResearchInfo({ research, language }) {
       className="depth-1 cv-auto mt-12 rounded-3xl border border-border bg-surface p-5 sm:p-7"
     >
       <h2 id="research-info" className="flex items-center gap-3 font-display text-2xl text-text">
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold-soft text-gold">
+        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft text-accent">
           <IconScroll size={22} />
         </span>
         How this was researched

@@ -41,7 +41,7 @@ export default function WritingTips({ collapsible = false }) {
       <ul className="space-y-3.5">
         {TIPS.map(({ icon: Icon, lead, text }) => (
           <li key={lead} className="flex gap-3">
-            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-gold">
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-accent">
               <Icon size={18} />
             </span>
             <p className="text-sm text-text-muted">
@@ -60,10 +60,10 @@ export default function WritingTips({ collapsible = false }) {
 
   if (collapsible) {
     return (
-      <details className="group rounded-3xl bg-gold-soft/70 p-4">
+      <details className="group rounded-3xl bg-accent-soft p-4">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
           <span className="flex items-center gap-2.5 text-sm font-medium text-text">
-            <IconIdea size={22} className="text-gold" />
+            <IconIdea size={22} className="text-accent" />
             Tips for a strong article
           </span>
           <span className="text-xs text-text-muted group-open:hidden">Show</span>
@@ -75,9 +75,9 @@ export default function WritingTips({ collapsible = false }) {
   }
 
   return (
-    <div className="rounded-3xl bg-gold-soft/70 p-5">
+    <div className="rounded-3xl bg-accent-soft p-5">
       <h2 className="mb-4 flex items-center gap-2.5 font-display text-xl text-text">
-        <IconIdea size={24} className="text-gold" />
+        <IconIdea size={24} className="text-accent" />
         A few friendly tips
       </h2>
       {body}

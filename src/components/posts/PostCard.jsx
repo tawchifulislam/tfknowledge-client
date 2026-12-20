@@ -47,7 +47,7 @@ export default function PostCard({
             />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-accent/90 to-[#082e22]">
-              <span className="font-display text-7xl text-[#e2b35c]">
+              <span className="font-display text-7xl text-[#bfeadb]">
                 {firstLetter(post.title)}
               </span>
             </div>
@@ -56,7 +56,7 @@ export default function PostCard({
 
         <div className="tilt-pop flex flex-col gap-2 px-1 pb-1">
           {post.kind === 'research' && (
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-gold-soft px-2.5 py-1 text-[0.7rem] font-medium text-gold">
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-1 text-[0.7rem] font-medium text-accent">
               <IconSeal size={14} />
               Reader research
             </span>
@@ -80,18 +80,6 @@ export default function PostCard({
             <p lang="bn" className="text-xs text-text-muted">
               by <span className="text-text">{post.authorName}</span>
             </p>
-          )}
-          {post.tags?.length > 0 && (
-            <div className="mt-1 flex flex-wrap gap-1.5">
-              {post.tags.slice(0, 2).map(tag => (
-                <span
-                  key={tag}
-                  className="rounded-full bg-gold-soft px-2.5 py-0.5 text-xs text-gold"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
           )}
         </div>
       </Link>

@@ -7,6 +7,7 @@ import { saveMyProfile } from '@/lib/api';
 import { uploadImage } from '@/lib/uploadImage';
 import { cdnImage } from '@/lib/images';
 import Avatar from '@/components/shared/Avatar';
+import Req from '@/components/shared/Req';
 import {
   IconCamera,
   IconClose,
@@ -80,6 +81,10 @@ export default function ProfileForm({ initial, defaults }) {
 
   return (
     <div className="space-y-6">
+      <p className="text-xs text-text-muted">
+        <Req /> required
+      </p>
+
       <div className="flex items-center gap-4">
         <div className="relative">
           {shownPhoto ? (
@@ -122,7 +127,7 @@ export default function ProfileForm({ initial, defaults }) {
         </div>
       </div>
 
-      <Field label="Full name" counter={`${values.fullName.length}/${LIMITS.fullName}`}>
+      <Field label="Full name" required counter={`${values.fullName.length}/${LIMITS.fullName}`}>
         <input
           type="text"
           lang="bn"
@@ -134,7 +139,7 @@ export default function ProfileForm({ initial, defaults }) {
         />
       </Field>
 
-      <Field label="Short bio" counter={`${values.bio.length}/${LIMITS.bio}`}>
+      <Field label="Short bio" optional counter={`${values.bio.length}/${LIMITS.bio}`}>
         <textarea
           lang="bn"
           value={values.bio}
@@ -146,7 +151,7 @@ export default function ProfileForm({ initial, defaults }) {
         />
       </Field>
 
-      <Field label="Current affiliation or institution" icon={IconAffiliation}>
+      <Field label="Current affiliation or institution" optional icon={IconAffiliation}>
         <input
           type="text"
           lang="bn"
@@ -158,7 +163,7 @@ export default function ProfileForm({ initial, defaults }) {
         />
       </Field>
 
-      <Field label="Areas of interest" hint="Separate with commas. Up to 8.">
+      <Field label="Areas of interest" optional hint="Separate with commas. Up to 8.">
         <input
           type="text"
           lang="bn"
@@ -170,7 +175,7 @@ export default function ProfileForm({ initial, defaults }) {
         {interestList.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-1.5">
             {interestList.slice(0, 8).map(tag => (
-              <span key={tag} className="rounded-full bg-gold-soft px-2.5 py-1 text-xs text-gold">
+              <span key={tag} className="rounded-full bg-accent-soft px-2.5 py-1 text-xs text-accent">
                 {tag}
               </span>
             ))}
@@ -185,6 +190,7 @@ export default function ProfileForm({ initial, defaults }) {
 
       <Field
         label="Currently researching"
+        optional
         icon={IconResearching}
         counter={`${values.currentlyResearching.length}/${LIMITS.currentlyResearching}`}
       >
@@ -212,13 +218,15 @@ export default function ProfileForm({ initial, defaults }) {
   );
 }
 
-function Field({ label, hint, counter, icon: Icon, children }) {
+function Field({ label, hint, counter, icon: Icon, required, optional, children }) {
   return (
     <label className="block">
       <span className="mb-1.5 flex items-center justify-between gap-2 text-sm font-medium text-text">
         <span className="flex items-center gap-2">
           {Icon && <Icon size={18} className="text-accent" />}
           {label}
+          {required && <Req />}
+          {optional && <span className="font-normal text-text-muted">(optional)</span>}
         </span>
         {counter && <span className="text-xs font-normal tabular-nums text-text-muted">{counter}</span>}
       </span>

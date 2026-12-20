@@ -41,7 +41,7 @@ export default function ReadingProgress({ targetId }) {
     >
       <div
         ref={barRef}
-        className="h-full origin-left bg-gold"
+        className="h-full origin-left bg-accent"
         style={{ transform: 'scaleX(0)' }}
       />
     </div>

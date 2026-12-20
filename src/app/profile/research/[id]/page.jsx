@@ -106,7 +106,7 @@ export default function ResearchDetailPage() {
 
           {post.status === 'pending' && (
             <div className="depth-1 max-w-2xl rounded-3xl border border-border bg-surface p-6">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold-soft text-gold">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-soft text-accent">
                 <IconHourglass size={26} />
               </span>
               <h2 lang={post.language} className="mt-4 font-display text-2xl text-text">{post.title}</h2>

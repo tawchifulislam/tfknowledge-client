@@ -112,7 +112,7 @@ export default function RequestsPage() {
           <input
             type="text"
             lang="bn"
-            placeholder="What should we write about?"
+            placeholder="What should we write about? *"
             aria-label="Topic title"
             value={title}
             maxLength={TITLE_MAX}
@@ -121,7 +121,7 @@ export default function RequestsPage() {
           />
           <textarea
             lang="bn"
-            placeholder="Why does this topic deserve a closer look?"
+            placeholder="Why does it deserve a closer look? *"
             aria-label="Why this topic"
             value={reason}
             maxLength={REASON_MAX}

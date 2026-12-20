@@ -26,7 +26,7 @@ export default function KindTabs({ active = '', q = '', tag = '' }) {
     <div
       role="tablist"
       aria-label="Kind of post"
-      className="relative mt-6 grid w-full max-w-sm grid-cols-3 rounded-full bg-surface-2 p-1"
+      className="relative grid w-full grid-cols-3 rounded-full bg-surface-2 p-1 sm:w-auto sm:min-w-72"
     >
       <span
         aria-hidden="true"

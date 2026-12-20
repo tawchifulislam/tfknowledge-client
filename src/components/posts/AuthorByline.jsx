@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Avatar from '@/components/shared/Avatar';
 import { cdnImage } from '@/lib/images';
 import { IconSeal } from '@/components/shared/icons';
+import { BadgePills } from '@/components/profile/BadgeMedal';
 
 // Shown on reader research: who wrote it, and a link to their page.
 export default function AuthorByline({ author }) {
@@ -34,7 +35,7 @@ export default function AuthorByline({ author }) {
 
   return (
     <div className="mt-6 flex flex-wrap items-center gap-3">
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-soft px-3 py-1.5 text-xs font-medium text-gold">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1.5 text-xs font-medium text-accent">
         <IconSeal size={16} />
         Reader research
       </span>
@@ -49,6 +50,8 @@ export default function AuthorByline({ author }) {
       ) : (
         <div className="flex max-w-full items-center gap-3">{body}</div>
       )}
+
+      <BadgePills badges={author.badges} size={22} />
     </div>
   );
 }

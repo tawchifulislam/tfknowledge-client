@@ -11,6 +11,7 @@ import { countWords } from '@/lib/format';
 import Editor from '@/components/admin/Editor';
 import SourcesEditor from './SourcesEditor';
 import WritingTips from './WritingTips';
+import Req from '@/components/shared/Req';
 import {
   IconImage,
   IconClose,
@@ -121,6 +122,7 @@ export default function ResearchForm({ post, criteria, profileReady }) {
     .split(',')
     .map(t => t.trim())
     .filter(Boolean);
+  const tooManyTags = tagList.length > 3;
   const namedSources = values.sources.filter(s => s.title.trim());
   const words = useMemo(() => countWords(values.content), [values.content]);
 
@@ -129,6 +131,8 @@ export default function ResearchForm({ post, criteria, profileReady }) {
     ? 'profile'
     : values.title.trim().length < 5
       ? 'Add a title to send it.'
+      : tooManyTags
+        ? 'Please keep to 3 tags.'
       : words < minWords
         ? `${minWords - words} more ${minWords - words === 1 ? 'word' : 'words'} to go before you can send it.`
         : null;
@@ -176,6 +180,10 @@ export default function ResearchForm({ post, criteria, profileReady }) {
   const persist = async () => {
     if (!values.title.trim()) {
       toast.error('Add a title before saving.');
+      return null;
+    }
+    if (tooManyTags) {
+      toast.error('Please keep to 3 tags.');
       return null;
     }
     const badLink = namedSources.find(
@@ -268,8 +276,8 @@ export default function ResearchForm({ post, criteria, profileReady }) {
 
         {!profileReady && (
           <p className="rounded-2xl bg-surface-2 p-4 text-sm text-text-muted">
-            Add your name and a short bio so readers know who wrote this. You can keep
-            writing meanwhile.{' '}
+            Save your profile with your full name so readers know who wrote this. You can
+            keep writing meanwhile.{' '}
             <Link href="/profile/edit" className="font-medium text-accent underline underline-offset-4">
               Edit profile
             </Link>
@@ -277,6 +285,7 @@ export default function ResearchForm({ post, criteria, profileReady }) {
         )}
 
         <div className="space-y-4">
+          <div className="flex items-center justify-between gap-3">
           <div className="flex gap-2" role="group" aria-label="Article language">
             {[
               ['bn', 'বাংলা'],
@@ -294,18 +303,27 @@ export default function ResearchForm({ post, criteria, profileReady }) {
               </button>
             ))}
           </div>
+          <span className="text-xs text-text-muted">
+            <Req /> required
+          </span>
+          </div>
 
           <input
             type="text"
             lang={values.language}
-            placeholder="Title"
-            aria-label="Title"
+            placeholder="Title *"
+            aria-label="Title (required)"
             value={values.title}
             maxLength={200}
             onChange={e => set('title', e.target.value)}
             className="w-full border-b border-border bg-transparent pb-3 font-display text-3xl text-text placeholder:text-text-muted/50 focus:border-accent focus:outline-none sm:text-4xl"
           />
 
+          <p className="text-sm font-medium text-text">
+            Your article
+            <Req />
+            <span className="ml-2 text-xs font-normal text-text-muted">at least {minWords} words</span>
+          </p>
           <Editor
             key={editorKey}
             content={values.content}
@@ -354,12 +372,15 @@ export default function ResearchForm({ post, criteria, profileReady }) {
 
             <input
               type="text"
-              placeholder="Tags, separated by commas"
+              placeholder="Up to 3 tags, separated by commas"
               aria-label="Tags"
               value={values.tags}
               onChange={e => set('tags', e.target.value)}
               className="field"
             />
+            {tooManyTags && (
+              <p className="-mt-2 text-xs text-destructive">Please keep to 3 tags ({tagList.length} now).</p>
+            )}
 
             <input
               type="text"
@@ -413,12 +434,12 @@ export default function ResearchForm({ post, criteria, profileReady }) {
           {shownIdeas.length > 0 ? (
             <>
               <p className="flex items-center gap-2 text-sm font-medium text-text">
-                <IconIdea size={20} className="text-gold" />
+                <IconIdea size={20} className="text-accent" />
                 Ideas to make it stronger
               </p>
               <ul className="mt-2 space-y-1.5 pl-7 text-sm text-text-muted">
                 {shownIdeas.map(idea => (
-                  <li key={idea} className="list-disc marker:text-gold">
+                  <li key={idea} className="list-disc marker:text-accent">
                     {idea}
                   </li>
                 ))}
@@ -442,7 +463,7 @@ export default function ResearchForm({ post, criteria, profileReady }) {
             <span className="text-right">
               {blocker === 'profile' ? (
                 <Link href="/profile/edit" className="text-accent underline underline-offset-4">
-                  Add your name and bio to send
+                  Add your name to send
                 </Link>
               ) : (
                 blocker || 'Ready to send'

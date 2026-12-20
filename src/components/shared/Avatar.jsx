@@ -17,7 +17,7 @@ export default function Avatar({ name, image, size = 36 }) {
   return (
     <span
       style={style}
-      className="flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent/25 to-gold/25 text-sm font-medium text-text ring-1 ring-border"
+      className="flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent/25 to-accent/10 text-sm font-medium text-text ring-1 ring-border"
     >
       {(name || '?').trim().charAt(0).toUpperCase()}
     </span>

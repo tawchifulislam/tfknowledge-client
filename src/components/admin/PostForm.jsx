@@ -95,6 +95,16 @@ export default function PostForm({
       toast.error('Title, excerpt and content are required.');
       return;
     }
+    const tagCount = new Set(
+      values.tags
+        .split(',')
+        .map(tag => tag.trim())
+        .filter(Boolean),
+    ).size;
+    if (tagCount > 3) {
+      toast.error('Please keep to 3 tags.');
+      return;
+    }
 
     const ok = await onSubmit({
       title: values.title,
@@ -141,8 +151,8 @@ export default function PostForm({
       <input
         type="text"
         lang={values.language}
-        placeholder="Post title"
-        aria-label="Post title"
+        placeholder="Post title *"
+        aria-label="Post title (required)"
         value={values.title}
         maxLength={200}
         onChange={e => set('title', e.target.value)}
@@ -152,8 +162,8 @@ export default function PostForm({
       <div>
         <textarea
           lang={values.language}
-          placeholder="Short excerpt, shown in previews"
-          aria-label="Excerpt"
+          placeholder="Short excerpt, shown in previews *"
+          aria-label="Excerpt (required)"
           value={values.excerpt}
           maxLength={200}
           onChange={e => set('excerpt', e.target.value)}
@@ -165,7 +175,7 @@ export default function PostForm({
 
       <input
         type="text"
-        placeholder="Tags, separated by commas"
+        placeholder="Up to 3 tags, separated by commas"
         aria-label="Tags"
         value={values.tags}
         onChange={e => set('tags', e.target.value)}
