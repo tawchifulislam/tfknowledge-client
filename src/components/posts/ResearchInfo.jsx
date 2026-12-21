@@ -2,7 +2,7 @@ import { IconScroll, IconOpen } from '@/components/shared/icons';
 
 const KIND_LABEL = { primary: 'Primary', secondary: 'Secondary' };
 
-// "How this was researched": the part that lets a reader judge the work.
+// "Sources and method": the part that lets a reader judge the work.
 export default function ResearchInfo({ research, language }) {
   if (!research) return null;
   const { timeframe, methodology, sources = [] } = research;
@@ -18,7 +18,7 @@ export default function ResearchInfo({ research, language }) {
         <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft text-accent">
           <IconScroll size={22} />
         </span>
-        How this was researched
+        Sources and method
       </h2>
 
       {timeframe && (

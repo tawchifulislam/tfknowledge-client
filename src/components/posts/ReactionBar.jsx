@@ -31,7 +31,7 @@ export default function ReactionBar({
       try {
         await navigator.share(shareData);
       } catch (err) {
-        if (err.name !== 'AbortError') toast.error('Could not share this post.');
+        if (err.name !== 'AbortError') toast.error('Could not share this article.');
       }
     } else if (navigator.clipboard) {
       await navigator.clipboard.writeText(window.location.href);
@@ -41,7 +41,7 @@ export default function ReactionBar({
 
   const handleLike = async () => {
     if (!session) {
-      toast('Sign in to like this post.', {
+      toast('Sign in to like this article.', {
         action: {
           label: 'Sign in',
           onClick: () => router.push(`/sign-in?next=${encodeURIComponent(pathname)}`),
@@ -81,7 +81,7 @@ export default function ReactionBar({
       <button
         onClick={handleLike}
         aria-pressed={liked}
-        aria-label={liked ? 'Remove like' : 'Like this post'}
+        aria-label={liked ? 'Remove like' : 'Like this article'}
         className="pill"
       >
         <IconHeart
@@ -104,7 +104,7 @@ export default function ReactionBar({
 
       <button
         onClick={handleShare}
-        aria-label="Share this post"
+        aria-label="Share this article"
         className="pill ml-auto"
       >
         <IconShare size={24} />

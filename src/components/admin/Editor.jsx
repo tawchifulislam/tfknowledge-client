@@ -23,7 +23,7 @@ export default function Editor({ content, onChange, language = 'bn' }) {
   const editor = useEditor({
     extensions: [
       StarterKit.configure({ heading: { levels: [2, 3] } }),
-      Placeholder.configure({ placeholder: 'Write your post here...' }),
+      Placeholder.configure({ placeholder: 'Write your article here...' }),
       Link.configure({ openOnClick: false }),
       Image.configure({ allowBase64: false }),
     ],

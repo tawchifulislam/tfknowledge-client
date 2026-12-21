@@ -115,19 +115,29 @@ export default async function SinglePostPage({ params }) {
             {post.title}
           </h1>
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-text-muted">
-              {[formatDate(post.publishedAt, language), readingLabel(minutes, language)]
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+            <AuthorByline
+              author={post.author}
+              editor={post.kind !== 'research'}
+              subline={[
+                post.kind === 'research' ? post.author?.affiliation : '',
+                formatDate(post.publishedAt, language),
+                readingLabel(minutes, language),
+              ]
                 .filter(Boolean)
                 .join(' · ')}
-            </p>
+            />
             <ReaderControls />
           </div>
 
-          {post.kind === 'research' && <AuthorByline author={post.author} />}
+          <div
+            id="article-body"
+            className="article-body mt-10"
+            dangerouslySetInnerHTML={{ __html: optimizeContentImages(content) }}
+          />
 
           {tags.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-10 flex flex-wrap gap-2">
               {tags.slice(0, 5).map(tag => (
                 <Link
                   key={tag}
@@ -137,29 +147,13 @@ export default async function SinglePostPage({ params }) {
                   {tag}
                 </Link>
               ))}
-              {tags.length > 5 && (
-                <span className="chip-tag">+{tags.length - 5} more</span>
-              )}
             </div>
           )}
-
-          <div
-            id="article-body"
-            className="article-body mt-10"
-            dangerouslySetInnerHTML={{ __html: optimizeContentImages(content) }}
-          />
         </article>
 
         {post.kind === 'research' && (
           <ResearchInfo research={post.research} language={language} />
         )}
-
-        <p className="mt-14 text-center text-sm text-text-muted">
-          Want a deeper look at something?{' '}
-          <Link href="/requests" className="font-medium text-accent underline underline-offset-4">
-            Request a topic
-          </Link>
-        </p>
 
         <PostEngagement postId={post._id} />
       </Container>

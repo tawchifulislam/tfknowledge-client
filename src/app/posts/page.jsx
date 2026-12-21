@@ -4,12 +4,11 @@ import { IconPosts, IconClose } from '@/components/shared/icons';
 import PostCard from '@/components/posts/PostCard';
 import PostsExplorer from '@/components/posts/PostsExplorer';
 import Pagination from '@/components/posts/Pagination';
-import KindTabs from '@/components/posts/KindTabs';
 import { getAllPosts, getTags } from '@/lib/api';
 
 export const metadata = {
-  title: 'Posts',
-  description: 'Essays on history and literature, written with sources.',
+  title: 'Articles',
+  description: 'Articles on history and literature, written with sources.',
 };
 
 export default async function PostsPage({ searchParams }) {
@@ -17,10 +16,9 @@ export default async function PostsPage({ searchParams }) {
   const page = Math.max(1, parseInt(params?.page, 10) || 1);
   const q = typeof params?.q === 'string' ? params.q.slice(0, 80) : '';
   const tag = typeof params?.tag === 'string' ? params.tag.slice(0, 30) : '';
-  const kind = ['article', 'research'].includes(params?.kind) ? params.kind : '';
 
   const [postsResult, tagsResult] = await Promise.allSettled([
-    getAllPosts({ page, limit: 9, q, tag, kind }),
+    getAllPosts({ page, limit: 9, q, tag }),
     getTags(),
   ]);
 
@@ -30,17 +28,11 @@ export default async function PostsPage({ searchParams }) {
 
   return (
     <Container className="py-8 sm:py-12">
-      <h1 className="font-display text-4xl text-text sm:text-5xl">Posts</h1>
+      <h1 className="font-display text-4xl text-text sm:text-5xl">Articles</h1>
 
-      <PostsExplorer
-        initialQuery={q}
-        activeTag={tag || null}
-        activeKind={kind}
-        tags={tags}
-        tabs={<KindTabs active={kind} q={q} tag={tag} />}
-      />
+      <PostsExplorer initialQuery={q} activeTag={tag || null} tags={tags} />
 
-      {!failed && (q || tag || kind) && (
+      {!failed && (q || tag) && (
         <p className="mt-6 flex flex-wrap items-center gap-2 text-sm text-text-muted">
           <span>
             {total} {total === 1 ? 'result' : 'results'}
@@ -56,14 +48,14 @@ export default async function PostsPage({ searchParams }) {
 
       {failed ? (
         <p className="mt-10 rounded-2xl border border-dashed border-border p-8 text-center text-sm text-text-muted">
-          Posts could not be loaded right now. The server may be waking up, so
+          Articles could not be loaded right now. The server may be waking up, so
           try again in a few seconds.
         </p>
       ) : posts.length === 0 ? (
         <div className="mt-12 flex flex-col items-center gap-3 py-12 text-center">
           <IconPosts size={44} className="text-text-muted/60" />
           <p className="text-text-muted">
-            {q || tag || kind ? 'No posts match your search.' : 'No posts yet.'}
+            {q || tag ? 'No articles match your search.' : 'No articles yet.'}
           </p>
         </div>
       ) : (
@@ -74,7 +66,7 @@ export default async function PostsPage({ searchParams }) {
         </div>
       )}
 
-      <Pagination currentPage={currentPage} totalPages={totalPages} params={{ q, tag, kind }} />
+      <Pagination currentPage={currentPage} totalPages={totalPages} params={{ q, tag }} />
     </Container>
   );
 }

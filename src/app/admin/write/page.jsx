@@ -16,7 +16,7 @@ export default function WritePage() {
     setSubmitting(true);
     try {
       const post = await createPost(data);
-      toast.success(data.status === 'published' ? 'Post published.' : 'Draft saved.');
+      toast.success(data.status === 'published' ? 'Article published.' : 'Draft saved.');
       router.push(data.status === 'published' ? `/posts/${post.slug}` : '/admin/posts');
       return true;
     } catch (err) {
@@ -30,7 +30,7 @@ export default function WritePage() {
   return (
     <AdminGate>
       <Container className="max-w-3xl py-8 sm:py-10">
-        <h1 className="font-display text-3xl text-text">Write a new post</h1>
+        <h1 className="font-display text-3xl text-text">Write an article</h1>
         <div className="mt-6">
           <PostForm
             onSubmit={handleSubmit}

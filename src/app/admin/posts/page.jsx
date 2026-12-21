@@ -45,9 +45,9 @@ function ManagePosts() {
     try {
       await deletePost(confirmTarget);
       setPosts(prev => prev.filter(p => p._id !== confirmTarget));
-      toast.success('Post deleted.');
+      toast.success('Article deleted.');
     } catch (err) {
-      toast.error(err.message || 'Could not delete the post.');
+      toast.error(err.message || 'Could not delete the article.');
     } finally {
       setConfirmTarget(null);
     }
@@ -56,7 +56,7 @@ function ManagePosts() {
   return (
     <Container className="max-w-3xl py-8 sm:py-12">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="font-display text-3xl text-text">Manage posts</h1>
+        <h1 className="font-display text-3xl text-text">Manage articles</h1>
         <Link href="/admin/write" className="btn btn-primary">
           New post
         </Link>
@@ -73,7 +73,7 @@ function ManagePosts() {
             ))}
           </div>
         ) : posts.length === 0 ? (
-          <p className="text-text-muted">No posts yet.</p>
+          <p className="text-text-muted">No articles yet.</p>
         ) : (
           <div className="space-y-3">
             {posts.map(post => (
@@ -88,8 +88,8 @@ function ManagePosts() {
                   <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-text-muted">
                     <StatusChip status={post.status} />
                     {post.kind === 'research' && (
-                      <span lang="bn" className="rounded-full bg-accent-soft px-2.5 py-0.5 text-accent">
-                        Reader: {post.authorName || 'unknown'}
+                      <span lang="bn" className="rounded-full bg-surface-2 px-2.5 py-0.5 text-text-muted">
+                        by {post.authorName || 'unknown'}
                       </span>
                     )}
                     <span>{new Date(post.createdAt).toLocaleDateString('en-GB')}</span>
@@ -109,7 +109,7 @@ function ManagePosts() {
                   {post.status === 'published' && (
                     <Link
                       href={`/posts/${post.slug}`}
-                      aria-label="View post"
+                      aria-label="View article"
                       className="icon-btn"
                     >
                       <IconOpen size={20} />
@@ -117,14 +117,14 @@ function ManagePosts() {
                   )}
                   <Link
                     href={`/admin/edit/${post._id}`}
-                    aria-label="Edit post"
+                    aria-label="Edit article"
                     className="icon-btn"
                   >
                     <IconEdit size={20} />
                   </Link>
                   <button
                     onClick={() => setConfirmTarget(post._id)}
-                    aria-label="Delete post"
+                    aria-label="Delete article"
                     className="icon-btn hover:text-destructive"
                   >
                     <IconTrash size={20} />
@@ -139,8 +139,8 @@ function ManagePosts() {
       <ConfirmDialog
         open={!!confirmTarget}
         onOpenChange={open => !open && setConfirmTarget(null)}
-        title="Delete this post?"
-        description="The post and all of its comments and likes will be permanently deleted."
+        title="Delete this article?"
+        description="The article and all of its comments and likes will be permanently deleted."
         onConfirm={handleDelete}
       />
     </Container>

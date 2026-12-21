@@ -21,9 +21,7 @@ const SEARCHABLE_AFTER = 14;
 export default function PostsExplorer({
   initialQuery = '',
   activeTag = null,
-  activeKind = '',
   tags = [],
-  tabs = null,
 }) {
   const router = useRouter();
   const [query, setQuery] = useState(initialQuery);
@@ -37,14 +35,13 @@ export default function PostsExplorer({
       const params = new URLSearchParams();
       if (query.trim()) params.set('q', query.trim());
       if (activeTag) params.set('tag', activeTag);
-      if (activeKind) params.set('kind', activeKind);
       const text = params.toString();
       startTransition(() => {
         router.replace(text ? `/posts?${text}` : '/posts', { scroll: false });
       });
     }, 350);
     return () => clearTimeout(timer);
-  }, [query, initialQuery, activeTag, activeKind, router]);
+  }, [query, initialQuery, activeTag, router]);
 
   // The most used tags, but the tag you picked is always visible too
   const visibleTags = useMemo(() => {
@@ -63,7 +60,6 @@ export default function PostsExplorer({
     const params = new URLSearchParams();
     if (tag) params.set('tag', tag);
     if (query.trim()) params.set('q', query.trim());
-    if (activeKind) params.set('kind', activeKind);
     const text = params.toString();
     return text ? `/posts?${text}` : '/posts';
   };
@@ -72,9 +68,7 @@ export default function PostsExplorer({
 
   return (
     <div className="mt-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        {tabs}
-        <div className="relative sm:w-72">
+      <div className="relative">
         <IconSearch
           size={20}
           className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-text-muted"
@@ -83,8 +77,8 @@ export default function PostsExplorer({
           type="search"
           value={query}
           onChange={e => setQuery(e.target.value)}
-          placeholder="Search posts"
-          aria-label="Search posts"
+          placeholder="Search articles"
+          aria-label="Search articles"
           className="field rounded-full pl-12 pr-12"
         />
         <div className="absolute right-2 top-1/2 -translate-y-1/2">
@@ -101,7 +95,6 @@ export default function PostsExplorer({
               <IconClose size={16} />
             </button>
           ) : null}
-        </div>
         </div>
       </div>
 

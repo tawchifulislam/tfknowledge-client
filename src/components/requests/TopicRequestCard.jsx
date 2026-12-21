@@ -18,8 +18,8 @@ export const STATUS_OPTIONS = [
 
 export const STATUS_STYLES = {
   pending: 'bg-surface-2 text-text-muted',
-  'in-progress': 'bg-accent-soft text-accent',
-  written: 'bg-accent/15 text-accent',
+  'in-progress': 'bg-surface-2 text-text',
+  written: 'bg-accent-soft text-accent',
 };
 
 export default function TopicRequestCard({ topic, onDeleted }) {

@@ -39,7 +39,7 @@ function ReviewQueue() {
 
   return (
     <Container className="max-w-3xl py-8 sm:py-12">
-      <h1 className="font-display text-4xl text-text">Review research</h1>
+      <h1 className="font-display text-4xl text-text">Review submissions</h1>
       <p className="mt-2 text-sm text-text-muted">
         Oldest submissions first. Open one to read it, then approve it or send it
         back with a note.

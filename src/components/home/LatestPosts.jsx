@@ -20,7 +20,7 @@ export default async function LatestPosts() {
     return (
       <section className="pb-16 pt-4">
         <p className="rounded-2xl border border-dashed border-border p-8 text-center text-sm text-text-muted">
-          The latest posts could not be loaded right now. Refresh in a few
+          The latest articles could not be loaded right now. Refresh in a few
           seconds.
         </p>
       </section>
@@ -32,7 +32,7 @@ export default async function LatestPosts() {
   return (
     <section className="pb-16 pt-4">
       <div className="mb-6 flex items-end justify-between">
-        <h2 className="font-display text-3xl text-text">Latest posts</h2>
+        <h2 className="font-display text-3xl text-text">Latest articles</h2>
         <Link
           href="/posts"
           className="flex min-h-11 items-center text-sm text-accent hover:underline"

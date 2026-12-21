@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
     if (!data) return { title: 'Reader not found' };
     return {
       title: data.profile.fullName,
-      description: data.profile.bio || `Research by ${data.profile.fullName}`,
+      description: data.profile.bio || `Articles by ${data.profile.fullName}`,
     };
   } catch {
     return { title: 'Reader' };
@@ -70,7 +70,7 @@ export default async function ReaderPage({ params }) {
             {profile.interests?.length > 0 && (
               <div className="mt-4 flex flex-wrap justify-center gap-1.5 sm:justify-start">
                 {profile.interests.map(tag => (
-                  <span key={tag} lang="bn" className="rounded-full bg-accent-soft px-3 py-1 text-xs text-accent">
+                  <span key={tag} lang="bn" className="rounded-full bg-surface-2 px-3 py-1 text-xs text-text-muted">
                     {tag}
                   </span>
                 ))}
@@ -94,7 +94,7 @@ export default async function ReaderPage({ params }) {
 
       <section className="mt-12">
         <h2 className="mb-5 font-display text-2xl text-text">
-          Published research
+          Articles
           <span className="ml-2 font-sans text-base text-text-muted">{articles.length}</span>
         </h2>
 

@@ -118,7 +118,7 @@ export default function ProfilePage() {
           {profile.interests?.length > 0 && (
             <div className="flex flex-wrap gap-1.5 pt-1">
               {profile.interests.map(tag => (
-                <span key={tag} lang="bn" className="rounded-full bg-accent-soft px-2.5 py-1 text-xs text-accent">
+                <span key={tag} lang="bn" className="rounded-full bg-surface-2 px-2.5 py-1 text-xs text-text-muted">
                   {tag}
                 </span>
               ))}
@@ -154,15 +154,15 @@ export default function ProfilePage() {
         <div className="mt-8 grid gap-3 sm:grid-cols-3">
           <Link href="/admin/write" className="flex items-center gap-3 rounded-2xl bg-surface-2 p-4 text-text transition-colors hover:bg-accent-soft">
             <IconWrite size={22} className="text-accent" />
-            Write a post
+            Write an article
           </Link>
           <Link href="/admin/posts" className="flex items-center gap-3 rounded-2xl bg-surface-2 p-4 text-text transition-colors hover:bg-accent-soft">
             <IconManage size={22} className="text-accent" />
-            Manage posts
+            Manage articles
           </Link>
           <Link href="/admin/review" className="relative flex items-center gap-3 rounded-2xl bg-surface-2 p-4 text-text transition-colors hover:bg-accent-soft">
             <IconSeal size={22} className="text-accent" />
-            Review research
+            Review submissions
             {pendingReviews?.length > 0 && (
               <span className="absolute right-3 top-1/2 flex h-6 min-w-6 -translate-y-1/2 items-center justify-center rounded-full bg-accent px-1.5 text-xs font-medium text-accent-ink">
                 {pendingReviews.length}
@@ -190,7 +190,7 @@ export default function ProfilePage() {
 
       <section className="mt-12">
         <div className="flex items-end justify-between gap-3">
-          <h2 className="font-display text-2xl text-text">Your research</h2>
+          <h2 className="font-display text-2xl text-text">Your articles</h2>
           <Link href="/profile/research" className="inline-flex min-h-10 items-center gap-1 text-sm text-accent hover:underline">
             All
             <IconNext size={14} />

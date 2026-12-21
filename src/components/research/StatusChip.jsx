@@ -13,7 +13,7 @@ export const RESEARCH_STATUS = {
   },
   pending: {
     label: 'In review',
-    className: 'bg-accent-soft text-accent',
+    className: 'bg-surface-2 text-text',
     icon: IconHourglass,
   },
   changes_requested: {
@@ -23,7 +23,7 @@ export const RESEARCH_STATUS = {
   },
   published: {
     label: 'Published',
-    className: 'bg-accent/15 text-accent',
+    className: 'bg-accent-soft text-accent',
     icon: IconSeal,
   },
 };

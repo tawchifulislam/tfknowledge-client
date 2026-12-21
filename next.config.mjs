@@ -32,6 +32,13 @@ const nextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
+  // Proxy mode: forward /api/* to the server so the browser only ever talks
+  // to this website. Off unless NEXT_PUBLIC_API_PROXY=1.
+  async rewrites() {
+    const server = process.env.NEXT_PUBLIC_SERVER_URL;
+    if (process.env.NEXT_PUBLIC_API_PROXY !== '1' || !server) return [];
+    return [{ source: '/api/:path*', destination: `${server}/api/:path*` }];
+  },
 };
 
 export default nextConfig;

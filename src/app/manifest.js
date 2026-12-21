@@ -2,7 +2,7 @@ export default function manifest() {
   return {
     name: 'Thirsty for Knowledge',
     short_name: 'Thirsty',
-    description: 'Essays on history and literature.',
+    description: 'Articles on history and literature.',
     start_url: '/',
     display: 'standalone',
     background_color: '#eef2ee',

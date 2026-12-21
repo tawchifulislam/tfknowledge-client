@@ -1,5 +1,12 @@
 const SERVER_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 
+// Proxy mode: the browser calls this website's own /api/* and Next.js forwards
+// it to the server. Cookies then belong to the website itself (first-party),
+// so sign-in keeps working even when the browser blocks third-party cookies.
+// Server-side page loads still call the server directly.
+const PROXY = process.env.NEXT_PUBLIC_API_PROXY === '1';
+const baseUrl = () => (PROXY && typeof window !== 'undefined' ? '' : SERVER_URL);
+
 export class ApiError extends Error {
   constructor(message, status) {
     super(message);
@@ -19,7 +26,7 @@ async function request(path, options = {}) {
 
   let res;
   try {
-    res = await fetch(`${SERVER_URL}${path}`, {
+    res = await fetch(`${baseUrl()}${path}`, {
       method,
       headers: body ? { 'Content-Type': 'application/json' } : undefined,
       credentials: auth ? 'include' : undefined,

@@ -130,7 +130,7 @@ export default function PostForm({
 
   return (
     <div className="space-y-5">
-      <div className="flex gap-2" role="group" aria-label="Post language">
+      <div className="flex gap-2" role="group" aria-label="Article language">
         {[
           ['bn', 'বাংলা'],
           ['en', 'English'],
@@ -151,8 +151,8 @@ export default function PostForm({
       <input
         type="text"
         lang={values.language}
-        placeholder="Post title *"
-        aria-label="Post title (required)"
+        placeholder="Title *"
+        aria-label="Title (required)"
         value={values.title}
         maxLength={200}
         onChange={e => set('title', e.target.value)}

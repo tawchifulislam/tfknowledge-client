@@ -37,26 +37,27 @@ export default function ProfileMenu() {
           <IconUser size={20} />
           Profile
         </MenuItem>
-        <MenuItem onClick={() => router.push('/profile/research')}>
-          <IconCollection size={20} />
-          My research
-        </MenuItem>
 
-        {isAdmin && (
+        {isAdmin ? (
           <>
             <MenuItem onClick={() => router.push('/admin/write')}>
               <IconWrite size={20} />
-              Write
+              Write an article
             </MenuItem>
             <MenuItem onClick={() => router.push('/admin/posts')}>
               <IconManage size={20} />
-              Manage posts
+              Manage articles
             </MenuItem>
             <MenuItem onClick={() => router.push('/admin/review')}>
               <IconSeal size={20} />
-              Review research
+              Review submissions
             </MenuItem>
           </>
+        ) : (
+          <MenuItem onClick={() => router.push('/profile/research')}>
+            <IconCollection size={20} />
+            My articles
+          </MenuItem>
         )}
 
         <MenuSeparator />

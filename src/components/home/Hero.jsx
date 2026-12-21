@@ -9,15 +9,15 @@ export default function Hero() {
           A quiet corner for curious minds
         </h1>
         <p className="mx-auto mt-5 max-w-lg text-base text-text-muted sm:text-lg lg:mx-0">
-          Essays on history and literature, written with sources. Read, join the
+          Articles on history and literature, written with sources. Read, join the
           discussion, and tell us which topic to examine next.
         </p>
         <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start">
           <Link href="/posts" className="btn btn-primary">
-            Explore posts
+            Read articles
           </Link>
-          <Link href="/requests" className="btn btn-ghost">
-            Request a topic
+          <Link href="/profile/research/new" className="btn btn-ghost">
+            Write an article
           </Link>
         </div>
       </div>

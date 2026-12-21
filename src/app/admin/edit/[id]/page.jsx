@@ -45,7 +45,7 @@ function EditPost() {
     setSubmitting(true);
     try {
       const updated = await updatePost(params.id, data);
-      toast.success('Post updated.');
+      toast.success('Article updated.');
       router.push(updated.status === 'published' ? `/posts/${updated.slug}` : '/admin/posts');
       return true;
     } catch (err) {
@@ -58,10 +58,10 @@ function EditPost() {
 
   return (
     <Container className="max-w-3xl py-8 sm:py-10">
-      <h1 className="font-display text-3xl text-text">Edit post</h1>
+      <h1 className="font-display text-3xl text-text">Edit article</h1>
       <div className="mt-6">
         {error ? (
-          <p className="text-text-muted">This post could not be loaded.</p>
+          <p className="text-text-muted">This article could not be loaded.</p>
         ) : !post ? (
           <div className="space-y-4">
             <Skeleton className="h-12 w-full" />

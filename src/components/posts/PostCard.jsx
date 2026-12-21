@@ -1,9 +1,13 @@
 import Link from 'next/link';
 import Tilt from '@/components/3d/Tilt';
+import Avatar from '@/components/shared/Avatar';
+import EditorMark from '@/components/shared/EditorMark';
 import { cdnImage, cdnSrcSet } from '@/lib/images';
 import { formatDate, readingLabel, firstLetter } from '@/lib/format';
-import { IconSeal } from '@/components/shared/icons';
+import { EDITOR_LABEL } from '@/lib/site';
 
+// One quiet line under the title: who wrote it, when, and how long it takes.
+// Articles by the owner show the site mark and the word "Editor".
 export default function PostCard({
   post,
   featured = false,
@@ -12,10 +16,11 @@ export default function PostCard({
   hideAuthor = false,
 }) {
   const lang = post.language || 'bn';
+  const isReader = post.kind === 'research';
   const sizes = featured
     ? '(min-width: 1024px) 66vw, 100vw'
     : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw';
-  const meta = [formatDate(post.publishedAt, lang, 'short'), readingLabel(post.readingMinutes, lang)]
+  const when = [formatDate(post.publishedAt, lang, 'short'), readingLabel(post.readingMinutes, lang)]
     .filter(Boolean)
     .join(' · ');
 
@@ -55,13 +60,6 @@ export default function PostCard({
         </div>
 
         <div className="tilt-pop flex flex-col gap-2 px-1 pb-1">
-          {post.kind === 'research' && (
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-1 text-[0.7rem] font-medium text-accent">
-              <IconSeal size={14} />
-              Reader research
-            </span>
-          )}
-          {meta && <span className="text-xs text-text-muted">{meta}</span>}
           <h3
             className={`font-display text-text ${
               featured ? 'text-2xl sm:text-3xl' : 'text-xl'
@@ -76,11 +74,23 @@ export default function PostCard({
           >
             {post.excerpt}
           </p>
-          {post.kind === 'research' && post.authorName && !hideAuthor && (
-            <p lang="bn" className="text-xs text-text-muted">
-              by <span className="text-text">{post.authorName}</span>
-            </p>
-          )}
+
+          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-text-muted">
+            {!hideAuthor && (
+              <span className="inline-flex items-center gap-1.5 text-text">
+                {isReader ? (
+                  <Avatar name={post.authorName} size={20} />
+                ) : (
+                  <EditorMark size={20} />
+                )}
+                <span lang="bn" className="font-medium">
+                  {isReader ? post.authorName || 'Reader' : EDITOR_LABEL}
+                </span>
+              </span>
+            )}
+            {!hideAuthor && when && <span aria-hidden="true">&middot;</span>}
+            {when && <span>{when}</span>}
+          </div>
         </div>
       </Link>
     </Tilt>

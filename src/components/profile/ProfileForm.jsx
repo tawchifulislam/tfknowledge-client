@@ -175,7 +175,7 @@ export default function ProfileForm({ initial, defaults }) {
         {interestList.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-1.5">
             {interestList.slice(0, 8).map(tag => (
-              <span key={tag} className="rounded-full bg-accent-soft px-2.5 py-1 text-xs text-accent">
+              <span key={tag} className="rounded-full bg-surface-2 px-2.5 py-1 text-xs text-text-muted">
                 {tag}
               </span>
             ))}

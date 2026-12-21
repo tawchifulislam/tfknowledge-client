@@ -48,7 +48,7 @@ export const metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    'Essays on history and literature, written with sources. Read, discuss, and ask for the topics you want examined next.',
+    'Articles on history and literature, written with sources. Read, discuss, write your own, and ask for the topics you want examined next.',
   applicationName: SITE_NAME,
   icons: {
     icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],

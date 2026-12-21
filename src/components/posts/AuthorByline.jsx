@@ -1,16 +1,22 @@
 import Link from 'next/link';
 import Avatar from '@/components/shared/Avatar';
-import { cdnImage } from '@/lib/images';
-import { IconSeal } from '@/components/shared/icons';
+import EditorMark from '@/components/shared/EditorMark';
 import { BadgePills } from '@/components/profile/BadgeMedal';
+import { cdnImage } from '@/lib/images';
+import { EDITOR_LABEL } from '@/lib/site';
 
-// Shown on reader research: who wrote it, and a link to their page.
-export default function AuthorByline({ author }) {
-  if (!author?.fullName) return null;
+// Who wrote it, in one place. Reader articles link to the reader's page and
+// show their badges; the owner's articles show the site mark and "Editor".
+export default function AuthorByline({ author, editor = false, subline = '' }) {
+  if (!editor && !author?.fullName) return null;
 
-  const body = (
+  const identity = (
     <>
-      {author.photo ? (
+      {editor ? (
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-2">
+          <EditorMark size={28} />
+        </span>
+      ) : author.photo ? (
         <img
           src={cdnImage(author.photo, { w: 120 })}
           alt=""
@@ -22,11 +28,11 @@ export default function AuthorByline({ author }) {
       )}
       <span className="min-w-0">
         <span lang="bn" className="block truncate text-sm font-medium text-text">
-          {author.fullName}
+          {editor ? EDITOR_LABEL : author.fullName}
         </span>
-        {author.affiliation && (
+        {subline && (
           <span lang="bn" className="block truncate text-xs text-text-muted">
-            {author.affiliation}
+            {subline}
           </span>
         )}
       </span>
@@ -34,24 +40,15 @@ export default function AuthorByline({ author }) {
   );
 
   return (
-    <div className="mt-6 flex flex-wrap items-center gap-3">
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1.5 text-xs font-medium text-accent">
-        <IconSeal size={16} />
-        Reader research
-      </span>
-
-      {author.hasProfile ? (
-        <Link
-          href={`/readers/${author.id}`}
-          className="flex min-h-11 max-w-full items-center gap-3 rounded-full border border-border bg-surface py-1 pl-1 pr-4 transition-colors hover:bg-surface-2"
-        >
-          {body}
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      {!editor && author.hasProfile ? (
+        <Link href={`/readers/${author.id}`} className="flex min-w-0 max-w-full items-center gap-3">
+          {identity}
         </Link>
       ) : (
-        <div className="flex max-w-full items-center gap-3">{body}</div>
+        <div className="flex min-w-0 max-w-full items-center gap-3">{identity}</div>
       )}
-
-      <BadgePills badges={author.badges} size={22} />
+      {!editor && <BadgePills badges={author.badges} size={22} />}
     </div>
   );
 }
