@@ -51,7 +51,7 @@ export default function PostCard({
               className="absolute inset-0 h-full w-full object-cover"
             />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-accent/90 to-[#082e22]">
+            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#14604a] to-[#082e22]">
               <span className="font-display text-7xl text-[#bfeadb]">
                 {firstLetter(post.title)}
               </span>

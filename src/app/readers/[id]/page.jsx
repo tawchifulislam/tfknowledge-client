@@ -5,11 +5,7 @@ import { BadgePills } from '@/components/profile/BadgeMedal';
 import Avatar from '@/components/shared/Avatar';
 import { getReaderProfile } from '@/lib/api';
 import { cdnImage } from '@/lib/images';
-import {
-  IconAffiliation,
-  IconResearching,
-  IconCollection,
-} from '@/components/shared/icons';
+import { IconAffiliation, IconResearching } from '@/components/shared/icons';
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
@@ -92,25 +88,19 @@ export default async function ReaderPage({ params }) {
         )}
       </header>
 
-      <section className="mt-12">
-        <h2 className="mb-5 font-display text-2xl text-text">
-          Articles
-          <span className="ml-2 font-sans text-base text-text-muted">{articles.length}</span>
-        </h2>
-
-        {articles.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-border py-12 text-center">
-            <IconCollection size={44} className="mx-auto text-text-muted/60" />
-            <p className="mt-3 text-text-muted">No published research yet.</p>
-          </div>
-        ) : (
+      {articles.length > 0 && (
+        <section className="mt-12">
+          <h2 className="mb-5 font-display text-2xl text-text">
+            Articles
+            <span className="ml-2 font-sans text-base text-text-muted">{articles.length}</span>
+          </h2>
           <div className="grid gap-5 sm:grid-cols-2">
             {articles.map((post, index) => (
               <PostCard key={post.slug} post={post} index={index} hideAuthor />
             ))}
           </div>
-        )}
-      </section>
+        </section>
+      )}
     </Container>
   );
 }

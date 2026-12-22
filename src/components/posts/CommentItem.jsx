@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import {
   IconTrash,
   IconEdit,
@@ -54,15 +55,36 @@ function CommentBody({ comment, onReply, onDeleted, onEdited, replying, onToggle
     }
   };
 
+  // The server sends the commenter's profile name and photo when they have
+  // filled one in; new comments fall back to what was saved with the comment.
+  const who = comment.author;
+  const name = who?.name || comment.authorName || 'Unknown';
+  const photo = who ? who.photo : comment.authorImage;
+  const profileHref = `/readers/${who?.id || comment.authorId}`;
+
   return (
     <div className="flex gap-3">
-      <Avatar name={comment.authorName} image={comment.authorImage} />
+      {comment.isDeleted ? (
+        <Avatar name={name} image={photo} />
+      ) : (
+        <Link href={profileHref} aria-label={`${name}, view profile`} className="shrink-0 self-start">
+          <Avatar name={name} image={photo} />
+        </Link>
+      )}
 
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2">
-          <p className="truncate text-sm font-medium text-text">
-            {comment.authorName || 'Unknown'}
-          </p>
+          {comment.isDeleted ? (
+            <p lang="bn" className="truncate text-sm font-medium text-text">{name}</p>
+          ) : (
+            <Link
+              href={profileHref}
+              lang="bn"
+              className="truncate text-sm font-medium text-text hover:text-accent hover:underline"
+            >
+              {name}
+            </Link>
+          )}
           <span className="shrink-0 text-xs text-text-muted">
             {timeAgo(comment.createdAt)}
           </span>

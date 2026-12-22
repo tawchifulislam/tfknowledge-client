@@ -13,6 +13,7 @@ import PostEngagement from '@/components/posts/PostEngagement';
 import ReadingProgress from '@/components/posts/ReadingProgress';
 import ReaderControls from '@/components/posts/ReaderControls';
 import AuthorByline from '@/components/posts/AuthorByline';
+import AuthorCard from '@/components/posts/AuthorCard';
 import ResearchInfo from '@/components/posts/ResearchInfo';
 import ReadTracker from '@/components/posts/ReadTracker';
 import BackToTop from '@/components/posts/BackToTop';
@@ -152,7 +153,10 @@ export default async function SinglePostPage({ params }) {
         </article>
 
         {post.kind === 'research' && (
-          <ResearchInfo research={post.research} language={language} />
+          <>
+            <ResearchInfo research={post.research} language={language} />
+            <AuthorCard author={post.author} />
+          </>
         )}
 
         <PostEngagement postId={post._id} />
