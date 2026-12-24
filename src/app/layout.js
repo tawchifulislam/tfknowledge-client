@@ -67,6 +67,8 @@ export const metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
+  // never zoom out to fit stray overflow; pinch-zooming in stays possible
+  minimumScale: 1,
   viewportFit: 'cover',
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#eef2ee' },

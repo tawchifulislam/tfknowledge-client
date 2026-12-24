@@ -696,6 +696,9 @@
   .scene {
     position: relative;
     height: 21rem;
+    /* nothing inside may stick out sideways: a few pixels of overflow make
+       phone browsers zoom the whole page out, which moves the bottom bar */
+    overflow: hidden;
     perspective: 1200px;
     touch-action: pan-y;
     user-select: none;
@@ -756,7 +759,7 @@
   /* the soft light the manuscript sits in (stronger in dark mode) */
   .scene-glow {
     position: absolute;
-    inset: -10% -6%;
+    inset: -10% 0;
     background: radial-gradient(closest-side, var(--hero-glow), transparent 72%);
     pointer-events: none;
   }

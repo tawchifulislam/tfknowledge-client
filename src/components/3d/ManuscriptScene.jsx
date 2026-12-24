@@ -10,7 +10,7 @@ import { useEffect, useRef } from 'react';
 const leaves = [
   { word: 'সাহিত্য', angle: '-21deg', z: '0px', shade: 'back' },
   { word: 'ইতিহাস', angle: '0deg', z: '16px', shade: 'mid' },
-  { word: 'গবেষণা', angle: '21deg', z: '32px', shade: 'front' },
+  { word: 'জ্ঞান', angle: '21deg', z: '32px', shade: 'front' },
 ];
 
 export default function ManuscriptScene() {
