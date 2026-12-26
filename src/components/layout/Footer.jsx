@@ -37,9 +37,10 @@ const socialLinks = [
 
 const motto = 'মুক্তচিন্তায় জ্ঞানচর্চা, লিখুন নিজের নামে';
 const pages = [
-  { href: '/articles', label: 'Articles' },
-  { href: '/requests', label: 'Requests' },
-  { href: '/profile/research/new', label: 'Write' },
+  { href: '/about', label: 'About' },
+  { href: '/guidelines', label: 'Writing guidelines' },
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/terms', label: 'Terms' },
 ];
 
 export default function Footer() {
@@ -69,6 +70,13 @@ export default function Footer() {
             <p lang="bn" className="font-display text-lg text-text">
               {motto}
             </p>
+            <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm">
+              {pages.map(page => (
+                <Link key={page.href} href={page.href} className="py-1 text-text-muted">
+                  {page.label}
+                </Link>
+              ))}
+            </nav>
             <div className="flex gap-2">{social}</div>
             <p className="text-xs text-text-muted">&copy; {year} Thirsty for Knowledge</p>
           </div>
@@ -79,7 +87,7 @@ export default function Footer() {
         <Container className="py-10">
           <div className="flex flex-wrap items-center justify-between gap-6">
             <Logo />
-            <nav aria-label="Footer" className="flex gap-6 text-sm">
+            <nav aria-label="Footer" className="flex flex-wrap gap-6 text-sm">
               {pages.map(page => (
                 <Link key={page.href} href={page.href} className="text-text-muted hover:text-accent">
                   {page.label}
