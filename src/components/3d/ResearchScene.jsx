@@ -143,16 +143,16 @@ export default function ResearchScene() {
       ))}
 
       <g className="rs-stamp">
-        <rect x="220" y="406" width="166" height="30" rx="15" style={{ fill: 'var(--color-accent-soft)' }} />
-        <circle cx="236" cy="421" r="9" fill="#f42a41" />
-        <path d="M232 421l3 3l5-6" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <text x="315" y="426" textAnchor="middle" style={text('accent', 13)}>
-          পর্যালোচনায় উত্তীর্ণ
+        <rect x="272" y="406" width="114" height="30" rx="15" style={{ fill: 'var(--color-accent-soft)' }} />
+        <circle cx="289" cy="421" r="9" fill="#f42a41" />
+        <path d="M285 421l3 3l5-6" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="340" y="426" textAnchor="middle" style={text('accent', 13)}>
+          যাচাইকৃত
         </text>
       </g>
 
       <text x="240" y="473" textAnchor="middle" style={text('text', 19)}>
-        মুক্তচিন্তায় ইতিহাস, লিখুন নিজের নামে
+        মুক্তচিন্তায় জ্ঞানচর্চা, লিখুন নিজের নামে
       </text>
     </svg>
   );

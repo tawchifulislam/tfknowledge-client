@@ -8,8 +8,14 @@ export default function Hero() {
         <h1 className="font-display mx-auto max-w-xl text-[2.6rem] leading-[1.1] text-text sm:text-6xl lg:mx-0">
           A quiet corner for curious minds
         </h1>
-        <p className="mx-auto mt-5 max-w-lg text-base text-text-muted sm:text-lg lg:mx-0">
-          History research from Bangladesh, open to free thought. Write with your sources, publish under your own name, and join the discussion.
+        <p className="mx-auto mt-5 max-w-lg text-pretty text-base leading-relaxed text-text-muted sm:text-lg lg:mx-0">
+          <span className="block text-text">
+            A Bangladeshi platform for history, literature, and thoughtful discourse—open to free
+            thought.
+          </span>
+          <span className="mt-3 block">
+            Back your work with sources, publish under your own name, and join the conversation.
+          </span>
         </p>
         <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start">
           <Link href="/posts" className="btn btn-primary">
