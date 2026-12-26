@@ -39,7 +39,7 @@ export default async function PostsPage({ searchParams }) {
             {q && <> for &ldquo;{q}&rdquo;</>}
             {tag && <> in {tag}</>}
           </span>
-          <Link href="/posts" className="inline-flex min-h-9 items-center gap-1 rounded-full border border-border bg-surface px-3 text-text hover:bg-surface-2">
+          <Link href="/articles" className="inline-flex min-h-9 items-center gap-1 rounded-full border border-border bg-surface px-3 text-text hover:bg-surface-2">
             <IconClose size={12} />
             Clear
           </Link>

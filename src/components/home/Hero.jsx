@@ -14,7 +14,7 @@ export default function Hero() {
           conversation.
         </p>
         <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start">
-          <Link href="/posts" className="btn btn-primary">
+          <Link href="/articles" className="btn btn-primary">
             Read articles
           </Link>
           <Link href="/profile/research/new" className="btn btn-ghost">

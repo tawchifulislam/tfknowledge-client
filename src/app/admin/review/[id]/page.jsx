@@ -58,7 +58,7 @@ function ReviewDetail() {
     try {
       const post = await approveResearch(params.id);
       toast.success('Published under the author\u2019s name.');
-      router.push(`/posts/${post.slug}`);
+      router.push(`/articles/${post.slug}`);
     } catch (err) {
       toast.error(err.message || 'Could not publish.');
       setBusy(null);

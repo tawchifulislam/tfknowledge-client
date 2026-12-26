@@ -17,7 +17,7 @@ export default function WritePage() {
     try {
       const post = await createPost(data);
       toast.success(data.status === 'published' ? 'Article published.' : 'Draft saved.');
-      router.push(data.status === 'published' ? `/posts/${post.slug}` : '/admin/posts');
+      router.push(data.status === 'published' ? `/articles/${post.slug}` : '/admin/posts');
       return true;
     } catch (err) {
       toast.error(err.message);

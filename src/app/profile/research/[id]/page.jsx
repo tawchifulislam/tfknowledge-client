@@ -131,7 +131,7 @@ export default function ResearchDetailPage() {
                 This article is published under your name. To change it, ask the
                 editor, since published work is kept as it was reviewed.
               </p>
-              <Link href={`/posts/${post.slug}`} className="btn btn-primary mt-5">
+              <Link href={`/articles/${post.slug}`} className="btn btn-primary mt-5">
                 Read it on the site
               </Link>
             </div>

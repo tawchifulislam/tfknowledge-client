@@ -34,7 +34,7 @@ export default async function LatestPosts() {
       <div className="mb-6 flex items-end justify-between">
         <h2 className="font-display text-3xl text-text">Latest articles</h2>
         <Link
-          href="/posts"
+          href="/articles"
           className="flex min-h-11 items-center text-sm text-accent hover:underline"
         >
           View all

@@ -46,7 +46,7 @@ function EditPost() {
     try {
       const updated = await updatePost(params.id, data);
       toast.success('Article updated.');
-      router.push(updated.status === 'published' ? `/posts/${updated.slug}` : '/admin/posts');
+      router.push(updated.status === 'published' ? `/articles/${updated.slug}` : '/admin/posts');
       return true;
     } catch (err) {
       toast.error(err.message);

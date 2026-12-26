@@ -29,6 +29,13 @@ const nextConfig = {
       },
     ],
   },
+  // old article links (search results, shares, bookmarks) keep working
+  async redirects() {
+    return [
+      { source: '/posts', destination: '/articles', permanent: true },
+      { source: '/posts/:slug', destination: '/articles/:slug', permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

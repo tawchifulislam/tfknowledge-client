@@ -37,7 +37,7 @@ export default function PostsExplorer({
       if (activeTag) params.set('tag', activeTag);
       const text = params.toString();
       startTransition(() => {
-        router.replace(text ? `/posts?${text}` : '/posts', { scroll: false });
+        router.replace(text ? `/articles?${text}` : '/articles', { scroll: false });
       });
     }, 350);
     return () => clearTimeout(timer);
@@ -61,7 +61,7 @@ export default function PostsExplorer({
     if (tag) params.set('tag', tag);
     if (query.trim()) params.set('q', query.trim());
     const text = params.toString();
-    return text ? `/posts?${text}` : '/posts';
+    return text ? `/articles?${text}` : '/articles';
   };
 
   const hasMore = tags.length > VISIBLE_TAGS;

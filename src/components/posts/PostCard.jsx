@@ -30,7 +30,7 @@ export default function PostCard({
       className={featured ? 'lg:col-span-2 lg:row-span-2' : ''}
     >
       <Link
-        href={`/posts/${post.slug}`}
+        href={`/articles/${post.slug}`}
         lang={lang}
         className="depth-1 flex h-full flex-col gap-4 rounded-2xl border border-border bg-surface p-3 sm:p-4"
       >

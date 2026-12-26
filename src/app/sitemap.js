@@ -24,7 +24,7 @@ export default async function sitemap() {
   const posts = await loadAllPosts();
 
   const postUrls = posts.map(post => ({
-    url: `${SITE_URL}/posts/${post.slug}`,
+    url: `${SITE_URL}/articles/${post.slug}`,
     lastModified: post.publishedAt,
     changeFrequency: 'monthly',
     priority: 0.8,
@@ -32,7 +32,7 @@ export default async function sitemap() {
 
   return [
     { url: SITE_URL, changeFrequency: 'weekly', priority: 1 },
-    { url: `${SITE_URL}/posts`, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${SITE_URL}/articles`, changeFrequency: 'daily', priority: 0.9 },
     { url: `${SITE_URL}/requests`, changeFrequency: 'daily', priority: 0.6 },
     ...postUrls,
   ];

@@ -108,7 +108,7 @@ function ManagePosts() {
                   )}
                   {post.status === 'published' && (
                     <Link
-                      href={`/posts/${post.slug}`}
+                      href={`/articles/${post.slug}`}
                       aria-label="View article"
                       className="icon-btn"
                     >

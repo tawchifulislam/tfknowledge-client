@@ -36,7 +36,7 @@ export async function generateMetadata({ params }) {
   return {
     title: post.title,
     description: post.excerpt || '',
-    alternates: { canonical: `${SITE_URL}/posts/${slug}` },
+    alternates: { canonical: `${SITE_URL}/articles/${slug}` },
     openGraph: {
       title: post.title,
       description: post.excerpt || '',
@@ -142,7 +142,7 @@ export default async function SinglePostPage({ params }) {
               {tags.slice(0, 5).map(tag => (
                 <Link
                   key={tag}
-                  href={`/posts?tag=${encodeURIComponent(tag)}`}
+                  href={`/articles?tag=${encodeURIComponent(tag)}`}
                   className="chip-tag"
                 >
                   {tag}

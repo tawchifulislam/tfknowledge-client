@@ -11,7 +11,7 @@ export default function Pagination({ currentPage, totalPages, params = {} }) {
     });
     if (page > 1) search.set('page', String(page));
     const text = search.toString();
-    return text ? `/posts?${text}` : '/posts';
+    return text ? `/articles?${text}` : '/articles';
   };
 
   const disabledClass = 'pointer-events-none opacity-40';
