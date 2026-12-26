@@ -9,7 +9,7 @@ export default function Hero() {
           A quiet corner for curious minds
         </h1>
         <p className="mx-auto mt-5 max-w-lg text-base text-text-muted sm:text-lg lg:mx-0">
-          Research on history, written with its sources. Read, question the evidence,
+          History research from Bangladesh, written with its sources. Read, question the evidence,
           and tell us which topic to dig into next.
         </p>
         <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start">
