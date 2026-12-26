@@ -64,7 +64,7 @@ export default function ResearchScene() {
   return (
     <svg
       viewBox="0 0 480 480"
-      className="mx-auto h-auto w-full max-w-md lg:max-w-lg"
+      className="mx-auto h-auto w-full max-w-md lg:max-w-[25.5rem]"
       role="img"
       aria-label="প্রশ্ন, অনুসন্ধান আর বিশ্লেষণ থেকে আপনার নিজের নামে প্রকাশিত লেখা"
       lang="bn"
