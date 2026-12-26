@@ -1,3 +1,7 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Logo from './Logo';
 import Container from './Container';
 
@@ -31,41 +35,67 @@ const socialLinks = [
   },
 ];
 
+const motto = 'মুক্তচিন্তায় জ্ঞানচর্চা, লিখুন নিজের নামে';
+const pages = [
+  { href: '/articles', label: 'Articles' },
+  { href: '/requests', label: 'Requests' },
+  { href: '/profile/research/new', label: 'Write' },
+];
+
 export default function Footer() {
+  const isHome = usePathname() === '/';
   // links that are still "#" placeholders are not shown
   const links = socialLinks.filter(link => link.href && link.href !== '#');
+  const year = new Date().getFullYear();
+  const social = links.map(({ label, href, icon }) => (
+    <a
+      key={label}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-text-muted transition-colors hover:text-accent"
+    >
+      {icon}
+    </a>
+  ));
 
   return (
-    <footer className="cv-auto mt-20 border-t border-border">
-      <Container className="flex flex-col items-center gap-5 py-10 sm:flex-row sm:justify-between">
-        <div className="flex flex-col items-center gap-2 sm:items-start">
-          <Logo />
-          <p lang="bn" className="text-sm text-text-muted">
-            মুক্তচিন্তায় জ্ঞানচর্চা, লিখুন নিজের নামে
-          </p>
-        </div>
-
-        {links.length > 0 && (
-          <div className="flex items-center gap-1">
-            {links.map(({ label, href, icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="flex h-11 w-11 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-surface-2 hover:text-accent"
-              >
-                {icon}
-              </a>
-            ))}
+    <footer>
+      {/* phones: app-like, a short sign-off on the home screen only */}
+      <div className="px-4 pb-28 sm:hidden">
+        {isHome && (
+          <div className="flex flex-col items-center gap-3 pt-10 text-center">
+            <p lang="bn" className="font-display text-lg text-text">
+              {motto}
+            </p>
+            <div className="flex gap-2">{social}</div>
+            <p className="text-xs text-text-muted">&copy; {year} Thirsty for Knowledge</p>
           </div>
         )}
+      </div>
 
-        <p className="text-xs text-text-muted">
-          &copy; {new Date().getFullYear()} Thirsty for Knowledge
-        </p>
-      </Container>
+      <div className="mt-20 hidden border-t border-border bg-surface sm:block">
+        <Container className="py-10">
+          <div className="flex flex-wrap items-center justify-between gap-6">
+            <Logo />
+            <nav aria-label="Footer" className="flex gap-6 text-sm">
+              {pages.map(page => (
+                <Link key={page.href} href={page.href} className="text-text-muted hover:text-accent">
+                  {page.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="flex gap-2">{social}</div>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
+            <p lang="bn" className="font-display text-lg text-text">
+              {motto}
+            </p>
+            <p className="text-xs text-text-muted">&copy; {year} Thirsty for Knowledge</p>
+          </div>
+        </Container>
+      </div>
     </footer>
   );
 }

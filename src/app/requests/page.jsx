@@ -96,9 +96,9 @@ export default function RequestsPage() {
   };
 
   return (
-    <Container className="max-w-2xl py-8 sm:py-12">
+    <Container className="max-w-2xl py-6 sm:py-10">
       <div className="text-center">
-        <h1 className="font-display text-4xl text-text sm:text-5xl">
+        <h1 className="font-display text-3xl text-text sm:text-4xl">
           Request a topic
         </h1>
         <p className="mx-auto mt-3 max-w-md text-sm text-text-muted sm:text-base">

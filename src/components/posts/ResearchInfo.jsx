@@ -37,7 +37,7 @@ export default function ResearchInfo({ research, language }) {
 
       {sources.length > 0 && (
         <div className="mt-6">
-          <h3 className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-text-muted">
+          <h3 className="mb-3 text-sm font-medium text-text-muted">
             Sources ({sources.length})
           </h3>
           <ol className="space-y-2.5">

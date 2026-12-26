@@ -42,9 +42,9 @@ export default function MyResearchPage() {
   }
 
   return (
-    <Container className="max-w-2xl py-8 sm:py-12">
+    <Container className="max-w-2xl py-6 sm:py-10">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="font-display text-4xl text-text">Your articles</h1>
+        <h1 className="font-display text-3xl text-text sm:text-4xl">Your articles</h1>
         <Link href="/profile/research/new" className="btn btn-primary">
           <IconPlus size={16} />
           New article

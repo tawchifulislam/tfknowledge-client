@@ -3,7 +3,7 @@ import Skeleton from '@/components/shared/Skeleton';
 
 export default function PostLoading() {
   return (
-    <Container className="max-w-3xl py-8 sm:py-12">
+    <Container className="max-w-3xl py-6 sm:py-10">
       <Skeleton className="aspect-[16/9] w-full rounded-2xl" />
       <Skeleton className="mt-8 h-4 w-40" />
       <Skeleton className="mt-4 h-10 w-3/4" />

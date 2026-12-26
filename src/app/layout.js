@@ -106,7 +106,7 @@ export default function RootLayout({ children }) {
         <NavProgress />
         <WarmUp />
         <Navbar />
-        <main id="main" className="flex-1 pb-28 sm:pb-0">
+        <main id="main" className="flex-1">
           {children}
         </main>
         <Footer />

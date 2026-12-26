@@ -41,8 +41,8 @@ export default function EditProfilePage() {
   }
 
   return (
-    <Container className="max-w-xl py-8 sm:py-12">
-      <h1 className="font-display text-4xl text-text">Edit profile</h1>
+    <Container className="max-w-xl py-6 sm:py-10">
+      <h1 className="font-display text-3xl text-text sm:text-4xl">Edit profile</h1>
       <p className="mt-2 text-sm text-text-muted">
         This is shown on your public page and on every article you publish.
       </p>

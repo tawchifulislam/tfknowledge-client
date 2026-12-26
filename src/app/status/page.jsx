@@ -82,8 +82,8 @@ export default function StatusPage() {
   const firstBad = checks.find(c => c.state === 'bad');
 
   return (
-    <Container className="max-w-xl py-8 sm:py-12">
-      <h1 className="font-display text-4xl text-text">Sign-in check</h1>
+    <Container className="max-w-xl py-6 sm:py-10">
+      <h1 className="font-display text-3xl text-text sm:text-4xl">Sign-in check</h1>
       <p className="mt-2 text-sm text-text-muted">
         Sign-in keeps working with blocked third-party cookies when all four lines
         below are green. The server can take up to a minute to wake up.

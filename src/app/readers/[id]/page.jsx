@@ -30,7 +30,7 @@ export default async function ReaderPage({ params }) {
   const { profile, badges, articles } = data;
 
   return (
-    <Container className="max-w-4xl py-8 sm:py-12">
+    <Container className="max-w-4xl py-6 sm:py-10">
       <header className="rounded-3xl border border-border bg-surface p-6 sm:p-8">
         <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-start sm:text-left">
           {profile.photo ? (
@@ -79,7 +79,7 @@ export default async function ReaderPage({ params }) {
           <div className="mt-6 flex items-start gap-3 rounded-2xl bg-surface-2 p-4 text-left">
             <IconResearching size={24} className="mt-0.5 shrink-0 text-accent" />
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.14em] text-text-muted">
+              <p className="text-sm font-medium text-text-muted">
                 Currently researching
               </p>
               <p lang="bn" className="mt-1 text-text">{profile.currentlyResearching}</p>

@@ -3,7 +3,7 @@ import Skeleton from '@/components/shared/Skeleton';
 
 export default function PostsLoading() {
   return (
-    <Container className="py-8 sm:py-12">
+    <Container className="py-6 sm:py-10">
       <Skeleton className="h-12 w-40" />
       <Skeleton className="mt-6 h-12 w-full rounded-full" />
 

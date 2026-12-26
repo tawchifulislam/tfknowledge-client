@@ -41,7 +41,7 @@ export default function NewResearchPage() {
   }
 
   return (
-    <Container className="max-w-5xl py-8 sm:py-10">
+    <Container className="max-w-5xl py-6 sm:py-10">
       <h1 className="font-display text-3xl text-text sm:text-4xl">New article</h1>
       <div className="mt-6">
         {error ? (

@@ -27,8 +27,8 @@ export default async function PostsPage({ searchParams }) {
   const tags = tagsResult.status === 'fulfilled' ? tagsResult.value : [];
 
   return (
-    <Container className="py-8 sm:py-12">
-      <h1 className="font-display text-4xl text-text sm:text-5xl">Articles</h1>
+    <Container className="py-6 sm:py-10">
+      <h1 className="font-display text-3xl text-text sm:text-4xl">Articles</h1>
 
       <PostsExplorer initialQuery={q} activeTag={tag || null} tags={tags} />
 

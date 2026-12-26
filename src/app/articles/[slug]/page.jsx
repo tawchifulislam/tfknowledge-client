@@ -88,7 +88,7 @@ export default async function SinglePostPage({ params }) {
       <ReadTracker postId={post._id} targetId="article-body" />
       <BackToTop />
 
-      <Container className="max-w-3xl py-8 sm:py-12">
+      <Container className="max-w-3xl py-6 sm:py-10">
         <article lang={language}>
           <script
             type="application/ld+json"

@@ -29,8 +29,8 @@ export default function WritePage() {
 
   return (
     <AdminGate>
-      <Container className="max-w-3xl py-8 sm:py-10">
-        <h1 className="font-display text-3xl text-text">Write an article</h1>
+      <Container className="max-w-3xl py-6 sm:py-10">
+        <h1 className="font-display text-3xl text-text sm:text-4xl">Write an article</h1>
         <div className="mt-6">
           <PostForm
             onSubmit={handleSubmit}

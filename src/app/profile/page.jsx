@@ -78,7 +78,7 @@ export default function ProfilePage() {
   const complete = data && data.completion.percent === 100;
 
   return (
-    <Container className="max-w-2xl py-8 sm:py-12">
+    <Container className="max-w-2xl py-6 sm:py-10">
       <div className="flex items-start gap-4">
         {photo ? (
           <img

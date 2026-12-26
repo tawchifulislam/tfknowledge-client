@@ -14,7 +14,7 @@ export default function AuthorCard({ author }) {
       aria-label="About the author"
       className="mt-12 rounded-3xl border border-border bg-surface p-5 sm:p-6"
     >
-      <p className="mb-4 text-xs font-medium uppercase tracking-[0.14em] text-text-muted">
+      <p className="mb-4 text-sm font-medium text-text-muted">
         About the author
       </p>
 

@@ -54,9 +54,9 @@ function ManagePosts() {
   };
 
   return (
-    <Container className="max-w-3xl py-8 sm:py-12">
+    <Container className="max-w-3xl py-6 sm:py-10">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="font-display text-3xl text-text">Manage articles</h1>
+        <h1 className="font-display text-3xl text-text sm:text-4xl">Manage articles</h1>
         <Link href="/admin/write" className="btn btn-primary">
           New article
         </Link>
