@@ -20,7 +20,7 @@ const steps = [
   ['l1', 46, 53, ...draw],
   ['l2', 53, 60, ...draw],
   ['l3', 60, 67, ...draw],
-  ['stamp', 70, 75, 'opacity:0;scale:1.8', 'opacity:1;scale:1'],
+  ['stamp', 70, 76, 'opacity:0;translate:0 8px', 'opacity:1;translate:0 0'],
 ];
 const css =
   steps
@@ -35,20 +35,16 @@ const css =
   '.rs-logo-dark{display:none}[data-theme=dark] .rs-logo-dark{display:inline}[data-theme=dark] .rs-logo-light{display:none}';
 
 const sources = [
-  { x: 8, num: '১', name: 'প্রত্নলিপি', kind: 'মহাস্থানগড়' },
-  { x: 170, num: '২', name: 'আর্কাইভ নথি', kind: 'জাতীয় আর্কাইভস' },
-  { x: 332, num: '৩', name: 'মৌখিক ইতিহাস', kind: '’৭১-এর সাক্ষ্য' },
+  { x: 8, num: '১', name: 'কৌতূহল', kind: 'আপনার প্রশ্ন' },
+  { x: 170, num: '২', name: 'অনুসন্ধান', kind: 'তথ্য ও সূত্র' },
+  { x: 332, num: '৩', name: 'বিশ্লেষণ', kind: 'আপনার ভাবনা' },
 ];
 const threads = [
   'M78 82C78 128 165 100 222 135',
   'M240 82V122',
   'M402 82C402 128 320 100 266 135',
 ];
-const lines = [
-  { d: 'M112 346H336', x: 344, y: 347, num: '১' },
-  { d: 'M112 368H312', x: 320, y: 369, num: '২' },
-  { d: 'M112 390H268', x: 276, y: 391, num: '৩' },
-];
+const lines = ['M100 358H380', 'M100 376H352', 'M100 394H296'];
 
 const text = (color, size) => ({
   fill: `var(--color-${color})`,
@@ -70,7 +66,7 @@ export default function ResearchScene() {
       viewBox="0 0 480 480"
       className="mx-auto h-auto w-full max-w-md lg:max-w-lg"
       role="img"
-      aria-label="বাংলাদেশের ঐতিহাসিক উৎস থেকে সূত্রসহ পর্যালোচিত গবেষণা"
+      aria-label="প্রশ্ন, অনুসন্ধান আর বিশ্লেষণ থেকে আপনার নিজের নামে প্রকাশিত লেখা"
       lang="bn"
     >
       <style>{css}</style>
@@ -120,31 +116,43 @@ export default function ResearchScene() {
       <path d="M240 254V284" pathLength="1" className="rs-t4" style={thread} />
 
       <g className="rs-page">
-        <rect x="88" y="288" width="304" height="140" rx="12" style={card} />
-        <text x="112" y="322" style={text('text', 19)}>
-          গবেষণা নিবন্ধ
+        <rect x="80" y="288" width="320" height="158" rx="14" style={card} />
+        <circle cx="114" cy="320" r="15" style={{ fill: 'var(--color-accent-soft)' }} />
+        <path
+          d="M114 313a5 5 0 1 0 .1 0M105 329q9-12 18 0"
+          fill="none"
+          strokeWidth="2"
+          strokeLinecap="round"
+          style={{ stroke: 'var(--color-accent)' }}
+        />
+        <text x="138" y="318" style={text('text', 17)}>
+          আপনার লেখা
+        </text>
+        <text x="138" y="338" style={text('text-muted', 12)}>
+          লেখক: আপনার নাম
         </text>
       </g>
-      {lines.map((row, i) => (
-        <g key={row.num}>
-          <path d={row.d} pathLength="1" className={`rs-l${i + 1}`} style={{ ...thread, stroke: 'var(--color-text-muted)', strokeWidth: 5 }} />
-          <text x={row.x} y={row.y} className={`rs-l${i + 1}`} style={text('accent', 14)}>
-            [{row.num}]
-          </text>
-        </g>
+      {lines.map((d, i) => (
+        <path
+          key={d}
+          d={d}
+          pathLength="1"
+          className={`rs-l${i + 1}`}
+          style={{ ...thread, stroke: 'var(--color-border)', strokeWidth: 6 }}
+        />
       ))}
 
       <g className="rs-stamp">
-        <rect x="214" y="400" width="190" height="40" rx="20" style={{ fill: 'var(--color-accent)' }} />
-        <circle cx="236" cy="420" r="13" fill="#f42a41" />
-        <path d="M230 420l4 4l8-9" fill="none" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-        <text x="320" y="426" textAnchor="middle" style={text('accent-ink', 15)}>
+        <rect x="220" y="406" width="166" height="30" rx="15" style={{ fill: 'var(--color-accent-soft)' }} />
+        <circle cx="236" cy="421" r="9" fill="#f42a41" />
+        <path d="M232 421l3 3l5-6" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="315" y="426" textAnchor="middle" style={text('accent', 13)}>
           পর্যালোচনায় উত্তীর্ণ
         </text>
       </g>
 
-      <text x="240" y="470" textAnchor="middle" style={text('text', 19)}>
-        বাংলাদেশের ইতিহাস, প্রমাণের আলোয়
+      <text x="240" y="473" textAnchor="middle" style={text('text', 19)}>
+        মুক্তচিন্তায় ইতিহাস, লিখুন নিজের নামে
       </text>
     </svg>
   );
