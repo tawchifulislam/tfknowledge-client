@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import AddaScene from '@/components/3d/AddaScene';
+import StrataScene from '@/components/3d/StrataScene';
 
 export default function Hero() {
   return (
@@ -9,8 +9,8 @@ export default function Hero() {
           A quiet corner for curious minds
         </h1>
         <p className="mx-auto mt-5 max-w-lg text-base text-text-muted sm:text-lg lg:mx-0">
-          Articles on history and literature, written with sources. Read, join the
-          discussion, and tell us which topic to examine next.
+          Research on history, written with its sources. Read, question the evidence,
+          and tell us which topic to dig into next.
         </p>
         <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start">
           <Link href="/posts" className="btn btn-primary">
@@ -22,7 +22,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <AddaScene />
+      <StrataScene />
     </section>
   );
 }
