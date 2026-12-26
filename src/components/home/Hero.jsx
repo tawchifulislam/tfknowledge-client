@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import StrataScene from '@/components/3d/StrataScene';
+import ResearchScene from '@/components/3d/ResearchScene';
 
 export default function Hero() {
   return (
@@ -22,7 +22,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <StrataScene />
+      <ResearchScene />
     </section>
   );
 }
