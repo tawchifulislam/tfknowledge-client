@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import ManuscriptScene from '@/components/3d/ManuscriptScene';
+import AddaScene from '@/components/3d/AddaScene';
 
 export default function Hero() {
   return (
@@ -22,7 +22,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <ManuscriptScene />
+      <AddaScene />
     </section>
   );
 }
