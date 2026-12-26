@@ -2,7 +2,7 @@ export default function manifest() {
   return {
     name: 'Thirsty for Knowledge',
     short_name: 'Thirsty',
-    description: 'Articles on history and literature.',
+    description: 'A Bangladeshi platform for history, literature, and thoughtful discourse. Publish under your own name, with sources.',
     start_url: '/',
     display: 'standalone',
     background_color: '#eef2ee',

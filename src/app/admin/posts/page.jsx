@@ -58,7 +58,7 @@ function ManagePosts() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="font-display text-3xl text-text">Manage articles</h1>
         <Link href="/admin/write" className="btn btn-primary">
-          New post
+          New article
         </Link>
       </div>
 

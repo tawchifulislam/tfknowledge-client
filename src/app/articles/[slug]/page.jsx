@@ -24,11 +24,11 @@ export async function generateMetadata({ params }) {
   try {
     post = await getPostBySlug(slug);
   } catch {
-    return { title: 'Post' };
+    return { title: 'Article' };
   }
 
   if (!post) {
-    return { title: 'Post not found' };
+    return { title: 'Article not found' };
   }
 
   const image = post.coverImage ? cdnImage(post.coverImage, { w: 1200 }) : null;

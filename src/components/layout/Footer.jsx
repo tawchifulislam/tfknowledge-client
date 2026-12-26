@@ -38,7 +38,12 @@ export default function Footer() {
   return (
     <footer className="cv-auto mt-20 border-t border-border">
       <Container className="flex flex-col items-center gap-5 py-10 sm:flex-row sm:justify-between">
-        <Logo />
+        <div className="flex flex-col items-center gap-2 sm:items-start">
+          <Logo />
+          <p lang="bn" className="text-sm text-text-muted">
+            মুক্তচিন্তায় জ্ঞানচর্চা, লিখুন নিজের নামে
+          </p>
+        </div>
 
         {links.length > 0 && (
           <div className="flex items-center gap-1">

@@ -8,7 +8,7 @@ import { getAllPosts, getTags } from '@/lib/api';
 
 export const metadata = {
   title: 'Articles',
-  description: 'Articles on history and literature, written with sources.',
+  description: 'Sourced articles on history and literature from a Bangladeshi platform.',
 };
 
 export default async function PostsPage({ searchParams }) {

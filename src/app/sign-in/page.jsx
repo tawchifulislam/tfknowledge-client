@@ -10,7 +10,7 @@ export default function SignInPage() {
       <div className="depth-2 w-full max-w-sm rounded-3xl border border-border bg-surface p-8 text-center">
         <h1 className="font-display text-3xl text-text">Welcome back</h1>
         <p className="mt-3 text-sm text-text-muted">
-          Sign in to like posts, join the discussion, and request topics.
+          Sign in to like articles, join the discussion, and request topics.
         </p>
 
         <div className="mt-8">

@@ -6,6 +6,7 @@ import {
   IconHome,
   IconPosts,
   IconIdea,
+  IconWrite,
   IconUser,
   IconSignIn,
 } from '@/components/shared/icons';
@@ -29,6 +30,7 @@ export default function BottomNav() {
   const items = [
     { href: '/', label: 'Home', icon: IconHome },
     { href: '/articles', label: 'Articles', icon: IconPosts },
+    { href: '/profile/research/new', label: 'Write', icon: IconWrite },
     { href: '/requests', label: 'Requests', icon: IconIdea },
     session || isPending
       ? { href: '/profile', label: 'Profile', icon: IconUser }
@@ -49,7 +51,7 @@ export default function BottomNav() {
           aria-hidden="true"
           className="btn-primary pointer-events-none absolute inset-y-1.5 left-1.5 rounded-full transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{
-            width: 'calc((100% - 0.75rem) / 4)',
+            width: 'calc((100% - 0.75rem) / 5)',
             transform: `translateX(${Math.max(activeIndex, 0) * 100}%)`,
             opacity: activeIndex < 0 ? 0 : 1,
           }}

@@ -87,7 +87,7 @@ export default function ResearchScene() {
           <text x={source.x + 44} y="44" style={text('text', 15)}>
             {source.name}
           </text>
-          <text x={source.x + 70} y="69" textAnchor="middle" style={text('text-muted', 12)}>
+          <text x={source.x + 70} y="69" textAnchor="middle" style={text('text-muted', 14)}>
             {source.kind}
           </text>
         </g>
@@ -128,7 +128,7 @@ export default function ResearchScene() {
         <text x="138" y="318" style={text('text', 17)}>
           আপনার লেখা
         </text>
-        <text x="138" y="338" style={text('text-muted', 12)}>
+        <text x="138" y="338" style={text('text-muted', 14)}>
           লেখক: আপনার নাম
         </text>
       </g>

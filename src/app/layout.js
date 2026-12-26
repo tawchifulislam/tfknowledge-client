@@ -48,7 +48,7 @@ export const metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    'Articles on history and literature, written with sources. Read, discuss, write your own, and ask for the topics you want examined next.',
+    'A Bangladeshi platform for history, literature, and thoughtful discourse. Publish under your own name, with sources.',
   applicationName: SITE_NAME,
   icons: {
     icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
