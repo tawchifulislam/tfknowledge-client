@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import Readiness, { firstLines } from '@/components/shared/Readiness';
+import { firstLines } from '@/components/shared/Readiness';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
@@ -119,6 +119,8 @@ export default function ResearchForm({ post, criteria, profileReady }) {
   // What blocks sending. Only three things can, and the message says which.
   const blocker = !profileReady
     ? 'profile'
+    : !values.coverImage
+      ? 'Add a cover image to send it.'
     : values.title.trim().length < 5
       ? 'Add a title to send it.'
       : tooManyTags
@@ -298,6 +300,30 @@ export default function ResearchForm({ post, criteria, profileReady }) {
           </span>
           </div>
 
+            {values.coverImage ? (
+              <div className="relative overflow-hidden rounded-2xl">
+                <img
+                  src={cdnImage(values.coverImage, { w: 900 })}
+                  alt="Cover preview"
+                  className="aspect-[16/9] w-full object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() => set('coverImage', null)}
+                  aria-label="Remove cover image"
+                  className="icon-btn absolute right-3 top-3 bg-black/55 text-white hover:bg-black/75 hover:text-white"
+                >
+                  <IconClose size={18} />
+                </button>
+              </div>
+            ) : (
+              <label className="flex h-28 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-border text-text-muted transition-colors hover:border-accent hover:bg-surface-2 hover:text-text">
+                {uploading ? <IconSpinner size={24} className="animate-spin" /> : <IconImage size={28} />}
+                <span className="text-sm">{uploading ? 'Uploading...' : 'Add a cover image *'}</span>
+                <input type="file" accept="image/*" onChange={handleCover} disabled={uploading} className="hidden" />
+              </label>
+            )}
+
           <input
             type="text"
             lang={values.language}
@@ -322,18 +348,14 @@ export default function ResearchForm({ post, criteria, profileReady }) {
           />
         </div>
 
-        <Readiness
-          title="Strengthen your research"
-          items={[
-            ['Sources', namedSources.length > 0, '#sources'],
-            ['Summary', values.excerpt.trim(), '[aria-label="Summary"]'],
-            ['Cover image', values.coverImage, '#extras input[type=file]'],
-            ['Tags', tagList.length > 0, '[aria-label="Tags"]'],
-            ['Time period', values.timeframe.trim(), '[aria-label="Time period"]'],
-            ['Method', values.methodology.trim(), '[aria-label="How you researched this"]'],
-          ]}
-        />
-
+        <details className="rounded-3xl border border-border bg-surface">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5">
+            <span className="font-medium text-text">Sources and details</span>
+            <span className="text-sm text-text-muted">
+              {[namedSources.length, values.excerpt.trim(), tagList.length, values.timeframe.trim(), values.methodology.trim()].filter(Boolean).length} of 5 added
+            </span>
+          </summary>
+          <div className="space-y-6 px-4 pb-4">
         <section id="sources" className="space-y-3">
           <div>
             <h2 className="font-display text-2xl text-text">Sources</h2>
@@ -348,16 +370,12 @@ export default function ResearchForm({ post, criteria, profileReady }) {
           />
         </section>
 
-        <div id="extras" className="rounded-3xl border border-border bg-surface">
-          <div className="px-5 pt-5">
-            <h2 className="font-display text-2xl text-text">Help readers find and trust it</h2>
-            <p className="text-sm text-text-muted">Optional. Each takes less than a minute.</p>
-          </div>
+        <div id="extras">
           <div className="space-y-4 px-5 pb-5">
             <div>
               <textarea
                 lang={values.language}
-                placeholder="Short summary shown in previews (we use the first lines if you skip this)"
+                placeholder="Short summary"
                 aria-label="Summary"
                 value={values.excerpt}
                 maxLength={200}
@@ -375,18 +393,9 @@ export default function ResearchForm({ post, criteria, profileReady }) {
                 Use my first lines as the summary
               </button>
             )}
-            <div className="flex flex-wrap gap-2">
-              {['ইতিহাস', 'মুক্তিযুদ্ধ', 'সাহিত্য', 'ব্যক্তিত্ব', 'ঐতিহ্য']
-                .filter(tag => !tagList.includes(tag))
-                .map(tag => (
-                  <button key={tag} type="button" lang="bn" disabled={tagList.length >= 3} onClick={() => set('tags', [...tagList, tag].join(', '))} className="cursor-pointer rounded-full border border-border px-3 py-1 text-sm text-text-muted hover:text-accent disabled:opacity-40">
-                    + {tag}
-                  </button>
-                ))}
-            </div>
             <input
               type="text"
-              placeholder="Up to 3 tags, separated by commas"
+              placeholder="Tags (up to 3, comma separated)"
               aria-label="Tags"
               value={values.tags}
               onChange={e => set('tags', e.target.value)}
@@ -399,7 +408,7 @@ export default function ResearchForm({ post, criteria, profileReady }) {
             <input
               type="text"
               lang="bn"
-              placeholder="Time period or context, for example 1947 to 1971"
+              placeholder="Time period, e.g. 1947 to 1971"
               aria-label="Time period"
               value={values.timeframe}
               maxLength={80}
@@ -418,33 +427,13 @@ export default function ResearchForm({ post, criteria, profileReady }) {
               className="field resize-none"
             />
 
-            {values.coverImage ? (
-              <div className="relative overflow-hidden rounded-2xl">
-                <img
-                  src={cdnImage(values.coverImage, { w: 900 })}
-                  alt="Cover preview"
-                  className="aspect-[16/9] w-full object-cover"
-                />
-                <button
-                  type="button"
-                  onClick={() => set('coverImage', null)}
-                  aria-label="Remove cover image"
-                  className="icon-btn absolute right-3 top-3 bg-black/55 text-white hover:bg-black/75 hover:text-white"
-                >
-                  <IconClose size={18} />
-                </button>
-              </div>
-            ) : (
-              <label className="flex h-28 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-border text-text-muted transition-colors hover:border-accent hover:bg-surface-2 hover:text-text">
-                {uploading ? <IconSpinner size={24} className="animate-spin" /> : <IconImage size={28} />}
-                <span className="text-sm">{uploading ? 'Uploading...' : 'Add a cover image'}</span>
-                <input type="file" accept="image/*" onChange={handleCover} disabled={uploading} className="hidden" />
-              </label>
-            )}
           </div>
         </div>
 
-        <div className="rounded-3xl bg-surface-2/70 p-4">
+          </div>
+        </details>
+
+        <div className="rounded-3xl bg-surface-2/70 p-4 max-lg:hidden">
           {shownIdeas.length > 0 ? (
             <>
               <p className="flex items-center gap-2 text-sm font-medium text-text">

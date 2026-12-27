@@ -67,7 +67,7 @@ export default function Editor({ content, onChange, language = 'bn' }) {
 
   return (
     <div className="rounded-2xl border border-border bg-surface">
-      <div className="sticky top-14 z-10 flex flex-wrap gap-1 rounded-t-2xl border-b border-border bg-surface/95 p-2 backdrop-blur sm:top-16">
+      <div className="sticky top-14 z-10 flex gap-1 overflow-x-auto sm:flex-wrap [&>*]:shrink-0 rounded-t-2xl border-b border-border bg-surface/95 p-2 backdrop-blur sm:top-16">
         <Tool label="Bold" active={editor.isActive('bold')} onClick={() => editor.chain().focus().toggleBold().run()}>
           <IconBold size={20} />
         </Tool>
