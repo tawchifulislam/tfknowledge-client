@@ -91,8 +91,10 @@ export default function ProfilePage() {
           <Avatar name={name} size={80} />
         )}
         <div className="min-w-0 flex-1">
-          <h1 lang="bn" className="font-display text-3xl leading-tight text-text">{name}</h1>
-          {data && <BadgePills badges={data.badges.earned} className="mt-2" />}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h1 lang="bn" className="font-display text-3xl leading-tight text-text">{name}</h1>
+            {data && <BadgePills badges={data.badges.earned} />}
+          </div>
           <p className="mt-1 truncate text-sm text-text-muted">{session.user.email}</p>
         </div>
       </div>

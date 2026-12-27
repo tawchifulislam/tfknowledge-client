@@ -268,7 +268,7 @@ export default function ResearchForm({ post, criteria, profileReady }) {
 
         {!profileReady && (
           <p className="rounded-2xl bg-surface-2 p-4 text-sm text-text-muted">
-            Save your profile with your full name so readers know who wrote this. You can
+            Save your profile with your full name and affiliation so readers know who wrote this. You can
             keep writing meanwhile.{' '}
             <Link href="/profile/edit" className="font-medium text-accent underline underline-offset-4">
               Edit profile

@@ -57,6 +57,10 @@ export default function ProfileForm({ initial, defaults }) {
       toast.error('Please add your full name.');
       return;
     }
+    if (!values.affiliation.trim()) {
+      toast.error('Please add your affiliation or institution.');
+      return;
+    }
     setSaving(true);
     try {
       await saveMyProfile({
@@ -151,7 +155,7 @@ export default function ProfileForm({ initial, defaults }) {
         />
       </Field>
 
-      <Field label="Current affiliation or institution" optional icon={IconAffiliation}>
+      <Field label="Current affiliation or institution" icon={IconAffiliation}>
         <input
           type="text"
           lang="bn"

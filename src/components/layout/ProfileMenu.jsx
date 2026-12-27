@@ -1,6 +1,8 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { getMyProfile } from '@/lib/api';
 import { useSession, signOut } from '@/lib/auth-client';
 import {
   IconUser,
@@ -23,6 +25,13 @@ export default function ProfileMenu() {
   const router = useRouter();
   const { data: session } = useSession();
   const isAdmin = session?.user?.role === 'admin';
+  const pathname = usePathname();
+  const [photo, setPhoto] = useState(null);
+  useEffect(() => {
+    getMyProfile()
+      .then(data => setPhoto(data?.profile?.photo || null))
+      .catch(() => {});
+  }, [pathname]);
 
   return (
     <Menu>
@@ -30,7 +39,7 @@ export default function ProfileMenu() {
         aria-label="Account menu"
         className="rounded-full transition-transform duration-200 active:scale-90"
       >
-        <Avatar name={session?.user?.name} image={session?.user?.image} size={40} />
+        <Avatar name={session?.user?.name} image={photo || session?.user?.image} size={40} />
       </MenuTrigger>
       <MenuContent align="end" className="w-52">
         <MenuItem onClick={() => router.push('/profile')}>

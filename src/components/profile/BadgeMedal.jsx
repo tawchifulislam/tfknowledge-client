@@ -56,7 +56,7 @@ export function BadgePills({ badges, size = 24, className = '' }) {
         <span
           key={badge.id}
           title={badge.gloss}
-          className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft py-0.5 pl-0.5 pr-2.5 text-xs font-medium text-accent"
+          className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-surface py-1 pl-1 pr-3 font-display text-sm text-accent shadow-sm"
         >
           <BadgeMedal badge={badge} size={size} />
           <span lang="bn">{badge.name}</span>
