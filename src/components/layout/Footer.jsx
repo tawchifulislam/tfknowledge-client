@@ -43,6 +43,11 @@ const pages = [
   { href: '/terms', label: 'Terms' },
 ];
 
+const groups = [
+  ['Platform', pages.slice(0, 2)],
+  ['Policies', pages.slice(2)],
+];
+
 export default function Footer() {
   const isHome = usePathname() === '/';
   // links that are still "#" placeholders are not shown
@@ -85,16 +90,28 @@ export default function Footer() {
 
       <div className="mt-20 hidden border-t border-border bg-surface sm:block">
         <Container className="py-10">
-          <div className="flex flex-wrap items-center justify-between gap-6">
-            <Logo />
-            <nav aria-label="Footer" className="flex flex-wrap gap-6 text-sm">
-              {pages.map(page => (
-                <Link key={page.href} href={page.href} className="text-text-muted hover:text-accent">
-                  {page.label}
-                </Link>
-              ))}
-            </nav>
-            <div className="flex gap-2">{social}</div>
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-[2fr_1fr_1fr_auto]">
+            <div className="space-y-3">
+              <Logo />
+              <p className="max-w-xs text-sm text-text-muted">
+                History, literature and thoughtful discourse from Bangladesh.
+              </p>
+            </div>
+            {groups.map(([title, list]) => (
+              <nav key={title} aria-label={title} className="text-sm">
+                <p className="font-medium text-text">{title}</p>
+                <ul className="mt-3 space-y-2">
+                  {list.map(page => (
+                    <li key={page.href}>
+                      <Link href={page.href} className="text-text-muted hover:text-accent">
+                        {page.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+            <div className="flex items-start gap-2">{social}</div>
           </div>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
             <p lang="bn" className="font-display text-lg text-text">

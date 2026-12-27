@@ -20,6 +20,7 @@ const navLinks = [
 export default function Navbar() {
   const { data: session, isPending } = useSession();
   const pathname = usePathname();
+  const links = session ? navLinks : navLinks.filter(link => link.href !== '/profile/research/new');
   const listRef = useRef(null);
   const [pill, setPill] = useState(null);
   const [hidden, setHidden] = useState(false);
@@ -34,7 +35,7 @@ export default function Navbar() {
     document.fonts?.ready.then(movePill);
     window.addEventListener('resize', movePill);
     return () => window.removeEventListener('resize', movePill);
-  }, [pathname]);
+  }, [pathname, session]);
 
   // hide while reading down, return on the way up
   useEffect(() => {
@@ -65,7 +66,7 @@ export default function Navbar() {
                 style={pill}
               />
             )}
-            {navLinks.map(link => {
+            {links.map(link => {
               const isActive =
                 link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
               return (

@@ -2,47 +2,28 @@ import InfoPage from '@/components/layout/InfoPage';
 
 const content = {
   "slug": "terms",
-  "title": "Terms of use",
-  "intro": "The basic rules for reading, writing and taking part on Thirsty for Knowledge.",
-  "updated": "December 2026",
-  "highlights": [
-    [
-      "write",
-      "Your writing stays yours"
-    ],
-    [
-      "scroll",
-      "Sources are your duty"
-    ],
-    [
-      "seal",
-      "Content is moderated"
-    ]
-  ],
+  "title": "ব্যবহারের শর্তাবলি",
+  "intro": "সাইটটি ব্যবহার করলে আপনি নিচের শর্তগুলো মেনে নিচ্ছেন।",
   "sections": [
     [
-      "Using the site",
-      "By using this site you agree to these terms and to our writing guidelines."
+      "লেখার স্বত্ব",
+      "আপনার লেখার স্বত্ব আপনারই থাকে। আপনি আমাদের তা এই সাইটে প্রকাশ ও প্রদর্শনের অনুমতি দেন।"
     ],
     [
-      "Your content",
-      "You keep the rights to what you write and allow us to publish and display it on this site."
+      "লেখকের দায়",
+      "লেখার সঠিকতা ও মৌলিকতার দায় লেখকের।"
     ],
     [
-      "Your responsibility",
-      "You are responsible for the accuracy and originality of what you submit."
+      "মতামত",
+      "প্রকাশিত মতামত লেখকের নিজের, তা প্ল্যাটফর্মের মত নাও হতে পারে।"
     ],
     [
-      "Views of authors",
-      "Articles express the views of their authors and are not necessarily the views of the platform."
+      "সম্পাদনা ও অপসারণ",
+      "শর্ত বা নীতিমালা ভাঙে এমন লেখা আমরা সম্পাদনা, বাতিল বা সরিয়ে দিতে পারি।"
     ],
     [
-      "Moderation",
-      "We may edit, decline or remove content that breaks these terms or the writing guidelines."
-    ],
-    [
-      "Changes",
-      "These terms may be updated. Continued use means you accept the current version."
+      "পরিবর্তন",
+      "শর্তাবলি হালনাগাদ হতে পারে।"
     ]
   ]
 };

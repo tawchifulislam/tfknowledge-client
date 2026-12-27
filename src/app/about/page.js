@@ -2,29 +2,20 @@ import InfoPage from '@/components/layout/InfoPage';
 
 const content = {
   "slug": "about",
-  "title": "About us",
-  "intro": "A Bangladeshi platform for history, literature, and thoughtful discourse, open to free thought.",
-  "grid": true,
+  "title": "আমাদের পরিচিতি",
+  "intro": "ইতিহাস, সাহিত্য ও মুক্তচিন্তার আলোচনার জন্য একটি বাংলাদেশি প্ল্যাটফর্ম।",
   "sections": [
     [
-      "Our purpose",
-      "To give careful writing about history and literature a calm home, where ideas are discussed openly and claims can be checked.",
-      "idea"
+      "উদ্দেশ্য",
+      "যত্ন করে লেখা ইতিহাস ও সাহিত্যের জন্য একটি শান্ত জায়গা, যেখানে খোলামনে আলোচনা হয় এবং দাবি যাচাই করা যায়।"
     ],
     [
-      "What we publish",
-      "Articles and research written with their sources, so every reader can follow the evidence and judge the work.",
-      "posts"
+      "কী প্রকাশ হয়",
+      "তথ্যসূত্রসহ প্রবন্ধ ও গবেষণা, যাতে পাঠক নিজেই প্রমাণ দেখে বিচার করতে পারেন।"
     ],
     [
-      "Who writes",
-      "Our editors and our readers. Sign in, submit your research, and publish it under your own name.",
-      "write"
-    ],
-    [
-      "How we review",
-      "Editors read each reader submission before it appears, and may return it with a note on what to improve.",
-      "seal"
+      "কারা লেখেন",
+      "আমাদের সম্পাদক ও পাঠক। সাইন ইন করে আপনিও নিজের নামে লেখা জমা দিতে পারেন।"
     ]
   ]
 };

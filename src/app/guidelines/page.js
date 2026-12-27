@@ -2,43 +2,28 @@ import InfoPage from '@/components/layout/InfoPage';
 
 const content = {
   "slug": "guidelines",
-  "title": "Writing guidelines",
-  "intro": "Good writing here is honest, sourced, and respectful. This is what we look for.",
-  "updated": "December 2026",
-  "highlights": [
-    [
-      "write",
-      "1. You submit"
-    ],
-    [
-      "scroll",
-      "2. Editors review"
-    ],
-    [
-      "seal",
-      "3. Published or returned"
-    ]
-  ],
+  "title": "লেখার নীতিমালা",
+  "intro": "লেখা জমা দেওয়ার আগে কয়েকটি বিষয় দেখে নিন।",
   "sections": [
     [
-      "Start with a clear question",
-      "Say what you set out to examine and why it matters. A focused question makes a stronger article."
+      "তথ্যসূত্র",
+      "প্রতিটি গুরুত্বপূর্ণ দাবির উৎস দিন এবং প্রাথমিক ও গৌণ সূত্র আলাদা করুন।"
     ],
     [
-      "Cite your sources",
-      "List the sources behind your claims and mark them as primary or secondary. Add a link where one exists."
+      "মৌলিকতা",
+      "নিজের লেখা জমা দিন। অন্যের কথা অল্প উদ্ধৃত করুন ও নাম উল্লেখ করুন।"
     ],
     [
-      "Separate fact from opinion",
-      "Make it clear where the evidence ends and your own reading begins. Mention what remains uncertain."
+      "তথ্য ও মত",
+      "কোনটি প্রমাণিত তথ্য আর কোনটি আপনার বিশ্লেষণ, তা স্পষ্ট রাখুন।"
     ],
     [
-      "Write your own work",
-      "Submit only what you wrote. Quote briefly, credit the author, and use images you have the right to use."
+      "ভাষা ও আচরণ",
+      "ভিন্নমত স্বাগত। ব্যক্তি আক্রমণ, ঘৃণা ছড়ানো ও হয়রানি নয়।"
     ],
     [
-      "Argue with respect",
-      "Disagreement is welcome. Personal attacks, hateful content and harassment are not."
+      "প্রকাশের ধাপ",
+      "আপনি জমা দেবেন, সম্পাদক পড়বেন, তারপর প্রকাশ হবে অথবা মন্তব্যসহ ফেরত যাবে।"
     ]
   ]
 };
