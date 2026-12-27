@@ -72,9 +72,6 @@ export default function Footer() {
       <div className="px-4 pb-28 sm:hidden">
         {isHome && (
           <div className="flex flex-col items-center gap-3 pt-10 text-center">
-            <p lang="bn" className="font-display text-lg text-text">
-              {motto}
-            </p>
             <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm">
               {pages.map(page => (
                 <Link key={page.href} href={page.href} className="py-1 text-text-muted">
@@ -115,7 +112,7 @@ export default function Footer() {
           </div>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
             <p lang="bn" className="font-display text-lg text-text">
-              {motto}
+              {isHome ? null : motto}
             </p>
             <p className="text-xs text-text-muted">&copy; {year} Thirsty for Knowledge</p>
           </div>

@@ -1053,3 +1053,14 @@
     }
   }
 }
+
+/* ---- calm layer: content first, motion only where it answers an action ---- */
+@layer components {
+  main {
+    background-image: none;
+  }
+  main h1,
+  main .grid > article {
+    animation: none;
+  }
+}
