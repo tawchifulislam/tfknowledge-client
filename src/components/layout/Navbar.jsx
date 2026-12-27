@@ -20,7 +20,10 @@ const navLinks = [
 export default function Navbar() {
   const { data: session, isPending } = useSession();
   const pathname = usePathname();
-  const links = session ? navLinks : navLinks.filter(link => link.href !== '/profile/research/new');
+  const allowed = session ? navLinks : navLinks.filter(link => link.href !== '/profile/research/new');
+  const links = allowed.map(link =>
+    link.label === 'Write' && session?.user?.role === 'admin' ? { ...link, href: '/admin/write' } : link,
+  );
   const listRef = useRef(null);
   const [pill, setPill] = useState(null);
   const [hidden, setHidden] = useState(false);

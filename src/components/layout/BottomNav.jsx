@@ -30,7 +30,7 @@ export default function BottomNav() {
   const items = [
     { href: '/', label: 'Home', icon: IconHome },
     { href: '/articles', label: 'Articles', icon: IconPosts },
-    session && { href: '/profile/research/new', label: 'Write', icon: IconWrite },
+    session && { href: session?.user?.role === 'admin' ? '/admin/write' : '/profile/research/new', label: 'Write', icon: IconWrite },
     { href: '/requests', label: 'Requests', icon: IconIdea },
     session || isPending
       ? { href: '/profile', label: 'Profile', icon: IconUser }

@@ -34,7 +34,7 @@ export default function CompletionCard({ completion, canSubmitResearch }) {
             <p className="text-sm text-text-muted">
               {canSubmitResearch
                 ? 'Optional, but nice to have: '
-                : 'Save your profile with your full name to start sending research. Also nice to have: '}
+                : 'Save your full name and affiliation to start sending research. Also nice to have: '}
               {missing.map(key => LABELS[key]).join(', ')}.
             </p>
           </>

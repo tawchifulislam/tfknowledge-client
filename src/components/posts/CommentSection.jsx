@@ -1,5 +1,6 @@
 'use client';
 
+import useMyPhoto from '@/lib/useMyPhoto';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -15,6 +16,7 @@ const MAX = 1000;
 
 export default function CommentSection({ postId, comments, onCommentsChange, failed }) {
   const { data: session } = useSession();
+  const myPhoto = useMyPhoto(session?.user);
   const pathname = usePathname();
   const [text, setText] = useState('');
   const [posting, setPosting] = useState(false);
@@ -78,7 +80,7 @@ export default function CommentSection({ postId, comments, onCommentsChange, fai
       {session ? (
         <div className="mt-5 flex gap-3">
           <div className="hidden pt-1 sm:block">
-            <Avatar name={session.user.name} image={session.user.image} />
+            <Avatar name={session.user.name} image={myPhoto} />
           </div>
           <div className="min-w-0 flex-1">
           <textarea
