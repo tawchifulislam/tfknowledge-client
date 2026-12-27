@@ -17,6 +17,7 @@ import AuthorCard from '@/components/posts/AuthorCard';
 import ResearchInfo from '@/components/posts/ResearchInfo';
 import ReadTracker from '@/components/posts/ReadTracker';
 import BackToTop from '@/components/posts/BackToTop';
+import ArticleOutline from '@/components/posts/ArticleOutline';
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -87,6 +88,7 @@ export default async function SinglePostPage({ params }) {
       <ReadingProgress targetId="article-body" />
       <ReadTracker postId={post._id} targetId="article-body" />
       <BackToTop />
+      <ArticleOutline />
 
       <Container className="max-w-3xl py-6 sm:py-10">
         <article lang={language}>

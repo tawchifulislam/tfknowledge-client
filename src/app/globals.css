@@ -984,3 +984,20 @@
     background-size: 100% 1px;
   }
 }
+
+@layer components {
+  .article-body .auto-heading {
+    margin-top: 2em;
+    font-family: var(--font-display);
+    font-size: 1.3em;
+    line-height: 1.6;
+  }
+  .article-body .auto-divider {
+    height: 1px;
+    width: 6rem;
+    margin: 2.5rem auto;
+    overflow: hidden;
+    background: var(--color-border);
+    color: transparent;
+  }
+}
