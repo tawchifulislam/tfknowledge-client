@@ -29,7 +29,8 @@ export default function ArticleOutline() {
       node.id ||= `part-${found.length + 1}`;
       found.push({ id: node.id, text });
     });
-    setItems(found);
+    const frame = requestAnimationFrame(() => setItems(found));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   if (items.length < 2) return null;

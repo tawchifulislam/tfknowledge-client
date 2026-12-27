@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useSession } from '@/lib/auth-client';
 import { getMyProfile, getResearchCriteria } from '@/lib/api';
 import Container from '@/components/layout/Container';
@@ -13,6 +14,12 @@ export default function NewResearchPage() {
   const [state, setState] = useState(null);
   const [error, setError] = useState(false);
   const signedIn = !!session;
+  const router = useRouter();
+  const isAdmin = session?.user?.role === 'admin';
+
+  useEffect(() => {
+    if (isAdmin) router.replace('/admin/write');
+  }, [isAdmin, router]);
 
   useEffect(() => {
     if (!signedIn) return;

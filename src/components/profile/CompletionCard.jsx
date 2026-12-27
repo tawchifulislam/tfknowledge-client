@@ -35,7 +35,10 @@ export default function CompletionCard({ completion, canSubmitResearch }) {
               {canSubmitResearch
                 ? 'Optional, but nice to have: '
                 : 'Save your full name and affiliation to start sending research. Also nice to have: '}
-              {missing.map(key => LABELS[key]).join(', ')}.
+              {missing
+                .filter(key => canSubmitResearch || !['fullName', 'affiliation'].includes(key))
+                .map(key => LABELS[key])
+                .join(', ')}.
             </p>
           </>
         )}
