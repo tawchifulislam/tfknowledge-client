@@ -143,10 +143,30 @@ function ReviewDetail() {
 
       <ResearchInfo research={post.research} language={post.language} />
 
+      {pending && (
+        <ul lang="bn" className="mt-8 list-disc space-y-1 rounded-3xl border border-border bg-surface py-4 pl-9 pr-4 text-sm text-text-muted">
+          <li>দাবিগুলোর পক্ষে সূত্র আছে কি?</li>
+          <li>লেখাটি মৌলিক এবং ভাষা শালীন কি?</li>
+          <li>ছবি ব্যবহারের অধিকার আছে কি?</li>
+        </ul>
+      )}
+
       {pending ? (
         <div className="depth-2 sticky bottom-3 z-20 mt-10 rounded-3xl border border-border bg-surface/95 p-4 backdrop-blur">
           {asking ? (
             <div>
+              <div lang="bn" className="mb-3 flex flex-wrap gap-2">
+                {[
+                  ['সূত্র দিন', 'গুরুত্বপূর্ণ দাবিগুলোর তথ্যসূত্র যোগ করুন।'],
+                  ['তথ্য যাচাই', 'তারিখ, নাম ও ঘটনার বিবরণ আরেকবার যাচাই করুন।'],
+                  ['ভাষা', 'বানান ও বাক্যগঠন আরেকবার দেখে নিন।'],
+                  ['গোছানো', 'অনুচ্ছেদ ও উপশিরোনাম দিয়ে লেখাটি সাজান।'],
+                ].map(([label, text]) => (
+                  <button key={label} type="button" onClick={() => setNote(old => (old ? old + '\n' : '') + text)} className="cursor-pointer rounded-full border border-border px-3 py-1 text-sm text-text-muted hover:text-accent">
+                    + {label}
+                  </button>
+                ))}
+              </div>
               <label htmlFor="note" className="flex items-center gap-2 text-sm font-medium text-text">
                 <IconWarning size={18} className="text-destructive" />
                 What should the author change?

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Readiness, { firstLines } from '@/components/shared/Readiness';
 import { toast } from 'sonner';
 import { IconImage, IconClose, IconSpinner } from '@/components/shared/icons';
 import { uploadImage } from '@/lib/uploadImage';
@@ -91,8 +92,8 @@ export default function PostForm({
   };
 
   const submit = async status => {
-    if (!values.title.trim() || !values.excerpt.trim() || !values.content.trim()) {
-      toast.error('Title, excerpt and content are required.');
+    if (!values.title.trim() || !values.content.trim()) {
+      toast.error('A title and some text are required.');
       return;
     }
     const tagCount = new Set(
@@ -108,7 +109,7 @@ export default function PostForm({
 
     const ok = await onSubmit({
       title: values.title,
-      excerpt: values.excerpt,
+      excerpt: values.excerpt.trim() || firstLines(values.content),
       content: values.content,
       coverImage: values.coverImage,
       language: values.language,
@@ -162,8 +163,8 @@ export default function PostForm({
       <div>
         <textarea
           lang={values.language}
-          placeholder="Short excerpt, shown in previews *"
-          aria-label="Excerpt (required)"
+          placeholder="Summary (left empty, the first lines are used)"
+          aria-label="Summary (optional)"
           value={values.excerpt}
           maxLength={200}
           onChange={e => set('excerpt', e.target.value)}
@@ -214,6 +215,15 @@ export default function PostForm({
         )}
       </div>
 
+      <Readiness
+        title="Before you publish"
+        items={[
+          ['Title', values.title.trim()],
+          ['Text', values.content.trim()],
+          ['Cover image', values.coverImage],
+          ['Tags', values.tags.trim()],
+        ]}
+      />
       <Editor
         key={editorKey}
         content={values.content}

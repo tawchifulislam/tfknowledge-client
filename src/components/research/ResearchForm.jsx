@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Readiness, { firstLines } from '@/components/shared/Readiness';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
@@ -64,17 +65,6 @@ export default function ResearchForm({ post, criteria, profileReady }) {
   const [editorKey, setEditorKey] = useState(0);
   const restored = useRef(false);
 
-  // the optional section starts open only if it already holds something
-  const [hasExtras] = useState(() =>
-    Boolean(
-      post &&
-        (post.excerpt ||
-          post.coverImage ||
-          post.tags?.length ||
-          post.research?.timeframe ||
-          post.research?.methodology),
-    ),
-  );
 
   const set = (field, value) => setValues(prev => ({ ...prev, [field]: value }));
 
@@ -332,7 +322,19 @@ export default function ResearchForm({ post, criteria, profileReady }) {
           />
         </div>
 
-        <section className="space-y-3">
+        <Readiness
+          title="Strengthen your research"
+          items={[
+            ['Sources', namedSources.length > 0, '#sources'],
+            ['Summary', values.excerpt.trim(), '[aria-label="Summary"]'],
+            ['Cover image', values.coverImage, '#extras input[type=file]'],
+            ['Tags', tagList.length > 0, '[aria-label="Tags"]'],
+            ['Time period', values.timeframe.trim(), '[aria-label="Time period"]'],
+            ['Method', values.methodology.trim(), '[aria-label="How you researched this"]'],
+          ]}
+        />
+
+        <section id="sources" className="space-y-3">
           <div>
             <h2 className="font-display text-2xl text-text">Sources</h2>
             <p className="text-sm text-text-muted">
@@ -346,13 +348,11 @@ export default function ResearchForm({ post, criteria, profileReady }) {
           />
         </section>
 
-        <details open={hasExtras} className="group rounded-3xl border border-border bg-surface">
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5">
-            <span className="text-sm font-medium text-text">
-              More details <span className="font-normal text-text-muted">(optional)</span>
-            </span>
-            <IconDown size={16} className="text-text-muted transition-transform duration-300 group-open:rotate-180" />
-          </summary>
+        <div id="extras" className="rounded-3xl border border-border bg-surface">
+          <div className="px-5 pt-5">
+            <h2 className="font-display text-2xl text-text">Help readers find and trust it</h2>
+            <p className="text-sm text-text-muted">Optional. Each takes less than a minute.</p>
+          </div>
           <div className="space-y-4 px-5 pb-5">
             <div>
               <textarea
@@ -370,6 +370,20 @@ export default function ResearchForm({ post, criteria, profileReady }) {
               </p>
             </div>
 
+            {!values.excerpt.trim() && values.content && (
+              <button type="button" onClick={() => set('excerpt', firstLines(values.content))} className="cursor-pointer text-sm text-accent hover:underline">
+                Use my first lines as the summary
+              </button>
+            )}
+            <div className="flex flex-wrap gap-2">
+              {['ইতিহাস', 'মুক্তিযুদ্ধ', 'সাহিত্য', 'ব্যক্তিত্ব', 'ঐতিহ্য']
+                .filter(tag => !tagList.includes(tag))
+                .map(tag => (
+                  <button key={tag} type="button" lang="bn" disabled={tagList.length >= 3} onClick={() => set('tags', [...tagList, tag].join(', '))} className="cursor-pointer rounded-full border border-border px-3 py-1 text-sm text-text-muted hover:text-accent disabled:opacity-40">
+                    + {tag}
+                  </button>
+                ))}
+            </div>
             <input
               type="text"
               placeholder="Up to 3 tags, separated by commas"
@@ -428,7 +442,7 @@ export default function ResearchForm({ post, criteria, profileReady }) {
               </label>
             )}
           </div>
-        </details>
+        </div>
 
         <div className="rounded-3xl bg-surface-2/70 p-4">
           {shownIdeas.length > 0 ? (
