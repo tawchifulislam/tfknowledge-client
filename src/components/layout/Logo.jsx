@@ -22,7 +22,7 @@ export default function Logo({ showText = true }) {
       />
       {showText && (
         <span className="font-display leading-none text-text">
-          <span className="hidden text-xs text-text-muted sm:block">Thirsty for</span>
+          <span className="block text-[0.65rem] text-text-muted sm:text-xs">Thirsty for</span>
           <span className="block text-base tracking-tight">Knowledge</span>
         </span>
       )}

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useSession } from '@/lib/auth-client';
-import { IconSearch, IconWrite } from '@/components/shared/icons';
+import QuickSearch from './QuickSearch';
 import Logo from './Logo';
 import Container from './Container';
 import ProfileMenu from './ProfileMenu';
@@ -14,6 +14,7 @@ const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/articles', label: 'Articles' },
   { href: '/requests', label: 'Requests' },
+  { href: '/profile/research/new', label: 'Write' },
 ];
 
 export default function Navbar() {
@@ -48,12 +49,6 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    if (pathname !== '/articles' || window.location.hash !== '#search') return;
-    const timer = setTimeout(() => document.querySelector('main input')?.focus(), 300);
-    return () => clearTimeout(timer);
-  }, [pathname]);
-
   return (
     <header
       className={`glass sticky top-0 z-40 border-b border-border pt-[env(safe-area-inset-top)] transition-transform duration-300 focus-within:translate-y-0 ${hidden ? '-translate-y-full' : ''}`}
@@ -87,15 +82,9 @@ export default function Navbar() {
           </div>
         </nav>
 
-        <div className="flex items-center gap-1">
-          <Link href="/articles#search" aria-label="Search articles" className="icon-btn text-text-muted">
-            <IconSearch size={20} />
-          </Link>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <QuickSearch />
           <ThemeToggle />
-          <Link href="/profile/research/new" className="btn btn-ghost btn-sm mr-2 hidden sm:inline-flex">
-            <IconWrite size={18} />
-            Write
-          </Link>
           <div className="hidden h-11 min-w-11 items-center sm:flex">
             {isPending ? (
               <div className="h-9 w-9 shimmer rounded-full" />
