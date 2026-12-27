@@ -3,15 +3,20 @@
 import { useEffect, useState } from 'react';
 import { IconUp } from '@/components/shared/icons';
 
-// Appears after a long scroll. On a phone it sits above the bottom bar.
+// Desktop only. Appears deep in an article once the reader scrolls back up.
 export default function BackToTop() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
     let frame = 0;
+    let lastY = window.scrollY;
     const update = () => {
       frame = 0;
-      setShow(window.scrollY > window.innerHeight * 1.5);
+      const y = window.scrollY;
+      // ignore tiny movements so the button does not flicker
+      if (Math.abs(y - lastY) < 8) return;
+      setShow(y < lastY && y > window.innerHeight * 2);
+      lastY = y;
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -30,7 +35,7 @@ export default function BackToTop() {
       aria-label="Back to top"
       tabIndex={show ? 0 : -1}
       data-show={show}
-      className="to-top btn-primary fixed bottom-[calc(6.25rem+env(safe-area-inset-bottom))] right-4 z-30 flex h-12 w-12 items-center justify-center rounded-full sm:bottom-8 sm:right-8"
+      className="to-top max-sm:hidden btn-primary fixed bottom-[calc(6.25rem+env(safe-area-inset-bottom))] right-4 z-30 flex h-12 w-12 items-center justify-center rounded-full sm:bottom-8 sm:right-8"
     >
       <IconUp size={22} />
     </button>
