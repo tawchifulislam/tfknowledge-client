@@ -867,13 +867,6 @@
     text-underline-offset: 0.35em;
   }
 
-  .btn {
-    min-height: 2.75rem;
-  }
-  .btn:active {
-    scale: 0.97;
-  }
-
   input:not([type='checkbox'], [type='radio'], [type='range']),
   textarea,
   select {
@@ -910,5 +903,84 @@
       opacity: 0.2;
       translate: 0 1.5rem;
     }
+  }
+}
+
+/* ---- letterpress layer: a solid edge that presses down like a printing key ---- */
+@layer components {
+  .btn {
+    --edge: color-mix(in srgb, var(--color-text) 16%, transparent);
+    border-radius: 0.9rem;
+    transition:
+      translate 0.18s var(--ease-out-soft),
+      box-shadow 0.18s var(--ease-out-soft),
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .btn-primary,
+  .btn-ghost,
+  .btn-danger {
+    box-shadow: 0 3px 0 var(--edge);
+  }
+  .btn-primary {
+    --edge: color-mix(in srgb, var(--color-accent) 62%, black);
+    background: var(--color-accent);
+  }
+  .btn-ghost {
+    background: var(--color-surface);
+    border: 1px solid var(--edge);
+  }
+  :root[data-theme='dark'] .btn-ghost {
+    box-shadow: 0 3px 0 var(--edge);
+  }
+  .btn-danger {
+    --edge: #7c1912;
+    background: #b3261e;
+  }
+  @media (hover: hover) {
+    .btn-primary:hover,
+    .btn-ghost:hover,
+    .btn-danger:hover {
+      translate: 0 -1px;
+      box-shadow: 0 4px 0 var(--edge);
+    }
+    .btn-primary:hover {
+      background: var(--color-accent-hover);
+    }
+    .btn-ghost:hover {
+      background: var(--color-accent-soft);
+    }
+  }
+  .btn-primary:active,
+  .btn-ghost:active,
+  .btn-danger:active {
+    transform: none;
+    translate: 0 3px;
+    box-shadow: 0 0 0 var(--edge);
+    transition-duration: 0.06s;
+  }
+
+  /* page titles rise in once */
+  main h1 {
+    animation: title-rise 0.5s var(--ease-out-soft) both;
+  }
+  @keyframes title-rise {
+    from {
+      opacity: 0;
+      translate: 0 0.6rem;
+    }
+  }
+
+  /* footer links: the underline draws from the left */
+  footer nav a {
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+    padding-bottom: 2px;
+    transition:
+      background-size 0.25s var(--ease-out-soft),
+      color 0.2s;
+  }
+  footer nav a:hover,
+  footer nav a:focus-visible {
+    background-size: 100% 1px;
   }
 }
