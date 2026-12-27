@@ -155,7 +155,7 @@ function ReviewDetail() {
         <div className="depth-2 sticky bottom-3 z-20 mt-10 rounded-3xl border border-border bg-surface/95 p-4 backdrop-blur">
           {asking ? (
             <div>
-              <div lang="bn" className="mb-3 flex flex-wrap gap-2">
+              <div lang="bn" className="chip-row mb-3">
                 {[
                   ['সূত্র দিন', 'গুরুত্বপূর্ণ দাবিগুলোর তথ্যসূত্র যোগ করুন।'],
                   ['তথ্য যাচাই', 'তারিখ, নাম ও ঘটনার বিবরণ আরেকবার যাচাই করুন।'],

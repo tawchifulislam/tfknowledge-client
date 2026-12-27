@@ -14,6 +14,7 @@ export const firstLines = html => {
 // items: [label, done, selector of the field to jump to]
 export default function Readiness({ title, items }) {
   const done = items.filter(([, ok]) => ok).length;
+  const next = items.find(([, ok, selector]) => !ok && selector);
   const jump = selector => {
     const field = document.querySelector(selector);
     const target = field?.closest('label') ?? field;
@@ -28,7 +29,13 @@ export default function Readiness({ title, items }) {
         <span className="text-text-muted">{done} of {items.length}</span>
       </div>
       <progress value={done} max={items.length} aria-label={title} className="mt-2 h-1.5 w-full accent-accent" />
-      <div className="mt-3 flex flex-wrap gap-2">
+      {next && (
+        <button type="button" onClick={() => jump(next[2])} className="mt-3 flex w-full cursor-pointer justify-between text-sm text-accent sm:hidden">
+          <span>Next: {next[0]}</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      )}
+      <div className="mt-3 hidden flex-wrap gap-2 sm:flex">
         {items.map(([label, ok, selector]) => (
           <button
             key={label}

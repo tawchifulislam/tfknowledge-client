@@ -1001,3 +1001,55 @@
     color: transparent;
   }
 }
+
+/* ---- mobile-simple layer ---- */
+@layer components {
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 639px) {
+    main {
+      background-image: none;
+    }
+    main h1 {
+      font-size: 1.75rem;
+      line-height: 1.35;
+    }
+    main section h2 {
+      font-size: 1.25rem;
+    }
+
+    /* one swipeable row instead of a pile of chips */
+    .chip-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .chip-row > * {
+      flex-shrink: 0;
+    }
+
+    /* no box inside a box in the writing form */
+    #extras {
+      border: 0;
+      background: transparent;
+    }
+    #extras > div {
+      padding-inline: 0;
+    }
+    #extras > div:first-child p,
+    #sources > div:first-child p {
+      display: none;
+    }
+
+    /* 16px stops phones zooming in when a field is tapped */
+    input,
+    textarea,
+    select {
+      font-size: max(16px, 1em);
+    }
+  }
+}
