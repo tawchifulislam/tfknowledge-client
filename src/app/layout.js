@@ -6,6 +6,7 @@ import {
 } from 'next/font/google';
 import { Toaster } from 'sonner';
 import Navbar from '@/components/layout/Navbar';
+import BackToTop from '@/components/layout/BackToTop';
 import BottomNav from '@/components/layout/BottomNav';
 import Footer from '@/components/layout/Footer';
 import WarmUp from '@/components/layout/WarmUp';
@@ -105,6 +106,7 @@ export default function RootLayout({ children }) {
         <Curtain />
         <NavProgress />
         <WarmUp />
+        <BackToTop />
         <Navbar />
         <main id="main" className="flex-1">
           {children}

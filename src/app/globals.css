@@ -835,3 +835,80 @@
     display: none !important;
   }
 }
+
+/* ---- modern-ui layer ---- */
+@layer components {
+  /* a soft accent light at the top of every page, echoing the hero */
+  main {
+    background-image: radial-gradient(
+      60rem 24rem at 50% 0,
+      color-mix(in srgb, var(--color-accent) 9%, transparent),
+      transparent 70%
+    );
+    background-repeat: no-repeat;
+  }
+
+  main h1,
+  main h2,
+  main h3 {
+    text-wrap: balance;
+    letter-spacing: -0.005em;
+  }
+  main p {
+    text-wrap: pretty;
+  }
+
+  /* Bengali has no italic tradition: emphasise with weight instead */
+  :lang(bn) em {
+    font-style: normal;
+    font-weight: 600;
+  }
+  :lang(bn) a {
+    text-underline-offset: 0.35em;
+  }
+
+  .btn {
+    min-height: 2.75rem;
+  }
+  .btn:active {
+    scale: 0.97;
+  }
+
+  input:not([type='checkbox'], [type='radio'], [type='range']),
+  textarea,
+  select {
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  input:not([type='checkbox'], [type='radio'], [type='range']):focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+
+  .page-enter {
+    animation: page-enter 0.35s ease-out;
+  }
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      main .grid > article {
+        animation: card-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
+  @keyframes card-in {
+    from {
+      opacity: 0.2;
+      translate: 0 1.5rem;
+    }
+  }
+}
