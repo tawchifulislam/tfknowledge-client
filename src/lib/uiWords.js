@@ -244,6 +244,12 @@ Reader|পাঠক
 Sign in to like articles, join the discussion, and request topics.|পছন্দ জানাতে, আলোচনা করতে ও বিষয় অনুরোধ করতে সাইন ইন করুন।
 Topic title|বিষয়ের শিরোনাম
 Why this topic|কেন এই বিষয়
+Comments|মন্তব্য
+Post comment|মন্তব্য করুন
+Reply|উত্তর দিন
+Edit|সম্পাদনা
+Delete|মুছুন
+Save|সংরক্ষণ
 `;
 
 export default words;

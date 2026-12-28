@@ -31,7 +31,10 @@ function convert(owner, key, value, lang, write) {
   const old = store[key];
   const original = old && old.shown === value ? old.original : value;
   const clean = original.replace(/\s+/g, ' ').trim();
-  const found = (lang === 'bn' ? toBn : toEn).get(clean);
+  const count = lang === 'bn' ? clean.match(/^Comments \((\d+)\)$/) : clean.match(/^মন্তব্য \((\d+)\)$/);
+  const found = count
+    ? `${lang === 'bn' ? 'মন্তব্য' : 'Comments'} (${count[1]})`
+    : (lang === 'bn' ? toBn : toEn).get(clean);
   const shown = found ? original.replace(original.trim(), () => found) : original;
   store[key] = { original, shown };
   seen.set(owner, store);
@@ -90,7 +93,7 @@ export default function LanguageToggle() {
           type="button"
           aria-pressed={lang === key}
           onClick={() => choose(key)}
-          className={`cursor-pointer rounded-full px-2.5 py-1.5 font-medium ${lang === key ? 'bg-accent-soft text-accent' : 'text-text-muted'}`}
+          className={`${lang === key ? 'max-sm:hidden' : ''} cursor-pointer rounded-full px-2.5 py-1.5 font-medium ${lang === key ? 'bg-accent-soft text-accent' : 'text-text-muted'}`}
         >
           {label}
         </button>

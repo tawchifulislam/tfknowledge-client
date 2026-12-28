@@ -62,8 +62,9 @@ const card = { fill: 'var(--color-surface)', stroke: 'var(--color-border)', stro
 
 export default function ResearchScene() {
   return (
+    <div>
     <svg
-      viewBox="0 0 480 480"
+      viewBox="0 0 480 452"
       className="mx-auto h-auto w-full max-w-md lg:max-w-[25.5rem]"
       role="img"
       aria-label="প্রশ্ন, অনুসন্ধান আর বিশ্লেষণ থেকে আপনার নিজের নামে প্রকাশিত লেখা"
@@ -151,9 +152,10 @@ export default function ResearchScene() {
         </text>
       </g>
 
-      <text x="240" y="473" textAnchor="middle" style={text('text', 19)}>
-        মুক্তচিন্তায় জ্ঞানচর্চা, লিখুন নিজের নামে
-      </text>
     </svg>
+      <p lang="bn" className="mx-auto mt-2 max-w-md text-balance text-center font-display text-lg leading-relaxed text-text">
+        মুক্তচিন্তায় জ্ঞানচর্চা, লিখুন নিজের নামে
+      </p>
+    </div>
   );
 }

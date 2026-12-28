@@ -27,11 +27,11 @@ export default function AuthorByline({ author, editor = false, subline = '' }) {
         <Avatar name={author.fullName} size={44} />
       )}
       <span className="min-w-0">
-        <span lang="bn" className="block truncate text-sm font-medium text-text">
+        <span lang="bn" className="block text-sm font-medium text-text">
           {editor ? EDITOR_LABEL : author.fullName}
         </span>
         {subline && (
-          <span lang="bn" className="block truncate text-xs text-text-muted">
+          <span lang="bn" className="block break-words text-xs leading-relaxed text-text-muted">
             {subline}
           </span>
         )}
@@ -40,7 +40,7 @@ export default function AuthorByline({ author, editor = false, subline = '' }) {
   );
 
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <div className="flex min-w-0 max-w-full flex-wrap items-center gap-x-4 gap-y-2">
       {!editor && author.hasProfile ? (
         <Link href={`/readers/${author.id}`} className="flex min-w-0 max-w-full items-center gap-3">
           {identity}
