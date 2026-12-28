@@ -281,6 +281,7 @@ to earn|পাবেন
 I am an independent researcher|আমি স্বাধীন গবেষক
 Independent Researcher|স্বাধীন গবেষক
 University, school or organisation|বিশ্ববিদ্যালয়, বিদ্যালয় বা প্রতিষ্ঠান
+Editor|সম্পাদক
 `;
 
 export default words;
