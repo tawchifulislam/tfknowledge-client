@@ -250,6 +250,11 @@ Reply|উত্তর দিন
 Edit|সম্পাদনা
 Delete|মুছুন
 Save|সংরক্ষণ
+Book, document or link|বই, দলিল বা লিংক
+Add|যোগ করুন
+Original record (primary)|মূল দলিল (প্রাথমিক সূত্র)
+Where did your information come from?|আপনার তথ্য কোথা থেকে এসেছে?
+＋ Summary, tags and more (optional)|＋ সারাংশ, ট্যাগ ও অন্যান্য (ঐচ্ছিক)
 `;
 
 export default words;

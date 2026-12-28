@@ -393,20 +393,11 @@ export default function ResearchForm({ post, criteria, profileReady }) {
           />
         </div>
 
-        <details className="rounded-3xl border border-border bg-surface">
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5">
-            <span className="font-medium text-text">Sources and details</span>
-            <span className="text-sm text-text-muted">
-              {[namedSources.length, values.excerpt.trim(), tagList.length, values.timeframe.trim(), values.methodology.trim()].filter(Boolean).length} of 5 added
-            </span>
-          </summary>
-          <div className="space-y-6 px-4 pb-4">
-        <section id="sources" className="space-y-3">
+        <section id="sources" className="space-y-3 rounded-2xl border border-border bg-surface p-4">
           <div>
-            <h2 className="font-display text-2xl text-text">Sources</h2>
+            <h2 className="font-display text-xl text-text">Sources</h2>
             <p className="text-sm text-text-muted">
-              Optional, but they help readers trust your work. Mark each as primary
-              (an original record or text) or secondary (a later study of it).
+              Where did your information come from?
             </p>
           </div>
           <SourcesEditor
@@ -414,6 +405,15 @@ export default function ResearchForm({ post, criteria, profileReady }) {
             onChange={list => set('sources', list)}
           />
         </section>
+
+        <details className="rounded-3xl border border-border bg-surface">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5">
+            <span className="font-medium text-text">＋ Summary, tags and more (optional)</span>
+            <span className="text-sm text-text-muted">
+              {[values.excerpt.trim(), tagList.length, values.timeframe.trim(), values.methodology.trim()].filter(Boolean).length} of 4
+            </span>
+          </summary>
+          <div className="space-y-6 px-4 pb-4">
 
         <div id="extras">
           <div className="space-y-4 px-5 pb-5">

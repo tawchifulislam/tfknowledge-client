@@ -39,12 +39,6 @@ export default function PostCard({
             featured ? 'aspect-[16/10] lg:aspect-auto lg:min-h-64 lg:flex-1' : 'aspect-[16/10]'
           }`}
         >
-          {isReader && (
-            <span className="absolute bottom-2 right-2 z-10 inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-xs font-medium text-accent shadow">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#f42a41]" />
-              {lang === 'bn' ? 'যাচাইকৃত' : 'Verified'}
-            </span>
-          )}
           {post.coverImage ? (
             <img
               src={cdnImage(post.coverImage, { w: 640 })}

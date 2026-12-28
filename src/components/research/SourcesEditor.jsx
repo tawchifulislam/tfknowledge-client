@@ -1,99 +1,72 @@
 'use client';
 
-import { IconPlus, IconTrash } from '@/components/shared/icons';
+import { useState } from 'react';
+import { IconTrash } from '@/components/shared/icons';
 
 const MAX = 40;
 
-// A list of sources. Each one is marked primary (the original record or text)
-// or secondary (someone else's study of it), because that difference is what
-// lets a reader judge the work.
+// Type or paste one source and press Enter. A link is recognised by itself.
+// "Primary" means the original record; everything else is a later study.
 export default function SourcesEditor({ sources, onChange }) {
-  const update = (index, patch) =>
-    onChange(sources.map((s, i) => (i === index ? { ...s, ...patch } : s)));
-  const remove = index => onChange(sources.filter((_, i) => i !== index));
-  const add = () =>
-    onChange([...sources, { title: '', url: '', kind: 'secondary' }]);
+  const [draft, setDraft] = useState('');
+  const update = (index, patch) => onChange(sources.map((s, i) => (i === index ? { ...s, ...patch } : s)));
+
+  const addDraft = () => {
+    const text = draft.trim();
+    if (!text || sources.length >= MAX) return;
+    const url = text.match(/https?:\/\/\S+/)?.[0] ?? '';
+    onChange([...sources, { title: text.slice(0, 200), url, kind: 'secondary' }]);
+    setDraft('');
+  };
 
   return (
-    <div>
-      <ul className="space-y-3">
-        {sources.map((source, index) => (
-          <li
-            key={index}
-            className="rounded-2xl border border-border bg-surface-2/50 p-3"
-          >
-            <div className="flex items-start gap-2">
-              <input
-                type="text"
-                lang="bn"
-                value={source.title}
-                maxLength={200}
-                onChange={e => update(index, { title: e.target.value })}
-                placeholder="Title, author, year"
-                aria-label={`Source ${index + 1} title`}
-                className="field"
-              />
-              <button
-                type="button"
-                onClick={() => remove(index)}
-                aria-label={`Remove source ${index + 1}`}
-                className="icon-btn shrink-0 hover:text-destructive"
-              >
-                <IconTrash size={20} />
-              </button>
-            </div>
-
-            <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-              <div
-                role="group"
-                aria-label="Source type"
-                className="flex shrink-0 rounded-full border border-border bg-surface p-0.5"
-              >
-                {[
-                  ['primary', 'Primary'],
-                  ['secondary', 'Secondary'],
-                ].map(([value, label]) => (
-                  <button
-                    key={value}
-                    type="button"
-                    aria-pressed={source.kind === value}
-                    onClick={() => update(index, { kind: value })}
-                    className={`min-h-10 flex-1 rounded-full px-4 text-sm transition-colors ${
-                      source.kind === value
-                        ? 'bg-accent text-accent-ink'
-                        : 'text-text-muted hover:text-text'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
+    <div className="space-y-3">
+      {sources.length > 0 && (
+        <ol className="divide-y divide-border">
+          {sources.map((source, index) => (
+            <li key={index} className="py-2">
+              <div className="flex items-center gap-2">
+                <span className="w-5 shrink-0 text-sm text-text-muted">{index + 1}.</span>
+                <input
+                  type="text"
+                  value={source.title}
+                  maxLength={200}
+                  onChange={e => update(index, { title: e.target.value })}
+                  aria-label={`Source ${index + 1} title`}
+                  className="min-w-0 flex-1 bg-transparent py-2 text-text outline-none focus:underline"
+                />
+                <button type="button" onClick={() => onChange(sources.filter((_, i) => i !== index))} aria-label={`Remove source ${index + 1}`} className="icon-btn shrink-0 hover:text-destructive">
+                  <IconTrash size={18} />
+                </button>
               </div>
-              <input
-                type="url"
-                value={source.url || ''}
-                onChange={e => update(index, { url: e.target.value })}
-                placeholder="Link (optional, https://...)"
-                aria-label={`Source ${index + 1} link`}
-                className="field py-2"
-              />
-            </div>
-          </li>
-        ))}
-      </ul>
+              <label className="ml-7 flex w-fit cursor-pointer items-center gap-2 text-sm text-text-muted">
+                <input type="checkbox" checked={source.kind === 'primary'} onChange={e => update(index, { kind: e.target.checked ? 'primary' : 'secondary' })} className="accent-accent" />
+                Original record (primary)
+              </label>
+            </li>
+          ))}
+        </ol>
+      )}
 
-      <div className="mt-3 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={add}
-          disabled={sources.length >= MAX}
-          className="btn btn-ghost btn-sm"
-        >
-          <IconPlus size={14} />
-          Add a source
+      <div className="flex gap-2">
+        <input
+          type="text"
+          value={draft}
+          onChange={e => setDraft(e.target.value)}
+          onKeyDown={e => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              addDraft();
+            }
+          }}
+          onBlur={addDraft}
+          placeholder="Book, document or link"
+          aria-label="New source"
+          className="field min-w-0 flex-1"
+        />
+        <button type="button" onClick={addDraft} className="btn btn-ghost btn-sm shrink-0">
+          Add
         </button>
-        <span className="text-xs text-text-muted">
-          {sources.filter(s => s.title.trim()).length} added
-        </span>
       </div>
     </div>
   );
