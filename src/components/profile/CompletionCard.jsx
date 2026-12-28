@@ -5,6 +5,7 @@ const LABELS = {
   photo: 'Profile photo',
   bio: 'Short bio',
   affiliation: 'Affiliation',
+  major: 'Subject or major',
   interests: 'Areas of interest',
   currentlyResearching: 'Currently researching',
 };

@@ -261,6 +261,13 @@ optional|ঐচ্ছিক
 Separate with commas. Up to 8.|কমা দিয়ে লিখুন, সর্বোচ্চ ৮টি।
 Save profile|প্রোফাইল সংরক্ষণ
 Saving…|সংরক্ষণ হচ্ছে…
+Basic information|মৌলিক তথ্য
+Your photo, name and a few words about you.|আপনার ছবি, নাম ও সংক্ষিপ্ত পরিচয়।
+Study and work|পড়াশোনা ও কাজ
+Where you are and what you study.|আপনি কোথায় আছেন ও কী পড়েন।
+Research|গবেষণা
+What you like to explore.|যে বিষয় আপনি জানতে ভালোবাসেন।
+Add more|আরও যোগ করুন
 `;
 
 export default words;

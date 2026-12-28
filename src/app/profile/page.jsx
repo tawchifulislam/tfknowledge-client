@@ -79,6 +79,7 @@ export default function ProfilePage() {
 
   return (
     <Container className="max-w-2xl py-6 sm:py-10">
+      <div className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
       <div className="flex items-start gap-4">
         {photo ? (
           <img
@@ -129,7 +130,7 @@ export default function ProfilePage() {
         </div>
       )}
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
+      <div className="mt-5 border-t border-border pt-4 flex flex-wrap items-center gap-2">
         <Link href="/profile/edit" className="btn btn-ghost btn-sm">
           Edit profile
         </Link>
@@ -143,11 +144,12 @@ export default function ProfilePage() {
           </Link>
         )}
       </div>
+      </div>
 
       {data === null ? (
         <Skeleton className="mt-8 h-28 w-full rounded-3xl" />
       ) : data && !complete ? (
-        <div className="mt-8">
+        <div className="mt-4">
           <CompletionCard completion={data.completion} canSubmitResearch={data.canSubmitResearch} />
         </div>
       ) : null}
@@ -174,7 +176,7 @@ export default function ProfilePage() {
         </div>
       )}
 
-      <section className="mt-12">
+      <section className="mt-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
         <h2 className="font-display text-2xl text-text">Badges</h2>
         <p className="mt-1 text-sm text-text-muted">
           Earned automatically. A read counts when you spend real time in an article
@@ -190,7 +192,7 @@ export default function ProfilePage() {
         </div>
       </section>
 
-      <section className="mt-12">
+      <section className="mt-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
         <div className="flex items-end justify-between gap-3">
           <h2 className="font-display text-2xl text-text">Your articles</h2>
           <Link href="/profile/research" className="inline-flex min-h-10 items-center gap-1 text-sm text-accent hover:underline">
@@ -203,7 +205,7 @@ export default function ProfilePage() {
           {research === null ? (
             <Skeleton className="h-20 w-full rounded-2xl" />
           ) : research.length === 0 ? (
-            <div className="rounded-3xl bg-surface-2 p-6 text-center">
+            <div className="rounded-xl bg-surface-2 p-6 text-center">
               <IconCollection size={36} className="mx-auto text-accent" />
               <p className="mt-2 text-sm text-text-muted">
                 Write an article and send it for review. If it is approved it is
@@ -239,7 +241,7 @@ export default function ProfilePage() {
       </section>
 
       {!isAdmin && (
-        <section className="mt-12">
+        <section className="mt-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
           <h2 className="font-display text-2xl text-text">Your topic requests</h2>
           <div className="mt-4">
             {topics === null ? (

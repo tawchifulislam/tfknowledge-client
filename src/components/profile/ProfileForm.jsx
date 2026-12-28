@@ -12,8 +12,6 @@ import {
   IconCamera,
   IconClose,
   IconSpinner,
-  IconAffiliation,
-  IconResearching,
 } from '@/components/shared/icons';
 
 const LIMITS = { fullName: 80, bio: 300, affiliation: 120, major: 80, currentlyResearching: 200 };
@@ -91,6 +89,11 @@ export default function ProfileForm({ initial, defaults }) {
         <Req /> required
       </p>
 
+      <section className="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <div>
+          <h2 className="font-display text-xl text-text">Basic information</h2>
+          <p className="text-sm text-text-muted">Your photo, name and a few words about you.</p>
+        </div>
       <div className="flex items-center gap-4">
         <div className="relative">
           {shownPhoto ? (
@@ -157,7 +160,14 @@ export default function ProfileForm({ initial, defaults }) {
         />
       </Field>
 
-      <Field label="Current affiliation or institution" icon={IconAffiliation}>
+      </section>
+
+      <section className="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <div>
+          <h2 className="font-display text-xl text-text">Study and work</h2>
+          <p className="text-sm text-text-muted">Where you are and what you study.</p>
+        </div>
+      <Field label="Current affiliation or institution">
         <input
           type="text"
           lang="bn"
@@ -181,6 +191,13 @@ export default function ProfileForm({ initial, defaults }) {
         />
       </Field>
 
+      </section>
+
+      <section className="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <div>
+          <h2 className="font-display text-xl text-text">Research</h2>
+          <p className="text-sm text-text-muted">What you like to explore.</p>
+        </div>
       <Field label="Areas of interest" optional hint="Separate with commas. Up to 8.">
         <input
           type="text"
@@ -209,7 +226,7 @@ export default function ProfileForm({ initial, defaults }) {
       <Field
         label="Currently researching"
         optional
-        icon={IconResearching}
+       
         counter={`${values.currentlyResearching.length}/${LIMITS.currentlyResearching}`}
       >
         <textarea
@@ -223,7 +240,9 @@ export default function ProfileForm({ initial, defaults }) {
         />
       </Field>
 
-      <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-end">
+      </section>
+
+      <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-3 sm:sticky sm:bottom-4 sm:flex-row sm:justify-end">
         <button type="button" onClick={() => router.push('/profile')} className="btn btn-ghost">
           Cancel
         </button>
