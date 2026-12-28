@@ -14,6 +14,7 @@ import {
   IconSpinner,
 } from '@/components/shared/icons';
 
+const INDEPENDENT = 'Independent Researcher';
 const LIMITS = { fullName: 80, bio: 300, affiliation: 120, major: 80, currentlyResearching: 200 };
 
 export default function ProfileForm({ initial, defaults }) {
@@ -82,6 +83,8 @@ export default function ProfileForm({ initial, defaults }) {
   };
 
   const shownPhoto = values.photo || defaults.photo;
+
+  const isIndependent = values.affiliation.trim().toLowerCase() === INDEPENDENT.toLowerCase();
 
   return (
     <div className="space-y-6">
@@ -167,18 +170,32 @@ export default function ProfileForm({ initial, defaults }) {
           <h2 className="font-display text-xl text-text">Study and work</h2>
           <p className="text-sm text-text-muted">Where you are and what you study.</p>
         </div>
-      <Field label="Current affiliation or institution">
+      <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-border px-4 text-sm text-text">
+        <input
+          type="checkbox"
+          className="h-4 w-4 accent-accent"
+          checked={isIndependent}
+          onChange={e => {
+            set('affiliation', e.target.checked ? INDEPENDENT : '');
+            if (e.target.checked) set('major', '');
+          }}
+        />
+        I am an independent researcher
+      </label>
+
+      {!isIndependent && (
+        <>
+      <Field label="Current affiliation or institution" required>
         <input
           type="text"
           lang="bn"
           value={values.affiliation}
           maxLength={LIMITS.affiliation}
           onChange={e => set('affiliation', e.target.value)}
-          placeholder="University, school, organisation, or Independent researcher"
+          placeholder="University, school or organisation"
           className="field"
         />
       </Field>
-
       <Field label="Subject or major" optional>
         <input
           type="text"
@@ -190,6 +207,8 @@ export default function ProfileForm({ initial, defaults }) {
           className="field"
         />
       </Field>
+        </>
+      )}
 
       </section>
 

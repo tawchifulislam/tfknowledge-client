@@ -268,6 +268,19 @@ Where you are and what you study.|আপনি কোথায় আছেন �
 Research|গবেষণা
 What you like to explore.|যে বিষয় আপনি জানতে ভালোবাসেন।
 Add more|আরও যোগ করুন
+Seeker|অন্বেষী
+Thinker|মননশীল
+Scholar|জ্ঞানতাপস
+Sage|জ্ঞানসিন্ধু
+New Pen|নবকলম
+Wordsmith|শব্দশিল্পী
+to go|বাকি
+read|পড়া
+more|টি,
+to earn|পাবেন
+I am an independent researcher|আমি স্বাধীন গবেষক
+Independent Researcher|স্বাধীন গবেষক
+University, school or organisation|বিশ্ববিদ্যালয়, বিদ্যালয় বা প্রতিষ্ঠান
 `;
 
 export default words;
