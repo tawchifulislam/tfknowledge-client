@@ -9,6 +9,7 @@ import Logo from './Logo';
 import Container from './Container';
 import ProfileMenu from './ProfileMenu';
 import ThemeToggle from './ThemeToggle';
+import LanguageToggle from './LanguageToggle';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -88,6 +89,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-1 sm:gap-2">
           <QuickSearch />
+          <LanguageToggle />
           <ThemeToggle />
           <div className="hidden h-11 min-w-11 items-center sm:flex">
             {isPending ? (

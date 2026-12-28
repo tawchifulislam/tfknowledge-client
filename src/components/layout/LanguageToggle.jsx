@@ -1,0 +1,100 @@
+'use client';
+
+import { useEffect, useSyncExternalStore } from 'react';
+import words from '@/lib/uiWords';
+
+const KEY = 'tfk-ui-lang';
+const pairs = words.trim().split('\n').map(line => line.split('|'));
+const toBn = new Map(pairs);
+const toEn = new Map(pairs.map(([en, bn]) => [bn, en]));
+// never touch what people wrote
+const SKIP = '.article-body, [contenteditable="true"], textarea, script, style, [data-no-translate]';
+const ATTRS = ['placeholder', 'aria-label', 'title'];
+const seen = new WeakMap();
+
+const listeners = new Set();
+const read = () => {
+  try {
+    return localStorage.getItem(KEY) || 'en';
+  } catch {
+    return 'en';
+  }
+};
+const subscribe = fn => {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+};
+
+// remembers the original of each piece of text, so switching back is exact
+function convert(owner, key, value, lang, write) {
+  const store = seen.get(owner) ?? {};
+  const old = store[key];
+  const original = old && old.shown === value ? old.original : value;
+  const clean = original.replace(/\s+/g, ' ').trim();
+  const found = (lang === 'bn' ? toBn : toEn).get(clean);
+  const shown = found ? original.replace(original.trim(), () => found) : original;
+  store[key] = { original, shown };
+  seen.set(owner, store);
+  if (shown !== value) write(shown);
+}
+
+function translate(lang) {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!node.nodeValue.trim() || node.parentElement?.closest(SKIP)) continue;
+    convert(node, 'text', node.nodeValue, lang, next => (node.nodeValue = next));
+  }
+  document.querySelectorAll('[placeholder], [aria-label], [title]').forEach(element => {
+    if (element.matches('[contenteditable="true"]')) return;
+    ATTRS.forEach(name => {
+      const value = element.getAttribute(name);
+      if (value) convert(element, name, value, lang, next => element.setAttribute(name, next));
+    });
+  });
+}
+
+export default function LanguageToggle() {
+  const lang = useSyncExternalStore(subscribe, read, () => 'en');
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    let frame = 0;
+    const run = () => {
+      frame = 0;
+      translate(lang);
+    };
+    const schedule = () => (frame ||= requestAnimationFrame(run));
+    schedule();
+    const observer = new MutationObserver(schedule);
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [lang]);
+
+  const choose = next => {
+    try {
+      localStorage.setItem(KEY, next);
+    } catch {
+      return;
+    }
+    listeners.forEach(fn => fn());
+  };
+
+  return (
+    <div role="group" aria-label="Language" data-no-translate className="flex rounded-full border border-border p-0.5 text-xs">
+      {[['bn', 'BN'], ['en', 'EN']].map(([key, label]) => (
+        <button
+          key={key}
+          type="button"
+          aria-pressed={lang === key}
+          onClick={() => choose(key)}
+          className={`cursor-pointer rounded-full px-2.5 py-1.5 font-medium ${lang === key ? 'bg-accent-soft text-accent' : 'text-text-muted'}`}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
