@@ -10,6 +10,7 @@ import { uploadImage } from '@/lib/uploadImage';
 import { cdnImage } from '@/lib/images';
 import { countWords } from '@/lib/format';
 import Editor from '@/components/admin/Editor';
+import PreviewButton from './PreviewButton';
 import SourcesEditor from './SourcesEditor';
 import WritingTips from './WritingTips';
 import Req from '@/components/shared/Req';
@@ -263,7 +264,8 @@ export default function ResearchForm({ post, criteria, profileReady }) {
               )}
             </span>
           </div>
-          <div className="flex gap-2 sm:justify-end">
+          <div className="flex flex-wrap gap-2 sm:justify-end">
+            <PreviewButton values={values} />
             <button
               type="button"
               onClick={handleSave}

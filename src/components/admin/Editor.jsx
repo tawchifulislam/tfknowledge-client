@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
+import { BubbleMenu } from '@tiptap/react/menus';
 import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
 import Link from '@tiptap/extension-link';
@@ -105,6 +106,21 @@ export default function Editor({ content, onChange, language = 'bn' }) {
         <input ref={fileRef} type="file" accept="image/*" onChange={handleImage} className="hidden" />
       </div>
 
+      {/* appears over selected text on larger screens; phones have their own menu */}
+      <BubbleMenu editor={editor} className="z-30 flex gap-1 rounded-xl border border-border bg-surface p-1 shadow-lg max-sm:!hidden">
+        <Tool label="Bold" active={editor.isActive('bold')} onClick={() => editor.chain().focus().toggleBold().run()}>
+          <IconBold size={18} />
+        </Tool>
+        <Tool label="Italic" active={editor.isActive('italic')} onClick={() => editor.chain().focus().toggleItalic().run()}>
+          <IconItalic size={18} />
+        </Tool>
+        <Tool label="Heading" active={editor.isActive('heading', { level: 2 })} onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}>
+          <IconH2 size={18} />
+        </Tool>
+        <Tool label="Quote" active={editor.isActive('blockquote')} onClick={() => editor.chain().focus().toggleBlockquote().run()}>
+          <IconQuote size={18} />
+        </Tool>
+      </BubbleMenu>
       <div className="px-4 py-4 sm:px-6">
         <EditorContent editor={editor} />
       </div>

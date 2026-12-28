@@ -1066,3 +1066,28 @@
 }
 
 
+
+/* ---- article cards: one calm response to the pointer ---- */
+@layer components {
+  main .grid a[href^='/articles/'] {
+    transition: border-color 0.2s;
+  }
+  main .grid a[href^='/articles/'] img {
+    transition: transform 0.4s var(--ease-out-soft);
+  }
+  @media (hover: hover) {
+    main .grid a[href^='/articles/']:hover {
+      border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+    }
+    main .grid a[href^='/articles/']:hover img {
+      transform: scale(1.03);
+    }
+  }
+  /* long titles never push one card far below its neighbour */
+  main .grid a[href^='/articles/'] h3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+}
