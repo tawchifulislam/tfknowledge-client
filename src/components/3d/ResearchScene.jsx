@@ -2,7 +2,7 @@
 // mark), the idea becomes a cited article, and review publishes it.
 // One 11s CSS loop. With reduced motion the finished picture is shown.
 
-const CYCLE = 11;
+const CYCLE = 6;
 // [class, start %, end %, hidden state, shown state]
 const fade = ['opacity:0;translate:0 -10px', 'opacity:1;translate:0 0'];
 const draw = ['opacity:0;stroke-dashoffset:1', 'opacity:1;stroke-dashoffset:0'];
@@ -26,8 +26,8 @@ const css =
   steps
     .map(
       ([n, from, to, hidden, shown]) =>
-        `.rs-${n}{animation:rs-${n} ${CYCLE}s ease-in-out infinite;transform-box:fill-box;transform-origin:center}` +
-        `@keyframes rs-${n}{0%,${from}%{${hidden}}${to}%,92%{${shown}}98%,100%{${hidden}}}`,
+        `.rs-${n}{animation:rs-${n} ${CYCLE}s ease-in-out both;transform-box:fill-box;transform-origin:center}` +
+        `@keyframes rs-${n}{0%,${from}%{${hidden}}${to}%,100%{${shown}}}`,
     )
     .join('') +
   '.rs-flow{animation:rs-flow 1.8s linear infinite}@keyframes rs-flow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}' +
