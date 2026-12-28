@@ -11,16 +11,16 @@
  * a light colour.
  * ------------------------------------------------------------------ */
 @theme {
-  --color-bg: #f3f0e7;
-  --color-surface: #fcfaf5;
-  --color-surface-2: #eae5d6;
-  --color-text: #18201b;
-  --color-text-muted: #565f55;
-  --color-border: #dbd4c0;
+  --color-bg: #f4f5f1;
+  --color-surface: #ffffff;
+  --color-surface-2: #eaede7;
+  --color-text: #14201a;
+  --color-text-muted: #536058;
+  --color-border: #dde2da;
   --color-accent: #0b5d46;
   --color-accent-hover: #084634;
   --color-accent-ink: #ffffff;
-  --color-accent-soft: #e1ecdd;
+  --color-accent-soft: #e0efe8;
   --color-destructive: #b3261e;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -28,16 +28,16 @@
 }
 
 :root[data-theme='dark'] {
-  --color-bg: #11130f;
-  --color-surface: #181b15;
-  --color-surface-2: #23271b;
-  --color-text: #ede9dc;
-  --color-text-muted: #a8a999;
-  --color-border: #333829;
+  --color-bg: #0c1210;
+  --color-surface: #121a17;
+  --color-surface-2: #1b2622;
+  --color-text: #e8eeea;
+  --color-text-muted: #9daaa3;
+  --color-border: #26362f;
   --color-accent: #4cc9a0;
   --color-accent-hover: #7bddbd;
   --color-accent-ink: #052018;
-  --color-accent-soft: #1c3627;
+  --color-accent-soft: #15362b;
   --hero-glow: rgb(76 201 160 / 0.2);
   --color-destructive: #f2796f;
 }
@@ -1065,49 +1065,56 @@
   }
 }
 
-/* ---- identity layer: a researcher's marked page ---- */
+
+/* ---- jamdani layer: the woven diamond (buti) and border (paar) of Bangladesh ---- */
 :root {
-  --marker: #f8e23a;
-}
-:root[data-theme='dark'] {
-  --marker: #7d6f0c;
+  --paar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Cpath d='M0 0h24v1H0zM0 9h24v1H0zM12 2l3 3-3 3-3-3zM0 4h2v2H0zM4 4h2v2H4zM18 4h2v2h-2zM22 4h2v2h-2z'/%3E%3C/svg%3E");
 }
 ::selection {
-  background: var(--marker);
+  background: var(--color-accent-soft);
   color: var(--color-text);
 }
 
 @layer components {
-  /* the signature: page titles are marked like a line worth remembering */
-  main h1 {
-    text-decoration: underline;
-    text-decoration-color: var(--marker);
-    text-decoration-thickness: 0.26em;
-    text-underline-offset: -0.04em;
-    text-decoration-skip-ink: none;
+  /* a short woven border under each page title */
+  main h1::after {
+    content: '';
+    display: block;
+    width: 6rem;
+    height: 10px;
+    margin-top: 0.6rem;
+    background: var(--color-accent);
+    mask: var(--paar) repeat-x;
+  }
+  main h1.text-center::after {
+    margin-inline: auto;
   }
   main article:hover :is(h2, h3) {
-    text-decoration: underline;
-    text-decoration-color: var(--marker);
-    text-decoration-thickness: 0.2em;
-    text-underline-offset: 0.12em;
+    color: var(--color-accent);
   }
 
-  /* the current page gets a marker stroke instead of a pill */
+  /* the same border finishes the footer, like the edge of a sari */
+  footer > div:last-child {
+    position: relative;
+  }
+  footer > div:last-child::before {
+    content: '';
+    position: absolute;
+    inset: -5px 0 auto;
+    height: 10px;
+    background: var(--color-accent);
+    mask: var(--paar) repeat-x;
+  }
+
   header nav span[aria-hidden='true'] {
     top: auto;
     bottom: 0;
-    height: 3px;
+    height: 2px;
     border-radius: 0;
-    background: var(--marker);
+    background: var(--color-accent);
   }
-
-  /* journal-like edges */
   .btn {
     border-radius: 0.6rem;
-  }
-  footer > div:last-child {
-    border-top: 3px double var(--color-border);
   }
 }
 

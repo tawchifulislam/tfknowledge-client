@@ -247,9 +247,52 @@ export default function ResearchForm({ post, criteria, profileReady }) {
     }
   };
 
+  const actions = (
+    <div className="depth-2 sticky bottom-3 lg:static z-20 rounded-3xl border border-border bg-surface/95 p-3 backdrop-blur sm:p-4">
+          <div className="mb-2 flex items-center justify-between gap-3 px-1 text-xs text-text-muted">
+            <span className="tabular-nums">
+              {words} {words === 1 ? 'word' : 'words'}
+            </span>
+            <span className="text-right">
+              {blocker === 'profile' ? (
+                <Link href="/profile/edit" className="text-accent underline underline-offset-4">
+                  Add your name to send
+                </Link>
+              ) : (
+                blocker || 'Ready to send'
+              )}
+            </span>
+          </div>
+          <div className="flex gap-2 sm:justify-end">
+            <button
+              type="button"
+              onClick={handleSave}
+              disabled={busy !== null}
+              className="btn btn-ghost btn-sm flex-1 sm:flex-none"
+            >
+              {busy === 'save' && <IconSpinner size={16} className="animate-spin" />}
+              Save draft
+            </button>
+            <button
+              type="button"
+              onClick={handleSubmit}
+              disabled={busy !== null || Boolean(blocker)}
+              className="btn btn-primary btn-sm flex-1 sm:flex-none"
+            >
+              {busy === 'submit' ? (
+                <IconSpinner size={16} className="animate-spin" />
+              ) : (
+                <IconSend size={18} />
+              )}
+              Send for review
+            </button>
+          </div>
+        </div>
+  );
+
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:items-start lg:gap-10">
-      <div className="space-y-6">
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-10">
+      <div className="space-y-6 lg:rounded-2xl lg:border lg:border-border lg:bg-surface lg:p-8">
         <div className="lg:hidden">
           <WritingTips collapsible />
         </div>
@@ -458,46 +501,7 @@ export default function ResearchForm({ post, criteria, profileReady }) {
           )}
         </div>
 
-        <div className="depth-2 sticky bottom-3 z-20 rounded-3xl border border-border bg-surface/95 p-3 backdrop-blur sm:p-4">
-          <div className="mb-2 flex items-center justify-between gap-3 px-1 text-xs text-text-muted">
-            <span className="tabular-nums">
-              {words} {words === 1 ? 'word' : 'words'}
-            </span>
-            <span className="text-right">
-              {blocker === 'profile' ? (
-                <Link href="/profile/edit" className="text-accent underline underline-offset-4">
-                  Add your name to send
-                </Link>
-              ) : (
-                blocker || 'Ready to send'
-              )}
-            </span>
-          </div>
-          <div className="flex gap-2 sm:justify-end">
-            <button
-              type="button"
-              onClick={handleSave}
-              disabled={busy !== null}
-              className="btn btn-ghost btn-sm flex-1 sm:flex-none"
-            >
-              {busy === 'save' && <IconSpinner size={16} className="animate-spin" />}
-              Save draft
-            </button>
-            <button
-              type="button"
-              onClick={handleSubmit}
-              disabled={busy !== null || Boolean(blocker)}
-              className="btn btn-primary btn-sm flex-1 sm:flex-none"
-            >
-              {busy === 'submit' ? (
-                <IconSpinner size={16} className="animate-spin" />
-              ) : (
-                <IconSend size={18} />
-              )}
-              Send for review
-            </button>
-          </div>
-        </div>
+        <div className="contents lg:hidden">{actions}</div>
 
         <p className="text-center text-xs text-text-muted">
           By sending, you confirm this is your own work. The editor reads every
@@ -505,8 +509,9 @@ export default function ResearchForm({ post, criteria, profileReady }) {
         </p>
       </div>
 
-      <aside className="hidden lg:sticky lg:top-24 lg:block">
-        <WritingTips />
+      <aside className="hidden space-y-4 lg:sticky lg:top-24 lg:block">
+        {actions}
+        <WritingTips collapsible />
       </aside>
     </div>
   );
