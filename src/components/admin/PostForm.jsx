@@ -157,7 +157,7 @@ export default function PostForm({
         value={values.title}
         maxLength={200}
         onChange={e => set('title', e.target.value)}
-        className="w-full border-b border-border bg-transparent pb-3 font-display text-3xl text-text placeholder:text-text-muted/50 focus:border-accent focus:outline-none sm:text-4xl"
+        className="w-full rounded-xl border border-border bg-transparent px-4 py-3 leading-normal font-display text-2xl text-text placeholder:text-text-muted/50 focus:border-accent focus:outline-none sm:text-3xl"
       />
 
       <div>
