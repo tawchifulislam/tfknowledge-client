@@ -11,16 +11,16 @@
  * a light colour.
  * ------------------------------------------------------------------ */
 @theme {
-  --color-bg: #eef2ee;
-  --color-surface: #fbfcfa;
-  --color-surface-2: #e3eae5;
-  --color-text: #112019;
-  --color-text-muted: #52645a;
-  --color-border: #d1dbd4;
+  --color-bg: #f3f0e7;
+  --color-surface: #fcfaf5;
+  --color-surface-2: #eae5d6;
+  --color-text: #18201b;
+  --color-text-muted: #565f55;
+  --color-border: #dbd4c0;
   --color-accent: #0b5d46;
   --color-accent-hover: #084634;
   --color-accent-ink: #ffffff;
-  --color-accent-soft: #dcefe6;
+  --color-accent-soft: #e1ecdd;
   --color-destructive: #b3261e;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -28,16 +28,16 @@
 }
 
 :root[data-theme='dark'] {
-  --color-bg: #0a1310;
-  --color-surface: #101c17;
-  --color-surface-2: #172821;
-  --color-text: #e7efea;
-  --color-text-muted: #9aaca3;
-  --color-border: #243830;
+  --color-bg: #11130f;
+  --color-surface: #181b15;
+  --color-surface-2: #23271b;
+  --color-text: #ede9dc;
+  --color-text-muted: #a8a999;
+  --color-border: #333829;
   --color-accent: #4cc9a0;
   --color-accent-hover: #7bddbd;
   --color-accent-ink: #052018;
-  --color-accent-soft: #14372b;
+  --color-accent-soft: #1c3627;
   --hero-glow: rgb(76 201 160 / 0.2);
   --color-destructive: #f2796f;
 }
@@ -1063,4 +1063,58 @@
   main .grid > article {
     animation: none;
   }
+}
+
+/* ---- identity layer: a researcher's marked page ---- */
+:root {
+  --marker: #f8e23a;
+}
+:root[data-theme='dark'] {
+  --marker: #7d6f0c;
+}
+::selection {
+  background: var(--marker);
+  color: var(--color-text);
+}
+
+@layer components {
+  /* the signature: page titles are marked like a line worth remembering */
+  main h1 {
+    text-decoration: underline;
+    text-decoration-color: var(--marker);
+    text-decoration-thickness: 0.26em;
+    text-underline-offset: -0.04em;
+    text-decoration-skip-ink: none;
+  }
+  main article:hover :is(h2, h3) {
+    text-decoration: underline;
+    text-decoration-color: var(--marker);
+    text-decoration-thickness: 0.2em;
+    text-underline-offset: 0.12em;
+  }
+
+  /* the current page gets a marker stroke instead of a pill */
+  header nav span[aria-hidden='true'] {
+    top: auto;
+    bottom: 0;
+    height: 3px;
+    border-radius: 0;
+    background: var(--marker);
+  }
+
+  /* journal-like edges */
+  .btn {
+    border-radius: 0.6rem;
+  }
+  footer > div:last-child {
+    border-top: 3px double var(--color-border);
+  }
+}
+
+/* these override utility classes, so they sit outside the layers */
+main .rounded-3xl {
+  border-radius: 0.875rem;
+}
+main .depth-1 {
+  box-shadow: none;
 }

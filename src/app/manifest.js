@@ -5,7 +5,7 @@ export default function manifest() {
     description: 'A Bangladeshi platform for history, literature, and thoughtful discourse. Publish under your own name, with sources.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#eef2ee',
+    background_color: '#f3f0e7',
     theme_color: '#0a3b2c',
     icons: [
       { src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
