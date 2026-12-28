@@ -42,7 +42,7 @@ export default function AuthorCard({ author }) {
           {author.affiliation && (
             <p lang="bn" className="mt-1.5 flex items-center gap-2 text-sm text-text-muted">
               <IconAffiliation size={18} className="shrink-0 text-accent" />
-              {author.affiliation}
+              {[author.affiliation, author.major].filter(Boolean).join(' · ')}
             </p>
           )}
 

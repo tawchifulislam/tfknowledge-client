@@ -255,6 +255,12 @@ Add|যোগ করুন
 Original record (primary)|মূল দলিল (প্রাথমিক সূত্র)
 Where did your information come from?|আপনার তথ্য কোথা থেকে এসেছে?
 ＋ Summary, tags and more (optional)|＋ সারাংশ, ট্যাগ ও অন্যান্য (ঐচ্ছিক)
+Subject or major|বিষয় বা মেজর
+History, Bangla, Political science|ইতিহাস, বাংলা, রাষ্ট্রবিজ্ঞান
+optional|ঐচ্ছিক
+Separate with commas. Up to 8.|কমা দিয়ে লিখুন, সর্বোচ্চ ৮টি।
+Save profile|প্রোফাইল সংরক্ষণ
+Saving…|সংরক্ষণ হচ্ছে…
 `;
 
 export default words;

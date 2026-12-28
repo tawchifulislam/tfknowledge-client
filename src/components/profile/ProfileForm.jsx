@@ -16,7 +16,7 @@ import {
   IconResearching,
 } from '@/components/shared/icons';
 
-const LIMITS = { fullName: 80, bio: 300, affiliation: 120, currentlyResearching: 200 };
+const LIMITS = { fullName: 80, bio: 300, affiliation: 120, major: 80, currentlyResearching: 200 };
 
 export default function ProfileForm({ initial, defaults }) {
   const router = useRouter();
@@ -25,6 +25,7 @@ export default function ProfileForm({ initial, defaults }) {
     photo: initial?.photo ?? null,
     bio: initial?.bio || '',
     affiliation: initial?.affiliation || '',
+    major: initial?.major || '',
     interests: (initial?.interests || []).join(', '),
     currentlyResearching: initial?.currentlyResearching || '',
   });
@@ -68,6 +69,7 @@ export default function ProfileForm({ initial, defaults }) {
         photo: values.photo,
         bio: values.bio,
         affiliation: values.affiliation,
+        major: values.major,
         interests: interestList,
         currentlyResearching: values.currentlyResearching,
       });
@@ -163,6 +165,18 @@ export default function ProfileForm({ initial, defaults }) {
           maxLength={LIMITS.affiliation}
           onChange={e => set('affiliation', e.target.value)}
           placeholder="University, school, organisation, or Independent researcher"
+          className="field"
+        />
+      </Field>
+
+      <Field label="Subject or major" optional>
+        <input
+          type="text"
+          lang="bn"
+          value={values.major}
+          maxLength={LIMITS.major}
+          onChange={e => set('major', e.target.value)}
+          placeholder="History, Bangla, Political science"
           className="field"
         />
       </Field>

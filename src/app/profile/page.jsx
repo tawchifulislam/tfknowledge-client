@@ -100,12 +100,12 @@ export default function ProfilePage() {
       </div>
 
       {profile && (
-        <div className="mt-6 space-y-3 text-sm">
+        <div className="mt-4 space-y-3 text-sm sm:pl-24">
           {profile.bio && <p lang="bn" className="text-text">{profile.bio}</p>}
           {profile.affiliation && (
             <p lang="bn" className="flex items-center gap-2 text-text-muted">
               <IconAffiliation size={18} className="text-accent" />
-              {profile.affiliation}
+              {[profile.affiliation, profile.major].filter(Boolean).join(' · ')}
             </p>
           )}
           {profile.currentlyResearching && (

@@ -55,7 +55,7 @@ export default async function ReaderPage({ params }) {
             {profile.affiliation && (
               <p lang="bn" className="mt-2 flex items-center justify-center gap-2 text-sm text-text-muted sm:justify-start">
                 <IconAffiliation size={18} className="text-accent" />
-                {profile.affiliation}
+                {[profile.affiliation, profile.major].filter(Boolean).join(' · ')}
               </p>
             )}
 
