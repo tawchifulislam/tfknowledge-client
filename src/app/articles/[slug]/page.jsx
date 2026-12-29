@@ -154,12 +154,8 @@ export default async function SinglePostPage({ params }) {
           )}
         </article>
 
-        {post.kind === 'research' && (
-          <>
-            <ResearchInfo research={post.research} language={language} />
-            <AuthorCard author={post.author} />
-          </>
-        )}
+        <ResearchInfo research={post.research} language={language} />
+        {post.kind === 'research' && <AuthorCard author={post.author} />}
 
         <PostEngagement postId={post._id} />
       </Container>

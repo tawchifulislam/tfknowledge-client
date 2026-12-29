@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Readiness, { firstLines } from '@/components/shared/Readiness';
+import SourcesEditor from '@/components/research/SourcesEditor';
 import { toast } from 'sonner';
 import { IconImage, IconClose, IconSpinner } from '@/components/shared/icons';
 import { uploadImage } from '@/lib/uploadImage';
@@ -14,6 +15,7 @@ const emptyValues = {
   title: '',
   excerpt: '',
   tags: '',
+  sources: [],
   content: '',
   coverImage: null,
   language: 'bn',
@@ -112,6 +114,9 @@ export default function PostForm({
       excerpt: values.excerpt.trim() || firstLines(values.content),
       content: values.content,
       coverImage: values.coverImage,
+      sources: (values.sources || [])
+        .filter(s => s.title.trim())
+        .map(s => ({ title: s.title.trim(), url: s.url || '', kind: s.kind })),
       language: values.language,
       tags: values.tags
         .split(',')
@@ -214,6 +219,14 @@ export default function PostForm({
           </label>
         )}
       </div>
+
+      <section className="space-y-3 rounded-2xl border border-border bg-surface p-4">
+        <div>
+          <h2 className="font-display text-xl text-text">Sources</h2>
+          <p className="text-sm text-text-muted">Where did your information come from?</p>
+        </div>
+        <SourcesEditor sources={values.sources || []} onChange={sources => setValues(old => ({ ...old, sources }))} />
+      </section>
 
       <Readiness
         title="Before you publish"

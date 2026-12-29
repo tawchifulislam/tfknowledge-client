@@ -74,6 +74,7 @@ function EditPost() {
               title: post.title,
               excerpt: post.excerpt,
               tags: (post.tags || []).join(', '),
+              sources: post.research?.sources || [],
               content: post.content,
               coverImage: post.coverImage,
               language: post.language || 'bn',
