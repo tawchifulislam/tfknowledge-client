@@ -353,6 +353,9 @@ Short quotations with credit and a link are welcome. Ask the author and us befor
 Changes and contact|পরিবর্তন ও যোগাযোগ
 We may update these terms. Questions: thirstyforknowledge26@gmail.com.|শর্তাবলি হালনাগাদ হতে পারে। প্রশ্ন থাকলে: thirstyforknowledge26@gmail.com
 Contact|যোগাযোগ
+Read the article|প্রবন্ধটি পড়ুন
+Article link (optional)|প্রবন্ধের লিংক (ঐচ্ছিক)
+Save link|লিংক রাখুন
 `;
 
 export default words;

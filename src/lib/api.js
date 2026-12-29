@@ -157,10 +157,10 @@ export const createTopicRequest = (title, reason) =>
 export const deleteTopicRequest = id =>
   request(`/api/topic-requests/${id}`, { method: 'DELETE', auth: true });
 
-export const updateTopicStatus = (id, status) =>
+export const updateTopicStatus = (id, status, articleUrl) =>
   request(`/api/topic-requests/${id}/status`, {
     method: 'PATCH',
-    body: { status },
+    body: { status, articleUrl },
     auth: true,
   });
 

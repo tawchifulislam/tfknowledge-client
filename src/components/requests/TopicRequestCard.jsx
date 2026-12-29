@@ -1,6 +1,7 @@
 'use client';
 
 import TopicClaim from './TopicClaim';
+import TopicArticle from './TopicArticle';
 import { useState } from 'react';
 import { IconUp, IconDown, IconTrash } from '@/components/shared/icons';
 import { toast } from 'sonner';
@@ -171,6 +172,7 @@ export default function TopicRequestCard({ topic, onDeleted }) {
           {topic.requestedByName} &middot; {timeAgo(topic.createdAt)}
         </p>
         <TopicClaim topic={topic} status={status} />
+        <TopicArticle topic={topic} status={status} />
       </div>
 
       <ConfirmDialog
