@@ -7,15 +7,20 @@ import { toast } from 'sonner';
 import { claimTopic, releaseTopic } from '@/lib/api';
 import { useSession } from '@/lib/auth-client';
 
+const link = 'cursor-pointer text-sm text-text-muted underline-offset-4 hover:underline';
+
 // One reader at a time can reserve a topic for seven days and write it.
-export default function TopicClaim({ topic }) {
+export default function TopicClaim({ topic, status }) {
   const { data: session } = useSession();
   const router = useRouter();
   const [claim, setClaim] = useState(topic.claim);
   const [busy, setBusy] = useState(false);
+  const [now] = useState(() => Date.now());
   const isAdmin = session?.user?.role === 'admin';
+  const mine = Boolean(claim?.mine);
 
-  if (topic.status === 'written') return null;
+  // an editor's "written" or "in progress" mark closes the topic to new writers
+  if (status === 'written' || (status === 'in-progress' && !claim)) return null;
 
   const run = async action => {
     setBusy(true);
@@ -35,47 +40,49 @@ export default function TopicClaim({ topic }) {
     });
   const release = () => run(async () => setClaim((await releaseTopic(topic._id)).claim));
 
-  let body;
-  if (claim && !claim.mine) {
-    body = (
-      <p className="flex flex-wrap gap-1 text-sm text-accent">
-        <span>Being researched by</span>
-        <span lang="bn" className="font-medium">{claim.name}</span>
-        {isAdmin && (
-          <button type="button" onClick={release} disabled={busy} className="ml-2 cursor-pointer text-text-muted underline">
-            Release
+  if (!claim) {
+    if (isAdmin) return null;
+    return (
+      <div className="mt-3">
+        {session ? (
+          <button id={`claim-${topic._id}`} type="button" onClick={write} disabled={busy} className="btn btn-ghost btn-sm">
+            I will write this
           </button>
-        )}
-      </p>
-    );
-  } else if (!session) {
-    body = (
-      <Link href="/sign-in" className="text-sm text-accent hover:underline">
-        Sign in to write this
-      </Link>
-    );
-  } else if (isAdmin) {
-    return null;
-  } else {
-    body = (
-      <div className="flex flex-wrap items-center gap-3">
-        <button id={`claim-${topic._id}`} type="button" onClick={write} disabled={busy} className="btn btn-ghost btn-sm">
-          {claim ? 'Continue writing' : 'I will write this'}
-        </button>
-        {claim && (
-          <>
-            <span className="flex gap-1 text-xs text-text-muted">
-              <span>Reserved for you until</span>
-              <span>{new Date(claim.until).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span>
-            </span>
-            <button type="button" onClick={release} disabled={busy} className="cursor-pointer text-sm text-text-muted underline">
-              Release
-            </button>
-          </>
+        ) : (
+          <Link href="/sign-in" className="text-sm text-accent hover:underline">
+            Sign in to write this
+          </Link>
         )}
       </div>
     );
   }
 
-  return <div className="mt-3">{body}</div>;
+  const daysLeft = Math.max(1, Math.ceil((new Date(claim.until).getTime() - now) / 86400000));
+
+  return (
+    <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-accent-soft px-3 py-2.5">
+      <div className="min-w-0">
+        <p className="flex flex-wrap gap-1 text-sm font-medium text-accent">
+          <span>{mine ? 'Reserved for you' : 'Being researched by'}</span>
+          {!mine && <span lang="bn">{claim.name}</span>}
+        </p>
+        <p className="flex gap-1 text-xs text-text-muted">
+          <span>{daysLeft}</span>
+          <span>days left</span>
+        </p>
+      </div>
+      {(mine || isAdmin) && (
+        <div className="flex items-center gap-4">
+          <button type="button" onClick={release} disabled={busy} className={link}>
+            Release
+          </button>
+          {mine && (
+            <button id={`claim-${topic._id}`} type="button" onClick={write} disabled={busy} className="btn btn-primary btn-sm">
+              Continue writing
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
 }

@@ -170,7 +170,7 @@ export default function TopicRequestCard({ topic, onDeleted }) {
         <p className="mt-2 text-xs text-text-muted">
           {topic.requestedByName} &middot; {timeAgo(topic.createdAt)}
         </p>
-        <TopicClaim topic={topic} />
+        <TopicClaim topic={topic} status={status} />
       </div>
 
       <ConfirmDialog

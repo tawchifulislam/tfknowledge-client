@@ -288,6 +288,10 @@ Release|ছেড়ে দিন
 Reserved for you until|আপনার জন্য সংরক্ষিত
 Being researched by|গবেষণা করছেন
 Sign in to write this|লিখতে সাইন ইন করুন
+Citations|তথ্যসূত্র
+Information pages|তথ্য পাতা
+Reserved for you|আপনার জন্য সংরক্ষিত
+days left|দিন বাকি
 `;
 
 export default words;
