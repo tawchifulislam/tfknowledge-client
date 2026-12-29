@@ -8,17 +8,10 @@ export default function Curtain() {
 
   return (
     <div className="intro" aria-hidden="true" data-no-translate onClick={skip}>
-      <div className="intro-iris" />
-      <div className="intro-stage">
-        <div className="intro-drop" />
-        <div className="intro-ripple" />
-        <div className="intro-ripple" />
-        <div className="intro-ripple" />
-        <div className="intro-brand">
-          <img src="/images/tfk-mark-dark.svg" alt="" width={128} height={128} />
-          <span>Thirsty for Knowledge</span>
-        </div>
-        <span className="intro-skip">Tap to skip</span>
+      <div className="intro-brand">
+        <img src="/images/tfk-mark-dark.svg" alt="" width={104} height={104} />
+        <span>Thirsty for Knowledge</span>
+        <div className="intro-line" />
       </div>
     </div>
   );

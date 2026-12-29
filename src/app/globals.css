@@ -471,65 +471,23 @@
   }
 
   /* ---- first visit: the opening on the home page ----
-     A drop falls into still water, the ripples wake the lamp, the name
-     appears, and the screen opens. Pure CSS, 3.8s, once per browser session,
-     only when the head script sets data-curtain="play". */
+     Mark, name and a thin line, then the sheet lifts away. Only opacity and
+     transform move, so it stays smooth on slow phones. 2.8s, once per browser
+     session, only when the head script sets data-curtain="play". */
   .intro {
     position: fixed;
     inset: 0;
     z-index: 200;
     display: none;
-    overflow: hidden;
+    place-items: center;
+    background: #07261c;
+    color: #eef4f0;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
   html[data-curtain='play'] .intro {
-    display: block;
-    animation: intro-gone 0.01s linear 3.8s forwards;
-  }
-  .intro-iris {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    box-shadow: 0 0 0 200vmax #07261c;
-    animation: intro-open 0.9s cubic-bezier(0.7, 0, 0.25, 1) 2.9s forwards;
-  }
-  .intro-stage {
-    position: absolute;
-    inset: 0;
     display: grid;
-    place-items: center;
-    color: #eef4f0;
-    animation: intro-out 0.4s ease-in 2.75s forwards;
-  }
-  .intro-stage > * {
-    grid-area: 1 / 1;
-  }
-  .intro-drop {
-    width: 0.7rem;
-    height: 0.95rem;
-    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-    background: #9fe8c8;
-    opacity: 0;
-    animation: intro-fall 0.75s cubic-bezier(0.55, 0, 0.9, 0.55) 0.1s forwards;
-  }
-  .intro-ripple {
-    width: min(34rem, 92vmin);
-    aspect-ratio: 1;
-    border: 1px solid #7fd8b4;
-    border-radius: 50%;
-    opacity: 0;
-    animation: intro-ripple 1.8s cubic-bezier(0.2, 0.6, 0.3, 1) 0.85s forwards;
-  }
-  .intro-ripple:nth-of-type(3) {
-    animation-delay: 1.15s;
-  }
-  .intro-ripple:nth-of-type(4) {
-    animation-delay: 1.45s;
+    animation: intro-lift 0.7s cubic-bezier(0.76, 0, 0.24, 1) 2.1s forwards;
   }
   .intro-brand {
     display: flex;
@@ -538,99 +496,62 @@
     gap: 1.25rem;
     padding: 0 1.5rem;
     text-align: center;
+    animation: intro-out 0.35s ease-in 1.9s forwards;
+  }
+  .intro-brand > * {
+    opacity: 0;
+    animation: intro-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   .intro-brand img {
-    width: clamp(5rem, 22vmin, 8rem);
+    width: clamp(4.5rem, 18vmin, 6.5rem);
     height: auto;
-    opacity: 0;
-    animation: intro-wake 0.9s var(--ease-out-soft) 0.95s forwards;
+    animation-delay: 0.1s;
   }
   .intro-brand span {
     font-family: var(--font-display);
-    font-size: clamp(1.35rem, 6vmin, 2.25rem);
-    opacity: 0;
-    animation: intro-name 1s var(--ease-out-soft) 1.5s forwards;
+    font-size: clamp(1.25rem, 5.5vmin, 1.875rem);
+    animation-delay: 0.3s;
   }
-  .intro-skip {
-    position: absolute;
-    bottom: calc(1.5rem + env(safe-area-inset-bottom));
-    font-size: 0.75rem;
-    color: #eef4f0;
-    opacity: 0;
-    align-self: end;
-    justify-self: center;
-    animation: intro-hint 0.5s ease-out 0.8s forwards;
+  .intro-brand .intro-line {
+    width: min(11rem, 45vw);
+    height: 2px;
+    background: rgb(127 216 180 / 0.25);
+    overflow: hidden;
+    animation-delay: 0.45s;
   }
-  @keyframes intro-fall {
-    0% {
-      opacity: 0;
-      translate: 0 -38vh;
-    }
-    25% {
-      opacity: 1;
-    }
-    92% {
-      opacity: 1;
-      translate: 0 0;
-      scale: 1;
-    }
-    100% {
-      opacity: 0;
-      scale: 2 0.4;
-    }
+  .intro-line::after {
+    content: '';
+    display: block;
+    height: 100%;
+    background: #7fd8b4;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: intro-fill 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.55s forwards;
   }
-  @keyframes intro-ripple {
-    from {
-      opacity: 0.7;
-      scale: 0.03;
-    }
-    to {
-      opacity: 0;
-      scale: 1;
-    }
-  }
-  @keyframes intro-wake {
+  @keyframes intro-rise {
     from {
       opacity: 0;
-      scale: 0.8;
-      filter: brightness(0.3);
+      transform: translateY(0.75rem);
     }
     to {
       opacity: 1;
-      scale: 1;
-      filter: brightness(1) drop-shadow(0 0 2rem rgb(255 230 0 / 0.5));
+      transform: none;
     }
   }
-  @keyframes intro-name {
-    from {
-      opacity: 0;
-      letter-spacing: 0.2em;
-      filter: blur(6px);
-    }
+  @keyframes intro-fill {
     to {
-      opacity: 1;
-      letter-spacing: 0.02em;
-      filter: blur(0);
-    }
-  }
-  @keyframes intro-hint {
-    to {
-      opacity: 0.5;
+      transform: scaleX(1);
     }
   }
   @keyframes intro-out {
     to {
       opacity: 0;
+      transform: translateY(-1rem);
     }
   }
-  @keyframes intro-open {
+  @keyframes intro-lift {
     to {
-      width: 260vmax;
-      height: 260vmax;
-    }
-  }
-  @keyframes intro-gone {
-    to {
+      transform: translateY(-100%);
       visibility: hidden;
     }
   }
