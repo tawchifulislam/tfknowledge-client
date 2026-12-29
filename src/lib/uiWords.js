@@ -357,6 +357,63 @@ Read the article|প্রবন্ধটি পড়ুন
 Article link (optional)|প্রবন্ধের লিংক (ঐচ্ছিক)
 Save link|লিংক রাখুন
 Edit link|লিংক সম্পাদনা
+Edit article|প্রবন্ধ সম্পাদনা
+Article updated.|প্রবন্ধ হালনাগাদ হয়েছে।
+Oldest submissions first. Open one to read it, then approve it or send it back with a note.|পুরনো জমা আগে। খুলে পড়ুন, তারপর অনুমোদন দিন বা মন্তব্যসহ ফেরত পাঠান।
+Nothing is waiting for review.|পর্যালোচনার জন্য কিছু অপেক্ষায় নেই।
+Sent|পাঠানো
+This submission could not be loaded.|জমা দেওয়া লেখাটি আনা যায়নি।
+Back to the queue|তালিকায় ফিরুন
+What should the author change?|লেখক কী বদলাবেন?
+Edit first|আগে সম্পাদনা করুন
+Request changes|সংশোধন চান
+Approve|অনুমোদন
+Approve and publish|অনুমোদন ও প্রকাশ
+This article is not waiting for review any more.|লেখাটি আর পর্যালোচনার অপেক্ষায় নেই।
+Published under the author’s name.|লেখকের নামে প্রকাশিত হয়েছে।
+Write a note so the author knows what to change.|কী বদলাতে হবে তা লেখককে লিখে জানান।
+Sent back to the author.|লেখকের কাছে ফেরত পাঠানো হয়েছে।
+No articles yet.|এখনো কোনো প্রবন্ধ নেই।
+Review submission|জমা দেওয়া লেখা পর্যালোচনা
+View article|প্রবন্ধ দেখুন
+Delete article|প্রবন্ধ মুছুন
+Delete this article?|প্রবন্ধটি মুছবেন?
+The article and all of its comments and likes will be permanently deleted.|প্রবন্ধ ও এর সব মন্তব্য এবং পছন্দ স্থায়ীভাবে মুছে যাবে।
+Article deleted.|প্রবন্ধ মুছে ফেলা হয়েছে।
+Article published.|প্রবন্ধ প্রকাশিত হয়েছে।
+Draft saved.|খসড়া সংরক্ষিত।
+You do not have access to this page.|এই পেজে আপনার প্রবেশাধিকার নেই।
+Save as draft|খসড়া হিসেবে রাখুন
+Summary (left empty, the first lines are used)|সারাংশ (খালি রাখলে প্রথম লাইনগুলো নেওয়া হবে)
+Summary (optional)|সারাংশ (ঐচ্ছিক)
+Up to 3 tags, separated by commas|সর্বোচ্চ ৩টি ট্যাগ, কমা দিয়ে
+Before you publish|প্রকাশের আগে
+of|/
+A title and some text are required.|শিরোনাম ও কিছু লেখা আবশ্যক।
+Please keep to 3 tags.|সর্বোচ্চ ৩টি ট্যাগ দিন।
+Uploading...|আপলোড হচ্ছে...
+Add a cover image|কভার ছবি দিন
+Title|শিরোনাম
+Text|লেখা
+Cover image|কভার ছবি
+Write your article here...|এখানে আপনার প্রবন্ধ লিখুন...
+Bold|মোটা
+Italic|বাঁকা
+Heading|শিরোনাম রীতি
+Subheading|উপশিরোনাম
+Bulleted list|বুলেট তালিকা
+Numbered list|নম্বর তালিকা
+Quote|উদ্ধৃতি
+Link|লিংক
+Insert image|ছবি যোগ করুন
+Undo|পূর্বাবস্থা
+Redo|আবার করুন
+Add a title before saving.|সংরক্ষণের আগে শিরোনাম দিন।
+Source links must start with https://|সূত্রের লিংক https:// দিয়ে শুরু হতে হবে
+Sent for review. You will see the decision here.|পর্যালোচনায় পাঠানো হয়েছে। সিদ্ধান্ত এখানে দেখবেন।
+Looking good. Send it whenever you are ready.|ভালো হয়েছে। প্রস্তুত হলে পাঠান।
+Publish|প্রকাশ করুন
+Update|হালনাগাদ করুন
 `;
 
 export default words;
