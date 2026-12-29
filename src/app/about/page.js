@@ -10,12 +10,20 @@ const content = {
       "A calm place for carefully written history and literature, where ideas are discussed openly and claims can be checked."
     ],
     [
-      "What we publish",
-      "Articles and research with sources, so readers can judge the evidence themselves."
+      "Who runs it",
+      "Thirsty for Knowledge is run from Bangladesh by its editorial team. Readers write under their own names."
     ],
     [
-      "Who writes",
-      "Our editors and readers. Sign in and you can submit work under your own name."
+      "How we publish",
+      "An editor reads every reader submission before it appears. Sources are shown with the article."
+    ],
+    [
+      "Corrections",
+      "Found a mistake? Email us the link and your source. We check it and correct the article if needed.",
+      [
+        "Report a mistake",
+        "mailto:thirstyforknowledge26@gmail.com?subject=Correction"
+      ]
     ]
   ]
 };

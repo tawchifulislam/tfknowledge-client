@@ -35,6 +35,7 @@ export default async function sitemap() {
     { url: `${SITE_URL}/articles`, changeFrequency: 'daily', priority: 0.9 },
     { url: `${SITE_URL}/requests`, changeFrequency: 'daily', priority: 0.6 },
     { url: `${SITE_URL}/about`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${SITE_URL}/contact`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/guidelines`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/terms`, changeFrequency: 'yearly', priority: 0.3 },

@@ -39,13 +39,14 @@ const motto = 'মুক্তচিন্তায় জ্ঞানচর্�
 const pages = [
   { href: '/about', label: 'About' },
   { href: '/guidelines', label: 'Writing guidelines' },
+  { href: '/contact', label: 'Contact' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },
 ];
 
 const groups = [
-  ['Platform', pages.slice(0, 2)],
-  ['Policies', pages.slice(2)],
+  ['Platform', pages.slice(0, 3)],
+  ['Policies', pages.slice(3)],
 ];
 
 export default function Footer() {

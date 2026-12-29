@@ -292,6 +292,67 @@ Citations|তথ্যসূত্র
 Information pages|তথ্য পাতা
 Reserved for you|আপনার জন্য সংরক্ষিত
 days left|দিন বাকি
+Contact us|যোগাযোগ করুন
+Write to us at thirstyforknowledge26@gmail.com.|আমাদের লিখুন: thirstyforknowledge26@gmail.com
+General|সাধারণ
+Questions, ideas and feedback about the site.|সাইট নিয়ে প্রশ্ন, প্রস্তাব ও মতামত।
+Send an email|ইমেইল পাঠান
+Report a mistake|ভুল জানান
+Send the article link, the wrong line and your source. That is all we need.|প্রবন্ধের লিংক, ভুল লাইনটি ও আপনার সূত্র পাঠান। এটুকুই যথেষ্ট।
+Send an email|ইমেইল পাঠান
+Your data|আপনার তথ্য
+Ask us to correct or delete your account or content. Write from the email you sign in with.|আপনার অ্যাকাউন্ট বা লেখা সংশোধন কিংবা মুছতে অনুরোধ করুন। যে ইমেইলে সাইন ইন করেন সেখান থেকে লিখুন।
+Send an email|ইমেইল পাঠান
+About us|আমাদের পরিচিতি
+A Bangladeshi platform for history, literature and free-thinking discussion.|ইতিহাস, সাহিত্য ও মুক্তচিন্তার আলোচনার জন্য একটি বাংলাদেশি প্ল্যাটফর্ম।
+Purpose|উদ্দেশ্য
+A calm place for carefully written history and literature, where ideas are discussed openly and claims can be checked.|যত্ন করে লেখা ইতিহাস ও সাহিত্যের একটি শান্ত জায়গা, যেখানে খোলামনে আলোচনা হয় এবং দাবি যাচাই করা যায়।
+Who runs it|কারা পরিচালনা করেন
+Thirsty for Knowledge is run from Bangladesh by its editorial team. Readers write under their own names.|Thirsty for Knowledge বাংলাদেশ থেকে সম্পাদকীয় দল পরিচালনা করে। পাঠকেরা নিজের নামে লেখেন।
+How we publish|কীভাবে প্রকাশ হয়
+An editor reads every reader submission before it appears. Sources are shown with the article.|প্রকাশের আগে সম্পাদক পাঠকের প্রতিটি লেখা পড়েন। সূত্র প্রবন্ধের সাথে দেখানো হয়।
+Corrections|সংশোধন
+Found a mistake? Email us the link and your source. We check it and correct the article if needed.|ভুল চোখে পড়লে লিংক ও সূত্র ইমেইল করুন। আমরা যাচাই করে প্রয়োজনে সংশোধন করি।
+Report a mistake|ভুল জানান
+Privacy policy|গোপনীয়তা নীতি
+What we collect, why we keep it and the choices you have.|আমরা কী তথ্য নিই, কেন রাখি এবং আপনার কী কী সুযোগ আছে।
+Signing in|সাইন ইন
+You sign in with Google. We receive your name, email address and profile photo. We never see your Google password.|আপনি Google দিয়ে সাইন ইন করেন। আমরা আপনার নাম, ইমেইল ও ছবি পাই। আপনার Google পাসওয়ার্ড আমরা কখনো দেখি না।
+What you add|আপনি যা যোগ করেন
+Profile details, articles, sources, images, comments, reactions, topic requests, votes and topic reservations.|প্রোফাইলের তথ্য, প্রবন্ধ, সূত্র, ছবি, মন্তব্য, প্রতিক্রিয়া, বিষয়ের অনুরোধ, ভোট ও বিষয় সংরক্ষণ।
+What others see|অন্যরা যা দেখেন
+Your public profile, published articles, comments, badges and name on a reserved topic. Your email address is not shown on your public page.|আপনার পাবলিক প্রোফাইল, প্রকাশিত লেখা, মন্তব্য, ব্যাজ ও সংরক্ষিত বিষয়ে আপনার নাম। পাবলিক পেজে ইমেইল দেখানো হয় না।
+Reading activity|পড়ার হিসাব
+For signed-in readers we record articles started and finished, to award badges.|ব্যাজ দেওয়ার জন্য সাইন ইন করা পাঠকের পড়া শুরু ও শেষ করা লেখার হিসাব রাখা হয়।
+On your device|আপনার ডিভাইসে
+A sign-in cookie, your theme, language, text size, unfinished drafts and your basic account details so the page loads without flicker.|সাইন ইন কুকি, থিম, ভাষা, লেখার আকার, অসমাপ্ত খসড়া এবং পেজ স্থিরভাবে লোড হতে আপনার অ্যাকাউন্টের মৌলিক তথ্য।
+Services we use|যেসব সেবা ব্যবহার করি
+Google for sign-in, Vercel and Render for hosting, Cloudinary for images and MongoDB for the database. Your network address is used to limit abuse.|সাইন ইনে Google, হোস্টিংয়ে Vercel ও Render, ছবিতে Cloudinary এবং ডাটাবেসে MongoDB। অপব্যবহার ঠেকাতে আপনার নেটওয়ার্ক ঠিকানা ব্যবহার হয়।
+No selling or ads|বিক্রি বা বিজ্ঞাপন নেই
+We do not sell your information or use advertising trackers.|আমরা আপনার তথ্য বিক্রি করি না এবং বিজ্ঞাপনের ট্র্যাকার ব্যবহার করি না।
+Your choices|আপনার সুযোগ
+Edit your profile at any time. To access or delete your data, email thirstyforknowledge26@gmail.com.|যেকোনো সময় প্রোফাইল সম্পাদনা করতে পারেন। তথ্য জানতে বা মুছতে ইমেইল করুন: thirstyforknowledge26@gmail.com
+Terms of use|ব্যবহারের শর্তাবলি
+By using Thirsty for Knowledge you agree to these terms.|Thirsty for Knowledge ব্যবহার করলে আপনি এই শর্তগুলো মেনে নিচ্ছেন।
+Your account|আপনার অ্যাকাউন্ট
+Give accurate profile details. You are responsible for activity under your account.|প্রোফাইলে সঠিক তথ্য দিন। আপনার অ্যাকাউন্টের কার্যকলাপের দায় আপনার।
+Your writing|আপনার লেখা
+You keep the rights to your work and allow us to publish, display and share it on this site and its pages.|লেখার স্বত্ব আপনার থাকে। আপনি আমাদের তা এই সাইট ও এর পেজগুলোতে প্রকাশ, প্রদর্শন ও শেয়ারের অনুমতি দেন।
+Your responsibility|আপনার দায়
+Submit only your own work, cite sources honestly and use images you have the right to use.|শুধু নিজের লেখা দিন, সততার সাথে সূত্র উল্লেখ করুন এবং অনুমোদিত ছবি ব্যবহার করুন।
+Not allowed|যা করা যাবে না
+Copying others, false claims presented as fact, hate, harassment, spam or anything unlawful.|অন্যের লেখা নকল, মিথ্যাকে সত্য বলে উপস্থাপন, ঘৃণা, হয়রানি, স্প্যাম বা বেআইনি কিছু।
+Review and removal|পর্যালোচনা ও অপসারণ
+Editors may accept, return, edit for correction, or remove content, and may restrict accounts that break these terms.|সম্পাদক লেখা গ্রহণ, ফেরত, সংশোধন বা অপসারণ করতে পারেন এবং শর্ত ভাঙলে অ্যাকাউন্ট সীমিত করতে পারেন।
+Topic reservations|বিষয় সংরক্ষণ
+A reserved topic is held for seven days unless the article is submitted.|লেখা জমা না দিলে সংরক্ষিত বিষয় সাত দিন আপনার নামে থাকে।
+Opinions and accuracy|মতামত ও নির্ভুলতা
+Articles reflect their authors’ views. We try to be accurate but cannot guarantee it.|প্রবন্ধের মত লেখকের নিজের। আমরা নির্ভুল থাকার চেষ্টা করি, তবে নিশ্চয়তা দিতে পারি না।
+Reusing content|লেখা ব্যবহার
+Short quotations with credit and a link are welcome. Ask the author and us before republishing in full.|নাম ও লিংকসহ ছোট উদ্ধৃতি দেওয়া যাবে। পুরো লেখা প্রকাশের আগে লেখক ও আমাদের অনুমতি নিন।
+Changes and contact|পরিবর্তন ও যোগাযোগ
+We may update these terms. Questions: thirstyforknowledge26@gmail.com.|শর্তাবলি হালনাগাদ হতে পারে। প্রশ্ন থাকলে: thirstyforknowledge26@gmail.com
+Contact|যোগাযোগ
 `;
 
 export default words;

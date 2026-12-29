@@ -88,7 +88,7 @@ try{if(location.pathname==='/'&&!sessionStorage.getItem('tfk-curtain')&&!matchMe
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="bn"
+      lang="en"
       suppressHydrationWarning
       className={`${tiro.variable} ${inter.variable} ${notoSerifBengali.variable} ${notoSansBengali.variable}`}
     >

@@ -3,27 +3,39 @@ import InfoPage from '@/components/layout/InfoPage';
 const content = {
   "slug": "privacy",
   "title": "Privacy policy",
-  "intro": "What information we keep and why.",
+  "intro": "What we collect, why we keep it and the choices you have.",
   "sections": [
     [
-      "Account",
-      "When you sign in with Google we receive basic details such as your name, email and photo."
+      "Signing in",
+      "You sign in with Google. We receive your name, email address and profile photo. We never see your Google password."
     ],
     [
       "What you add",
-      "Profile, articles, comments, reactions and topic requests. Published work and public profiles are visible to everyone."
+      "Profile details, articles, sources, images, comments, reactions, topic requests, votes and topic reservations."
+    ],
+    [
+      "What others see",
+      "Your public profile, published articles, comments, badges and name on a reserved topic. Your email address is not shown on your public page."
     ],
     [
       "Reading activity",
-      "For signed-in readers we record which articles were started and finished."
+      "For signed-in readers we record articles started and finished, to award badges."
     ],
     [
-      "Stored in your browser",
-      "Sign-in cookies, theme, text size and unfinished drafts."
+      "On your device",
+      "A sign-in cookie, your theme, language, text size, unfinished drafts and your basic account details so the page loads without flicker."
     ],
     [
-      "Your rights",
-      "To have your data corrected or deleted, message our Facebook page."
+      "Services we use",
+      "Google for sign-in, Vercel and Render for hosting, Cloudinary for images and MongoDB for the database. Your network address is used to limit abuse."
+    ],
+    [
+      "No selling or ads",
+      "We do not sell your information or use advertising trackers."
+    ],
+    [
+      "Your choices",
+      "Edit your profile at any time. To access or delete your data, email thirstyforknowledge26@gmail.com."
     ]
   ]
 };
