@@ -282,6 +282,12 @@ I am an independent researcher|আমি স্বাধীন গবেষক
 Independent Researcher|স্বাধীন গবেষক
 University, school or organisation|বিশ্ববিদ্যালয়, বিদ্যালয় বা প্রতিষ্ঠান
 Editor|সম্পাদক
+I will write this|আমি লিখব
+Continue writing|লেখা চালিয়ে যান
+Release|ছেড়ে দিন
+Reserved for you until|আপনার জন্য সংরক্ষিত
+Being researched by|গবেষণা করছেন
+Sign in to write this|লিখতে সাইন ইন করুন
 `;
 
 export default words;

@@ -1,5 +1,6 @@
 'use client';
 
+import TopicClaim from './TopicClaim';
 import { useState } from 'react';
 import { IconUp, IconDown, IconTrash } from '@/components/shared/icons';
 import { toast } from 'sonner';
@@ -117,7 +118,7 @@ export default function TopicRequestCard({ topic, onDeleted }) {
 
       <div className="min-w-0 flex-1 py-1">
         <div className="flex items-start justify-between gap-2">
-          <h3 lang="bn" className="break-words font-display text-lg text-text">
+          <h3 lang="bn" onClick={() => document.getElementById(`claim-${topic._id}`)?.click()} className="cursor-pointer break-words font-display text-lg text-text">
             {topic.title}
           </h3>
 
@@ -169,6 +170,7 @@ export default function TopicRequestCard({ topic, onDeleted }) {
         <p className="mt-2 text-xs text-text-muted">
           {topic.requestedByName} &middot; {timeAgo(topic.createdAt)}
         </p>
+        <TopicClaim topic={topic} />
       </div>
 
       <ConfirmDialog
