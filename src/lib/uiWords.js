@@ -356,6 +356,7 @@ Contact|যোগাযোগ
 Read the article|প্রবন্ধটি পড়ুন
 Article link (optional)|প্রবন্ধের লিংক (ঐচ্ছিক)
 Save link|লিংক রাখুন
+Edit link|লিংক সম্পাদনা
 `;
 
 export default words;

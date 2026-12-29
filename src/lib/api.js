@@ -247,3 +247,6 @@ export const requestResearchChanges = (id, note) =>
 
 export const claimTopic = id => request(`/api/topic-requests/${id}/claim`, { method: 'POST', auth: true });
 export const releaseTopic = id => request(`/api/topic-requests/${id}/claim`, { method: 'DELETE', auth: true });
+
+export const saveTopicLink = (id, articleUrl) =>
+  request(`/api/topic-requests/${id}/link`, { method: 'PATCH', body: { articleUrl }, auth: true });
