@@ -2,28 +2,28 @@ import InfoPage from '@/components/layout/InfoPage';
 
 const content = {
   "slug": "privacy",
-  "title": "গোপনীয়তা নীতি",
-  "intro": "আমরা কোন তথ্য রাখি এবং কেন রাখি।",
+  "title": "Privacy policy",
+  "intro": "What information we keep and why.",
   "sections": [
     [
-      "অ্যাকাউন্ট",
-      "Google দিয়ে সাইন ইন করলে আপনার নাম, ইমেইল ও ছবির মতো মৌলিক তথ্য আমরা পাই।"
+      "Account",
+      "When you sign in with Google we receive basic details such as your name, email and photo."
     ],
     [
-      "আপনার যোগ করা তথ্য",
-      "প্রোফাইল, লেখা, মন্তব্য, প্রতিক্রিয়া ও বিষয়ের অনুরোধ। প্রকাশিত লেখা ও পাবলিক প্রোফাইল সবাই দেখতে পারেন।"
+      "What you add",
+      "Profile, articles, comments, reactions and topic requests. Published work and public profiles are visible to everyone."
     ],
     [
-      "পড়ার হিসাব",
-      "সাইন ইন করা পাঠক কোন লেখা পড়া শুরু ও শেষ করেছেন, তা রাখা হয়।"
+      "Reading activity",
+      "For signed-in readers we record which articles were started and finished."
     ],
     [
-      "ব্রাউজারে সংরক্ষণ",
-      "সাইন ইন কুকি, থিম, লেখার আকার ও অসমাপ্ত খসড়া রাখা হয়।"
+      "Stored in your browser",
+      "Sign-in cookies, theme, text size and unfinished drafts."
     ],
     [
-      "আপনার অধিকার",
-      "তথ্য সংশোধন বা মুছে ফেলতে চাইলে আমাদের Facebook পেজে বার্তা দিন।"
+      "Your rights",
+      "To have your data corrected or deleted, message our Facebook page."
     ]
   ]
 };

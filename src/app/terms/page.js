@@ -2,28 +2,28 @@ import InfoPage from '@/components/layout/InfoPage';
 
 const content = {
   "slug": "terms",
-  "title": "ব্যবহারের শর্তাবলি",
-  "intro": "সাইটটি ব্যবহার করলে আপনি নিচের শর্তগুলো মেনে নিচ্ছেন।",
+  "title": "Terms of use",
+  "intro": "By using the site you accept the terms below.",
   "sections": [
     [
-      "লেখার স্বত্ব",
-      "আপনার লেখার স্বত্ব আপনারই থাকে। আপনি আমাদের তা এই সাইটে প্রকাশ ও প্রদর্শনের অনুমতি দেন।"
+      "Ownership",
+      "You keep the rights to your writing and allow us to publish and display it on this site."
     ],
     [
-      "লেখকের দায়",
-      "লেখার সঠিকতা ও মৌলিকতার দায় লেখকের।"
+      "Author's responsibility",
+      "The author is responsible for accuracy and originality."
     ],
     [
-      "মতামত",
-      "প্রকাশিত মতামত লেখকের নিজের, তা প্ল্যাটফর্মের মত নাও হতে পারে।"
+      "Opinions",
+      "Published opinions belong to their authors and may not be those of the platform."
     ],
     [
-      "সম্পাদনা ও অপসারণ",
-      "শর্ত বা নীতিমালা ভাঙে এমন লেখা আমরা সম্পাদনা, বাতিল বা সরিয়ে দিতে পারি।"
+      "Editing and removal",
+      "We may edit, reject or remove writing that breaks the terms or guidelines."
     ],
     [
-      "পরিবর্তন",
-      "শর্তাবলি হালনাগাদ হতে পারে।"
+      "Changes",
+      "These terms may be updated."
     ]
   ]
 };

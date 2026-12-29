@@ -2,17 +2,17 @@ import Link from 'next/link';
 import Container from './Container';
 
 const tabs = [
-  ['about', 'পরিচিতি'],
-  ['guidelines', 'লেখার নীতিমালা'],
-  ['privacy', 'গোপনীয়তা'],
-  ['terms', 'শর্তাবলি'],
+  ['about', "About"],
+  ['guidelines', "Writing guidelines"],
+  ['privacy', "Privacy"],
+  ['terms', "Terms"],
 ];
 
 export default function InfoPage({ slug, title, intro, sections }) {
   return (
     <Container className="max-w-3xl py-6 sm:py-10">
-      <div lang="bn">
-        <nav aria-label="তথ্য পাতা" className="flex gap-6 overflow-x-auto border-b border-border text-sm">
+      <div>
+        <nav aria-label="Information pages" className="flex gap-6 overflow-x-auto border-b border-border text-sm">
           {tabs.map(([key, label]) => (
             <Link
               key={key}

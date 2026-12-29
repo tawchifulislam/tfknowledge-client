@@ -2,28 +2,28 @@ import InfoPage from '@/components/layout/InfoPage';
 
 const content = {
   "slug": "guidelines",
-  "title": "লেখার নীতিমালা",
-  "intro": "লেখা জমা দেওয়ার আগে কয়েকটি বিষয় দেখে নিন।",
+  "title": "Writing guidelines",
+  "intro": "Please check these points before you submit.",
   "sections": [
     [
-      "তথ্যসূত্র",
-      "প্রতিটি গুরুত্বপূর্ণ দাবির উৎস দিন এবং প্রাথমিক ও গৌণ সূত্র আলাদা করুন।"
+      "Citations",
+      "Give a source for every important claim and separate primary from secondary sources."
     ],
     [
-      "মৌলিকতা",
-      "নিজের লেখা জমা দিন। অন্যের কথা অল্প উদ্ধৃত করুন ও নাম উল্লেখ করুন।"
+      "Originality",
+      "Submit your own writing. Quote others briefly and name them."
     ],
     [
-      "তথ্য ও মত",
-      "কোনটি প্রমাণিত তথ্য আর কোনটি আপনার বিশ্লেষণ, তা স্পষ্ট রাখুন।"
+      "Fact and opinion",
+      "Make clear what is established fact and what is your analysis."
     ],
     [
-      "ভাষা ও আচরণ",
-      "ভিন্নমত স্বাগত। ব্যক্তি আক্রমণ, ঘৃণা ছড়ানো ও হয়রানি নয়।"
+      "Language and conduct",
+      "Disagreement is welcome. Personal attacks, hate and harassment are not."
     ],
     [
-      "প্রকাশের ধাপ",
-      "আপনি জমা দেবেন, সম্পাদক পড়বেন, তারপর প্রকাশ হবে অথবা মন্তব্যসহ ফেরত যাবে।"
+      "Steps to publication",
+      "You submit, an editor reads it, then it is published or returned with a note."
     ]
   ]
 };
