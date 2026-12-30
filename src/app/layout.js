@@ -85,6 +85,9 @@ var r=localStorage.getItem('tfk-reader');if(r)d.dataset.reader=r;
 }catch(e){}
 try{if(location.pathname==='/'&&!sessionStorage.getItem('tfk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.curtain='play';sessionStorage.setItem('tfk-curtain','1');}}catch(e){}})();`;
 
+// runs before the first paint: a Bangla reader never sees the English page first
+const languageScript = `;try{if(localStorage.getItem('tfk-ui-lang')==='bn'){var h=document.documentElement;h.lang='bn';h.dataset.i18n='pending'}}catch(e){}`;
+
 export default function RootLayout({ children }) {
   return (
     <html
@@ -93,7 +96,7 @@ export default function RootLayout({ children }) {
       className={`${tiro.variable} ${inter.variable} ${notoSerifBengali.variable} ${notoSansBengali.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: initScript }} />
+        <script dangerouslySetInnerHTML={{ __html: initScript + languageScript }} />
       </head>
       <body className="flex min-h-dvh flex-col font-sans antialiased">
         <a

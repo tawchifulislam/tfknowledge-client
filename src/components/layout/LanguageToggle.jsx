@@ -82,6 +82,7 @@ export default function LanguageToggle() {
     const run = () => {
       frame = 0;
       translate(lang);
+      if (lang === read()) delete document.documentElement.dataset.i18n;
     };
     const schedule = () => (frame ||= requestAnimationFrame(run));
     schedule();
