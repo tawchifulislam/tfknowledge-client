@@ -414,6 +414,89 @@ Sent for review. You will see the decision here.|পর্যালোচনা�
 Looking good. Send it whenever you are ready.|ভালো হয়েছে। প্রস্তুত হলে পাঠান।
 Publish|প্রকাশ করুন
 Update|হালনাগাদ করুন
+just now|এইমাত্র
+requests|টি অনুরোধ
+request|টি অনুরোধ
+Restored your unsaved draft.|অসংরক্ষিত খসড়া ফিরিয়ে আনা হয়েছে।
+Image upload failed.|ছবি আপলোড হয়নি।
+Image upload failed|ছবি আপলোড হয়নি
+Upload failed.|আপলোড হয়নি।
+Cover preview|কভার প্রিভিউ
+Link address|লিংকের ঠিকানা
+Continue with Google|Google দিয়ে চালিয়ে যান
+New source|নতুন সূত্র
+Start with a question.|একটি প্রশ্ন দিয়ে শুরু করুন।
+One sentence on what you wanted to find out gives the whole piece a spine.|কী জানতে চেয়েছিলেন তা এক বাক্যে লিখলে পুরো লেখার ভিত তৈরি হয়।
+Show your sources.|সূত্র দেখান।
+Name the books, records or people you drew from. Mark original records as primary.|যে বই, নথি বা মানুষের থেকে তথ্য নিয়েছেন তা লিখুন। মূল দলিল প্রাথমিক হিসেবে চিহ্নিত করুন।
+Keep facts and opinion apart.|তথ্য ও মত আলাদা রাখুন।
+Say what the record shows, then say what you make of it.|আগে নথি কী বলে লিখুন, তারপর আপনার ব্যাখ্যা।
+Give time and place.|সময় ও স্থান দিন।
+Be generous to other views.|ভিন্নমতের প্রতি উদার থাকুন।
+Strong work answers the best argument against it.|ভালো লেখা সবচেয়ে জোরালো বিপরীত যুক্তিরও জবাব দেয়।
+More details|আরও বিস্তারিত
+Could not save.|সংরক্ষণ হয়নি।
+Could not send it.|পাঠানো যায়নি।
+Complete profile|প্রোফাইল সম্পূর্ণ করুন
+(optional)|(ঐচ্ছিক)
+Please add your full name.|আপনার পূর্ণ নাম দিন।
+Please add your affiliation or institution.|আপনার প্রতিষ্ঠান বা সংযুক্তি দিন।
+Profile saved.|প্রোফাইল সংরক্ষিত।
+Could not save your profile.|প্রোফাইল সংরক্ষণ হয়নি।
+(edited)|(সম্পাদিত)
+Post reply|উত্তর দিন
+Comment posted.|মন্তব্য প্রকাশিত।
+Comment updated.|মন্তব্য হালনাগাদ হয়েছে।
+Comment deleted.|মন্তব্য মুছে ফেলা হয়েছে।
+Could not post your comment.|মন্তব্য প্রকাশ হয়নি।
+Could not post your reply.|উত্তর প্রকাশ হয়নি।
+Could not update the comment.|মন্তব্য হালনাগাদ হয়নি।
+Could not delete the comment.|মন্তব্য মোছা যায়নি।
+Could not share this article.|প্রবন্ধটি শেয়ার করা যায়নি।
+Link copied.|লিংক কপি হয়েছে।
+Sign in to like this article.|পছন্দ জানাতে সাইন ইন করুন।
+Something went wrong. Please try again.|সমস্যা হয়েছে। আবার চেষ্টা করুন।
+Something went wrong.|সমস্যা হয়েছে।
+Remove like|পছন্দ তুলে নিন
+Like this article|প্রবন্ধটি পছন্দ করুন
+Switch to light mode|লাইট থিম চালু করুন
+Switch to dark mode|ডার্ক থিম চালু করুন
+Language|ভাষা
+Sign in to vote.|ভোট দিতে সাইন ইন করুন।
+Could not save your vote.|ভোট সংরক্ষণ হয়নি।
+Request deleted.|অনুরোধ মুছে ফেলা হয়েছে।
+Could not delete the request.|অনুরোধ মোছা যায়নি।
+Status updated.|অবস্থা হালনাগাদ হয়েছে।
+Could not update the status.|অবস্থা হালনাগাদ হয়নি।
+This topic request and its votes will be permanently removed.|এই অনুরোধ ও এর ভোট স্থায়ীভাবে মুছে যাবে।
+Saved|সংরক্ষিত
+Could not save the link.|লিংক সংরক্ষণ হয়নি।
+Update and publish|হালনাগাদ ও প্রকাশ
+Send back|ফেরত পাঠান
+Could not publish.|প্রকাশ করা যায়নি।
+Could not send it back.|ফেরত পাঠানো যায়নি।
+Could not delete the article.|প্রবন্ধ মোছা যায়নি।
+No articles match your search.|আপনার খোঁজে কোনো প্রবন্ধ মেলেনি।
+so far.|টি, এখন পর্যন্ত।
+This article is published under your name. To change it, ask the editor, since published work is kept as it was reviewed.|লেখাটি আপনার নামে প্রকাশিত। পরিবর্তন চাইলে সম্পাদককে জানান, কারণ প্রকাশিত লেখা যেমন যাচাই হয়েছে তেমনই থাকে।
+Moved back to drafts.|খসড়ায় ফিরিয়ে নেওয়া হয়েছে।
+Could not withdraw.|ফিরিয়ে নেওয়া যায়নি।
+Could not delete.|মোছা যায়নি।
+The article and everything in it will be permanently deleted.|প্রবন্ধ ও এর সবকিছু স্থায়ীভাবে মুছে যাবে।
+Submit request|অনুরোধ পাঠান
+Show more|আরও দেখুন
+Request submitted.|অনুরোধ পাঠানো হয়েছে।
+Ask for what you want to read next, and vote on ideas.|এরপর কী পড়তে চান জানান, আর প্রস্তাবে ভোট দিন।
+Please choose an image file|একটি ছবির ফাইল বেছে নিন
+Image is too large (max 10 MB)|ছবি অনেক বড় (সর্বোচ্চ ১০ MB)
+Too many requests. Please wait a moment and try again.|অনেক বেশি অনুরোধ। একটু পর আবার চেষ্টা করুন।
+The server is waking up. Please try again in a few seconds.|সার্ভার চালু হচ্ছে। কিছুক্ষণ পর আবার চেষ্টা করুন।
+Could not reach the server. Check your connection and try again.|সার্ভারে পৌঁছানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।
+Add a source or two. Even one helps readers see where your ideas come from.|দু-একটি সূত্র দিন। একটি থাকলেও পাঠক বুঝবেন তথ্য কোথা থেকে এসেছে।
+A few more sources would make the article stronger.|আরও কয়েকটি সূত্র দিলে লেখাটি মজবুত হবে।
+If you used an original record, letter or text, mark it as a primary source.|মূল নথি, চিঠি বা রচনা ব্যবহার করলে প্রাথমিক সূত্র হিসেবে চিহ্নিত করুন।
+Most strong articles run 300 words or more, which leaves room to show the evidence.|ভালো প্রবন্ধ সাধারণত ৩০০ শব্দ বা বেশি হয়, তাতে প্রমাণ তুলে ধরার জায়গা থাকে।
+Add a tag or two so readers can find your article.|পাঠক যেন খুঁজে পান, দু-একটি ট্যাগ দিন।
 `;
 
 export default words;

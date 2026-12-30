@@ -25,6 +25,22 @@ const subscribe = fn => {
   return () => listeners.delete(fn);
 };
 
+// text with a number in it
+const UNITS = { y: 'বছর', mo: 'মাস', d: 'দিন', h: 'ঘণ্টা', m: 'মিনিট' };
+const PATTERNS = [
+  [/^(\d+)(y|mo|d|h|m) ago$/, (n, unit) => `${n} ${UNITS[unit]} আগে`],
+  [/^(\d+) min read$/, n => `${n} মিনিটে পড়া`],
+  [/^(\d+) more words? to go before you can send it\.$/, n => `পাঠাতে আরও ${n}টি শব্দ লাগবে।`],
+  [/^(\d+) read$/, n => `${n}টি পড়া`],
+];
+const fromPattern = value => {
+  for (const [pattern, build] of PATTERNS) {
+    const match = value.match(pattern);
+    if (match) return build(...match.slice(1));
+  }
+  return undefined;
+};
+
 // remembers the original of each piece of text, so switching back is exact
 function convert(owner, key, value, lang, write) {
   const store = seen.get(owner) ?? {};
@@ -35,7 +51,8 @@ function convert(owner, key, value, lang, write) {
   const found = count
     ? `${lang === 'bn' ? 'মন্তব্য' : 'Comments'} (${count[1]})`
     : (lang === 'bn' ? toBn : toEn).get(clean);
-  const shown = found ? original.replace(original.trim(), () => found) : original;
+  const text = found ?? (lang === 'bn' ? fromPattern(clean) : undefined);
+  const shown = text ? original.replace(original.trim(), () => text) : original;
   store[key] = { original, shown };
   seen.set(owner, store);
   if (shown !== value) write(shown);
