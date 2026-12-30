@@ -154,13 +154,7 @@ export default async function SinglePostPage({ params }) {
           )}
         </article>
 
-        <ResearchInfo research={post.research} language={language} />
-        <a
-          href={`mailto:thirstyforknowledge26@gmail.com?subject=${encodeURIComponent(`Correction: ${SITE_URL}/articles/${post.slug}`)}`}
-          className="mt-4 inline-block text-sm text-text-muted underline-offset-4 hover:underline"
-        >
-          Report a mistake
-        </a>
+        <ResearchInfo research={post.research} language={language} correctionUrl={`mailto:thirstyforknowledge26@gmail.com?subject=${encodeURIComponent(`Correction: ${SITE_URL}/articles/${post.slug}`)}`} />
         {post.kind === 'research' && <AuthorCard author={post.author} />}
 
         <PostEngagement postId={post._id} />

@@ -498,6 +498,8 @@ If you used an original record, letter or text, mark it as a primary source.|ম
 Most strong articles run 300 words or more, which leaves room to show the evidence.|ভালো প্রবন্ধ সাধারণত ৩০০ শব্দ বা বেশি হয়, তাতে প্রমাণ তুলে ধরার জায়গা থাকে।
 Add a tag or two so readers can find your article.|পাঠক যেন খুঁজে পান, দু-একটি ট্যাগ দিন।
 Join the discussion|আলোচনায় অংশ নিন
+Spotted a factual error or know a better source?|তথ্যে কোনো অসংগতি বা আরও নির্ভরযোগ্য সূত্র থাকলে জানান।
+Suggest a correction|সংশোধনী পাঠান
 `;
 
 export default words;

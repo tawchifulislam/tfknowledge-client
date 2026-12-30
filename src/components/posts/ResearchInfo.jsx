@@ -3,7 +3,7 @@ import { IconScroll, IconOpen } from '@/components/shared/icons';
 const KIND_LABEL = { primary: 'Primary', secondary: 'Secondary' };
 
 // "Sources and method": the part that lets a reader judge the work.
-export default function ResearchInfo({ research, language }) {
+export default function ResearchInfo({ research, language, correctionUrl }) {
   if (!research) return null;
   const { timeframe, methodology, sources = [] } = research;
   if (!timeframe && !methodology && sources.length === 0) return null;
@@ -73,6 +73,15 @@ export default function ResearchInfo({ research, language }) {
             ))}
           </ol>
         </div>
+      )}
+
+      {correctionUrl && (
+        <p className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4 text-sm text-text-muted">
+          <span>Spotted a factual error or know a better source?</span>
+          <a href={correctionUrl} className="font-medium text-accent underline-offset-4 hover:underline">
+            Suggest a correction
+          </a>
+        </p>
       )}
     </section>
   );
