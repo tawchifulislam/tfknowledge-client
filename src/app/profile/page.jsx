@@ -11,6 +11,7 @@ import CompletionCard from '@/components/profile/CompletionCard';
 import BadgeStrip from '@/components/profile/BadgeStrip';
 import { BadgePills } from '@/components/profile/BadgeMedal';
 import StatusChip from '@/components/research/StatusChip';
+import DraftList from '@/components/research/DraftList';
 import { STATUS_OPTIONS, STATUS_STYLES } from '@/components/requests/TopicRequestCard';
 import { cdnImage } from '@/lib/images';
 import {
@@ -145,6 +146,8 @@ export default function ProfilePage() {
         )}
       </div>
       </div>
+
+      <DraftList items={research} />
 
       {data === null ? (
         <Skeleton className="mt-8 h-28 w-full rounded-3xl" />

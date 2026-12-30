@@ -56,10 +56,16 @@ export default function ProfileMenu() {
             </MenuItem>
           </>
         ) : (
+          <>
+          <MenuItem onClick={() => router.push('/profile#drafts')}>
+            <IconWrite size={20} />
+            My drafts
+          </MenuItem>
           <MenuItem onClick={() => router.push('/profile/research')}>
             <IconCollection size={20} />
             My articles
           </MenuItem>
+          </>
         )}
 
         <MenuSeparator />

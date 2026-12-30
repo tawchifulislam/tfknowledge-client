@@ -500,6 +500,14 @@ Add a tag or two so readers can find your article.|পাঠক যেন খু
 Join the discussion|আলোচনায় অংশ নিন
 Spotted a factual error or know a better source?|তথ্যে কোনো অসংগতি বা আরও নির্ভরযোগ্য সূত্র থাকলে জানান।
 Suggest a correction|সংশোধনী পাঠান
+Your drafts|আপনার খসড়া
+My drafts|আমার খসড়া
+No drafts yet. Anything you save appears here.|এখনো কোনো খসড়া নেই। সংরক্ষণ করা লেখা এখানে থাকবে।
+Untitled draft|শিরোনামহীন খসড়া
+Requested topic|প্রস্তাবিত বিষয়
+Needs changes|সংশোধন প্রয়োজন
+Last edited|সর্বশেষ সম্পাদনা
+Continue|চালিয়ে যান
 `;
 
 export default words;
