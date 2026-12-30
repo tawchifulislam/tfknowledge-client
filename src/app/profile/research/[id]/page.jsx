@@ -109,7 +109,7 @@ export default function ResearchDetailPage() {
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-soft text-accent">
                 <IconHourglass size={26} />
               </span>
-              <h2 lang={post.language} className="mt-4 font-display text-2xl text-text">{post.title}</h2>
+              <h2 data-no-translate lang={post.language} className="mt-4 font-display text-2xl text-text">{post.title}</h2>
               <p className="mt-2 text-sm text-text-muted">
                 This article is waiting for review. You cannot edit it while it is in
                 review. If you want to change something, move it back to drafts.
@@ -126,7 +126,7 @@ export default function ResearchDetailPage() {
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/15 text-accent">
                 <IconSeal size={26} />
               </span>
-              <h2 lang={post.language} className="mt-4 font-display text-2xl text-text">{post.title}</h2>
+              <h2 data-no-translate lang={post.language} className="mt-4 font-display text-2xl text-text">{post.title}</h2>
               <p className="mt-2 text-sm text-text-muted">
                 This article is published under your name. To change it, ask the
                 editor, since published work is kept as it was reviewed.

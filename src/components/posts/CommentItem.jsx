@@ -119,7 +119,7 @@ function CommentBody({ comment, onReply, onDeleted, onEdited, replying, onToggle
         ) : comment.isDeleted ? (
           <p className="mt-1 text-sm italic text-text-muted">This comment was deleted.</p>
         ) : (
-          <p className="mt-1 whitespace-pre-wrap break-words text-[0.95rem] text-text">
+          <p data-no-translate className="mt-1 whitespace-pre-wrap break-words text-[0.95rem] text-text">
             {comment.content}
             {comment.isEdited && (
               <span className="ml-1.5 text-xs text-text-muted">(edited)</span>

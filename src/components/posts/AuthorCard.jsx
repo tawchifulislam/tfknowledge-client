@@ -65,7 +65,7 @@ export default function AuthorCard({ author }) {
           {author.interests?.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {author.interests.map(tag => (
-                <span
+                <span data-no-translate
                   key={tag}
                   lang="bn"
                   className="rounded-full bg-surface-2 px-2.5 py-1 text-xs text-text-muted"

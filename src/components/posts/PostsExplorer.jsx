@@ -125,7 +125,7 @@ export default function PostsExplorer({
             )}
 
             {visibleTags.map(({ tag, count }) => (
-              <Link
+              <Link data-no-translate
                 key={tag}
                 href={tagHref(tag)}
                 scroll={false}
@@ -164,7 +164,7 @@ export default function PostsExplorer({
                       <p className="px-1 text-sm text-text-muted">No tag matches.</p>
                     ) : (
                       panelTags.map(({ tag, count }) => (
-                        <Link
+                        <Link data-no-translate
                           key={tag}
                           href={tagHref(tag)}
                           scroll={false}

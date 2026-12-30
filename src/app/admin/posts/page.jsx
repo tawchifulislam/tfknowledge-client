@@ -82,7 +82,7 @@ function ManagePosts() {
                 className="depth-1 flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-4"
               >
                 <div className="min-w-0">
-                  <h3 lang={post.language} className="truncate font-medium text-text">
+                  <h3 data-no-translate lang={post.language} className="truncate font-medium text-text">
                     {post.title}
                   </h3>
                   <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-text-muted">

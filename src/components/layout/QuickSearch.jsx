@@ -90,7 +90,7 @@ export default function QuickSearch() {
           {status && <p className="p-3 text-sm text-text-muted">{status}</p>}
           {term && !waiting &&
             result.posts.map(post => (
-              <Link
+              <Link data-no-translate
                 key={post.slug}
                 href={`/articles/${post.slug}`}
                 onClick={close}

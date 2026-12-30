@@ -110,10 +110,10 @@ function ReviewDetail() {
         <StatusChip status={post.status} />
       </div>
 
-      <h1 lang={post.language} className="mt-6 font-display text-[2rem] leading-[1.25] text-text sm:text-5xl">
+      <h1 data-no-translate lang={post.language} className="mt-6 font-display text-[2rem] leading-[1.25] text-text sm:text-5xl">
         {post.title}
       </h1>
-      <p lang={post.language} className="mt-3 text-text-muted">{post.excerpt}</p>
+      <p data-no-translate lang={post.language} className="mt-3 text-text-muted">{post.excerpt}</p>
 
       <AuthorByline
         author={{

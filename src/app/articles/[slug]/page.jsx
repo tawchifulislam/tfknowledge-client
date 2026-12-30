@@ -114,7 +114,7 @@ export default async function SinglePostPage({ params }) {
             </div>
           )}
 
-          <h1 className="font-display text-[2.1rem] leading-[1.25] text-text sm:text-5xl">
+          <h1 data-no-translate className="font-display text-[2.1rem] leading-[1.25] text-text sm:text-5xl">
             {post.title}
           </h1>
 
@@ -142,7 +142,7 @@ export default async function SinglePostPage({ params }) {
           {tags.length > 0 && (
             <div className="mt-10 flex flex-wrap gap-2">
               {tags.slice(0, 5).map(tag => (
-                <Link
+                <Link data-no-translate
                   key={tag}
                   href={`/articles?tag=${encodeURIComponent(tag)}`}
                   className="chip-tag"

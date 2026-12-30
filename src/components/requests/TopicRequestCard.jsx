@@ -119,7 +119,7 @@ export default function TopicRequestCard({ topic, onDeleted }) {
 
       <div className="min-w-0 flex-1 py-1">
         <div className="flex items-start justify-between gap-2">
-          <h3 lang="bn" onClick={() => document.getElementById(`claim-${topic._id}`)?.click()} className="cursor-pointer break-words font-display text-lg text-text">
+          <h3 data-no-translate lang="bn" onClick={() => document.getElementById(`claim-${topic._id}`)?.click()} className="cursor-pointer break-words font-display text-lg text-text">
             {topic.title}
           </h3>
 
@@ -165,7 +165,7 @@ export default function TopicRequestCard({ topic, onDeleted }) {
           </div>
         </div>
 
-        <p lang="bn" className="mt-1 whitespace-pre-wrap break-words text-sm text-text-muted">
+        <p data-no-translate lang="bn" className="mt-1 whitespace-pre-wrap break-words text-sm text-text-muted">
           {topic.reason}
         </p>
         <p className="mt-2 text-xs text-text-muted">

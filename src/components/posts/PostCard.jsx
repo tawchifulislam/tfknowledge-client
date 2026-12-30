@@ -60,14 +60,14 @@ export default function PostCard({
         </div>
 
         <div className="tilt-pop flex flex-col gap-2 px-1 pb-1">
-          <h3
+          <h3 data-no-translate
             className={`font-display text-text ${
               featured ? 'text-2xl sm:text-3xl' : 'text-xl'
             }`}
           >
             {post.title}
           </h3>
-          <p
+          <p data-no-translate
             className={`text-sm text-text-muted ${
               featured ? 'line-clamp-3' : 'line-clamp-2'
             }`}

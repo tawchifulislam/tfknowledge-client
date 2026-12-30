@@ -85,7 +85,11 @@ export default function LanguageToggle() {
     };
     const schedule = () => (frame ||= requestAnimationFrame(run));
     schedule();
-    const observer = new MutationObserver(schedule);
+    // typing in the editor changes nothing that needs translating
+    const isUserArea = node => (node.nodeType === 1 ? node : node.parentElement)?.closest(SKIP);
+    const observer = new MutationObserver(changes => {
+      if (changes.some(change => !isUserArea(change.target))) schedule();
+    });
     observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
     return () => {
       observer.disconnect();

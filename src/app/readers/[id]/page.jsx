@@ -66,7 +66,7 @@ export default async function ReaderPage({ params }) {
             {profile.interests?.length > 0 && (
               <div className="mt-4 flex flex-wrap justify-center gap-1.5 sm:justify-start">
                 {profile.interests.map(tag => (
-                  <span key={tag} lang="bn" className="rounded-full bg-surface-2 px-3 py-1 text-xs text-text-muted">
+                  <span data-no-translate key={tag} lang="bn" className="rounded-full bg-surface-2 px-3 py-1 text-xs text-text-muted">
                     {tag}
                   </span>
                 ))}

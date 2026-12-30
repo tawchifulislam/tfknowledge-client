@@ -121,7 +121,7 @@ export default function ProfilePage() {
           {profile.interests?.length > 0 && (
             <div className="flex flex-wrap gap-1.5 pt-1">
               {profile.interests.map(tag => (
-                <span key={tag} lang="bn" className="rounded-full bg-surface-2 px-2.5 py-1 text-xs text-text-muted">
+                <span data-no-translate key={tag} lang="bn" className="rounded-full bg-surface-2 px-2.5 py-1 text-xs text-text-muted">
                   {tag}
                 </span>
               ))}
@@ -258,12 +258,12 @@ export default function ProfilePage() {
                 {topics.map(topic => (
                   <div key={topic._id} className="rounded-2xl border border-border bg-surface p-4">
                     <div className="flex items-start justify-between gap-3">
-                      <h3 lang="bn" className="break-words font-display text-lg text-text">{topic.title}</h3>
+                      <h3 data-no-translate lang="bn" className="break-words font-display text-lg text-text">{topic.title}</h3>
                       <span className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium ${STATUS_STYLES[topic.status]}`}>
                         {label(topic.status)}
                       </span>
                     </div>
-                    <p lang="bn" className="mt-1 text-sm text-text-muted">{topic.reason}</p>
+                    <p data-no-translate lang="bn" className="mt-1 text-sm text-text-muted">{topic.reason}</p>
                     <p className="mt-2 text-xs text-text-muted">
                       {topic.voteScore} {topic.voteScore === 1 ? 'vote' : 'votes'}
                     </p>
