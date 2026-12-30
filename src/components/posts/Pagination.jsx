@@ -25,7 +25,7 @@ export default function Pagination({ currentPage, totalPages, params = {} }) {
         className={`btn btn-ghost btn-sm ${currentPage <= 1 ? disabledClass : ''}`}
       >
         <IconPrev size={14} />
-        Prev
+        Previous
       </Link>
 
       <span className="min-w-20 text-center text-sm tabular-nums text-text-muted">

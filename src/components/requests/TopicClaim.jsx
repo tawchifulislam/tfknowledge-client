@@ -46,7 +46,7 @@ export default function TopicClaim({ topic, status }) {
       <div className="mt-3">
         {session ? (
           <button id={`claim-${topic._id}`} type="button" onClick={write} disabled={busy} className="btn btn-ghost btn-sm">
-            I will write this
+            Write on this topic
           </button>
         ) : (
           <Link href="/sign-in" className="text-sm text-accent hover:underline">
