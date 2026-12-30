@@ -88,7 +88,7 @@ export default function ResearchDetailPage() {
   const editable = post && ['draft', 'changes_requested'].includes(post.status);
 
   return (
-    <Container className="max-w-5xl py-6 sm:py-10">
+    <Container className="max-w-7xl py-6 sm:py-10">
       {error ? (
         <p className="text-text-muted">This article could not be loaded.</p>
       ) : !state ? (
