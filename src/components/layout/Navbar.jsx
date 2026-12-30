@@ -37,8 +37,13 @@ export default function Navbar() {
     };
     movePill();
     document.fonts?.ready.then(movePill);
-    window.addEventListener('resize', movePill);
-    return () => window.removeEventListener('resize', movePill);
+    // re-measure whenever a link changes size: translation, fonts or window
+    const observer = new ResizeObserver(movePill);
+    if (listRef.current) {
+      observer.observe(listRef.current);
+      listRef.current.querySelectorAll('a').forEach(link => observer.observe(link));
+    }
+    return () => observer.disconnect();
   }, [pathname, session]);
 
   // hide while reading down, return on the way up
