@@ -249,7 +249,7 @@ export default function ResearchForm({ post, criteria, profileReady }) {
   };
 
   const actions = (
-    <div className="depth-2 sticky bottom-3 lg:static z-20 rounded-3xl border border-border bg-surface/95 p-3 backdrop-blur sm:p-4">
+    <div className="depth-2 sm:sticky sm:bottom-3 lg:static z-20 rounded-3xl border border-border bg-surface/95 p-3 backdrop-blur sm:p-4">
           <div className="mb-2 flex items-center justify-between gap-3 px-1 text-xs text-text-muted">
             <span className="tabular-nums">
               {words} {words === 1 ? 'word' : 'words'}
@@ -410,7 +410,7 @@ export default function ResearchForm({ post, criteria, profileReady }) {
           <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5">
             <span className="font-medium text-text">＋ Summary, tags and more (optional)</span>
             <span className="text-sm text-text-muted">
-              {[values.excerpt.trim(), tagList.length, values.timeframe.trim(), values.methodology.trim()].filter(Boolean).length} of 4
+              {`${[values.excerpt.trim(), tagList.length, values.timeframe.trim(), values.methodology.trim()].filter(Boolean).length} of 4`}
             </span>
           </summary>
           <div className="space-y-6 px-4 pb-4">

@@ -30,7 +30,7 @@ export default function DraftList({ items }) {
       ) : (
         <ul className="mt-2 divide-y divide-border">
           {drafts.map(draft => (
-            <li key={draft._id} className="flex items-center justify-between gap-3 py-3">
+            <li key={draft._id} className="flex flex-col items-start gap-2 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
               <div className="min-w-0">
                 {draft.title ? (
                   <p data-no-translate lang={draft.language} className="break-words font-display text-lg text-text">

@@ -28,6 +28,7 @@ const subscribe = fn => {
 // text with a number in it
 const UNITS = { y: 'বছর', mo: 'মাস', d: 'দিন', h: 'ঘণ্টা', m: 'মিনিট' };
 const PATTERNS = [
+  [/^(\d+) of (\d+)$/, (done, all) => `${all}টির মধ্যে ${done}টি`],
   [/^(\d+)(y|mo|d|h|m) ago$/, (n, unit) => `${n} ${UNITS[unit]} আগে`],
   [/^(\d+) min read$/, n => `${n} মিনিটে পড়া`],
   [/^(\d+) more words? to go before you can send it\.$/, n => `পাঠাতে আরও ${n}টি শব্দ লাগবে।`],

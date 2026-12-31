@@ -2,8 +2,8 @@ import Link from 'next/link';
 import Container from './Container';
 
 const tabs = [
-  ['contact', "Contact"],
   ['about', "About"],
+  ['contact', "Contact"],
   ['guidelines', "Writing guidelines"],
   ['privacy', "Privacy"],
   ['terms', "Terms"],

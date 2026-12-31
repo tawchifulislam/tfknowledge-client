@@ -78,6 +78,9 @@ export default function ProfilePage() {
   const label = status => STATUS_OPTIONS.find(o => o.value === status)?.label;
   const complete = data && data.completion.percent === 100;
 
+  // unfinished work is shown in "Your drafts", not a second time below
+  const sent = (research || []).filter(item => !['draft', 'changes_requested'].includes(item.status));
+
   return (
     <Container className="max-w-2xl py-6 sm:py-10">
       <div className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
@@ -94,10 +97,10 @@ export default function ProfilePage() {
         )}
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h1 lang="bn" className="font-display text-3xl leading-tight text-text">{name}</h1>
+            <h1 lang="bn" className="font-display text-2xl leading-tight text-text sm:text-3xl">{name}</h1>
             {data && <BadgePills badges={data.badges.earned} />}
           </div>
-          <p className="mt-1 truncate text-sm text-text-muted">{session.user.email}</p>
+          <p className="mt-1 break-all text-sm text-text-muted">{session.user.email}</p>
         </div>
       </div>
 
@@ -207,7 +210,7 @@ export default function ProfilePage() {
         <div className="mt-4">
           {research === null ? (
             <Skeleton className="h-20 w-full rounded-2xl" />
-          ) : research.length === 0 ? (
+          ) : sent.length === 0 ? (
             <div className="rounded-xl bg-surface-2 p-6 text-center">
               <IconCollection size={36} className="mx-auto text-accent" />
               <p className="mt-2 text-sm text-text-muted">
@@ -221,7 +224,7 @@ export default function ProfilePage() {
           ) : (
             <>
               <ul className="space-y-2">
-                {research.slice(0, 3).map(item => (
+                {sent.slice(0, 3).map(item => (
                   <li key={item._id}>
                     <Link
                       href={`/profile/research/${item._id}`}
