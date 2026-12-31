@@ -508,6 +508,14 @@ Requested topic|প্রস্তাবিত বিষয়
 Needs changes|সংশোধন প্রয়োজন
 Last edited|সর্বশেষ সম্পাদনা
 Continue|চালিয়ে যান
+Join the conversation|আলোচনায় যুক্ত হোন
+Sign in to comment, suggest topics and publish under your own name.|মন্তব্য করতে, বিষয় প্রস্তাব করতে ও নিজের নামে লিখতে সাইন ইন করুন।
+Not now|এখন নয়
+Admin team|অ্যাডমিন দল
+Main admin|প্রধান অ্যাডমিন
+Second level|দ্বিতীয় স্তর
+Add admin|অ্যাডমিন যোগ করুন
+Remove|সরান
 `;
 
 export default words;

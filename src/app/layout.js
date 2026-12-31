@@ -10,6 +10,7 @@ import BottomNav from '@/components/layout/BottomNav';
 import Footer from '@/components/layout/Footer';
 import WarmUp from '@/components/layout/WarmUp';
 import Curtain from '@/components/layout/Curtain';
+import SignInPrompt from '@/components/auth/SignInPrompt';
 import NavProgress from '@/components/layout/NavProgress';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import './globals.css';
@@ -106,6 +107,7 @@ export default function RootLayout({ children }) {
           Skip to content
         </a>
         <Curtain />
+        <SignInPrompt />
         <NavProgress />
         <WarmUp />
         <Navbar />

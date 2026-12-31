@@ -250,3 +250,8 @@ export const releaseTopic = id => request(`/api/topic-requests/${id}/claim`, { m
 
 export const saveTopicLink = (id, articleUrl) =>
   request(`/api/topic-requests/${id}/link`, { method: 'PATCH', body: { articleUrl }, auth: true });
+
+export const getAdminLevel = () => request('/api/team/me', { auth: true, cache: 'no-store' });
+export const getTeam = () => request('/api/team', { auth: true, cache: 'no-store' });
+export const addTeamMember = email => request('/api/team', { method: 'POST', body: { email }, auth: true });
+export const removeTeamMember = id => request(`/api/team/${id}`, { method: 'DELETE', auth: true });

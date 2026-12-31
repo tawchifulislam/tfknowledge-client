@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+import { getAdminLevel } from '@/lib/api';
 import useMyPhoto from '@/lib/useMyPhoto';
 import { useRouter } from 'next/navigation';
 import { useSession, signOut } from '@/lib/auth-client';
@@ -24,6 +26,10 @@ export default function ProfileMenu() {
   const router = useRouter();
   const { data: session } = useSession();
   const isAdmin = session?.user?.role === 'admin';
+  const [level, setLevel] = useState(0);
+  useEffect(() => {
+    if (isAdmin) getAdminLevel().then(data => setLevel(data.level)).catch(() => {});
+  }, [isAdmin]);
   const photo = useMyPhoto(session?.user);
 
   return (
@@ -54,6 +60,12 @@ export default function ProfileMenu() {
               <IconSeal size={20} />
               Review submissions
             </MenuItem>
+            {level === 1 && (
+              <MenuItem onClick={() => router.push('/admin/team')}>
+                <IconCollection size={20} />
+                Admin team
+              </MenuItem>
+            )}
           </>
         ) : (
           <>

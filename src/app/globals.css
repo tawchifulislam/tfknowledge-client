@@ -1032,3 +1032,13 @@ html[data-i18n='pending'] body {
     opacity: 1;
   }
 }
+
+.signin-prompt {
+  animation: signin-rise 0.5s var(--ease-out-soft) both;
+}
+@keyframes signin-rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
